@@ -317,4 +317,4 @@ export function DemoProvider({children}:{children:ReactNode}) {
  return <context.Provider value={demo}>{children}</context.Provider>;
 }
 export function useDemo(){return useContext(context);}
-if (!window.location.hash) window.history.replaceState(null,'',`#/clients/${id}/care`);
+if (!window.location.hash) window.history.replaceState(null,'',`#/family/${id}/overview`);
