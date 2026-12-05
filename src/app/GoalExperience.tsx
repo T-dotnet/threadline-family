@@ -10,7 +10,7 @@ import { Badge } from "../ui/badge";
 import { EmptyState, Section, SectionContent, SectionHeader, SectionHeading } from "../ui/section";
 import { RecordRow } from "../ui/record-row";
 import { LabelValue, LabelValueList } from "../ui/label-value";
-import { Input, Textarea, Radio } from "../ui/input";
+import { Input, Textarea, Radio, Select } from "../ui/input";
 import { FormField } from "../ui/form";
 import { ModalActions } from "../ui/modal";
 import { useDemo } from "./use-demo";
@@ -118,6 +118,11 @@ export function GoalUpdate({ goal, onDone, onBusyChange, embedded = false }: { g
     const raw = String(data.get("value") ?? "");
     try {
       await demo.recordGoalProgress({ goalId: goal.id, observedOn: String(data.get("observedOn")), value: numeric ? { kind: "numeric", value: Number(raw) } : { kind: "qualitative", text: note }, note });
+      const nextStatus = String(data.get("status") ?? "");
+      if (nextStatus && nextStatus !== effectiveGoalStatus(demo.state, goal)) {
+        try { await demo.transitionGoalStatus(goal.id, nextStatus as PersonalisedGoal["status"], "Status changed with a goal update"); }
+        catch { form.reset(); setNotice("Your progress update was saved, but the status could not be changed. Change the status from goal history."); return; }
+      }
       form.reset(); onDone();
     } catch (error) { setNotice(`We could not confirm the save. Your entry is still here. ${error instanceof Error ? error.message : "Try refreshing the record before submitting again."}`); } finally { setBusy(false); onBusyChange?.(false); }
   }
@@ -125,6 +130,7 @@ export function GoalUpdate({ goal, onDone, onBusyChange, embedded = false }: { g
     <FormField label="Observation date" required><Input name="observedOn" type="date" defaultValue={localCalendarDate()} required /></FormField>
     {numeric ? <FormField label={`Value${goal.unit ? ` (${goal.unit})` : ""}`} required><Input name="value" type="number" inputMode="decimal" step="any" required /></FormField> : null}
     <FormField label={numeric ? "Note" : "What changed?"} required={!numeric}><Textarea name="note" required={!numeric} /></FormField>
+    <FormField label="Status update"><Select name="status" defaultValue=""><option value="">Keep current status</option><option value="active">In progress</option><option value="paused">Paused</option><option value="achieved">Achieved</option><option value="closed">Stopped tracking</option></Select></FormField>
     <ModalActions busy={busy} onCancel={!embedded ? onDone : undefined}><Button type="submit" form={formId} disabled={busy}>{busy ? "Saving..." : "Save update"}</Button></ModalActions>
     {notice ? <p role="alert" className="text-sm text-error">{notice}</p> : null}
   </fieldset></form>;
