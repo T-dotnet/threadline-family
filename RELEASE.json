@@ -1,14 +1,15 @@
 {
   "version": "5197",
   "source_checkpoint": "/Users/danielenicoletti/Documents/ChatGPT/Treadline review/local-server/checkpoints/family-parity-5197-20261205/source",
-  "released_at": "2026-12-05T02:29:17.915482+00:00",
+  "released_at": "2026-12-05T02:39:44.318818+00:00",
   "scope": "Family-only synthetic browser-local preview",
-  "local_index_sha256": "d1556a884f651ded30558e9ee8db115bd157f64cbdc5d4cfa7daf0b0e6d5a36f",
+  "local_index_sha256": "b255dd81cbcc3a2af91723586489d65565437cab1a45f20056c42bd8ab0c5e0a",
   "validation": {
     "family_regression_tests": 208,
     "legal_tests": 5,
     "typecheck": "passed",
-    "ui_masters": "passed"
+    "ui_masters": "passed",
+    "settings_restore_tests": 18
   },
   "intentional_hosted_adaptations": [
     "src/main.tsx",
@@ -18,6 +19,7 @@
     "src/stories/family-system/Buttons.stories.tsx",
     "src/stories/family-system/Reference.stories.tsx"
   ],
-  "hosted_index_sha256": "bb02832e3c7534846723797d97aebe62b96d93fdc5b420eaf06d8a462c79455b",
-  "catalogue_index_sha256": "97e41934f69afeb0d46ba85561689583949ba1a2a456936f8792ca2beeff16a2"
+  "hosted_index_sha256": "f1cfd928f3f5e70b0c60c856cfb925bb828ed37a4c2fbee16d7d4e47be9f1994",
+  "catalogue_index_sha256": "97e41934f69afeb0d46ba85561689583949ba1a2a456936f8792ca2beeff16a2",
+  "settings_reference": "5195 presentation and controls restored; parity action implementations and accepted legal cleanup retained"
 }

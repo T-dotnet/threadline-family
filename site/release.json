@@ -1,6 +1,7 @@
 {
   "version": "5197",
+  "revision": "settings-5195",
   "mode": "synthetic browser-local family preview",
-  "index_sha256": "bb02832e3c7534846723797d97aebe62b96d93fdc5b420eaf06d8a462c79455b",
-  "source_index_sha256": "d1556a884f651ded30558e9ee8db115bd157f64cbdc5d4cfa7daf0b0e6d5a36f"
+  "index_sha256": "f1cfd928f3f5e70b0c60c856cfb925bb828ed37a4c2fbee16d7d4e47be9f1994",
+  "source_index_sha256": "b255dd81cbcc3a2af91723586489d65565437cab1a45f20056c42bd8ab0c5e0a"
 }
