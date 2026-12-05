@@ -163,6 +163,9 @@ body:has(.family-workspace) [data-ui='preview-toolbar'] { display: none; }
 .family-workspace .side-menu-navigation nav a { border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: var(--family-text-13px); }
 .family-workspace .side-menu-navigation nav a[aria-current='page'] { border-bottom-color: var(--color-primary); background: transparent; }
 .family-workspace .side-menu-content { max-width: none; }
+/* The settings tab bar supplies the opening divider. Keep later section dividers. */
+.family-workspace .side-menu-content > div:not([hidden]) > [data-ui='section']:first-child,
+.family-workspace .side-menu-content > div:not([hidden]) > .grid:first-child > [data-ui='section'] { border-top: 0; }
 :is(.family-workspace, .family-ui-scope) .side-menu-content [data-ui='page-header'] { margin-bottom: var(--family-space-24px); }
 :is(.family-workspace, .family-ui-scope) .side-menu-content [data-ui='page-header'] h2 { font-size: var(--family-text-30px); }
 .family-next-review { display: flex; margin: var(--family-space-24px) 0 var(--family-space-40px); border-top: 1px solid var(--color-divider); padding-top: var(--family-space-24px); font-size: var(--family-text-16px); color: var(--color-heading); }
