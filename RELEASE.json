@@ -23,5 +23,7 @@
   "hosted_index_sha256": "4a4d2e66254c9aaacb12a60fbd4f5a29206918a4083c35ee548fa22251413719",
   "catalogue_index_sha256": "97e41934f69afeb0d46ba85561689583949ba1a2a456936f8792ca2beeff16a2",
   "settings_reference": "5195 presentation and controls restored; parity action implementations and accepted legal cleanup retained",
-  "settings_divider": "One opening divider across all five settings tabs; later section dividers preserved."
+  "settings_divider": "One opening divider across all five settings tabs; later section dividers preserved.",
+  "elliot_fixture_source": "/Users/danielenicoletti/Documents/ChatGPT/Treadline review/local-server/checkpoints/clinician-5198-reveal-saved-records-20261206/source",
+  "elliot_fixture": "Exact clinician records; family access alongside Anika; saved records preserved"
 }

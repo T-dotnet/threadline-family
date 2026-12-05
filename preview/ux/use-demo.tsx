@@ -1,3 +1,4 @@
+import { seedElliotFamily, familyPreviewPatientIds } from './elliot-family';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { initialDemoState } from '../../src/data/fixtures';
 import { localCalendarDate } from '../../src/domain/calendar-date';
@@ -41,6 +42,7 @@ function fixture() {
  state.reviewInstances=[]; state.reviewReports=[];
  seedEvidenceExamples(state, id);
  seedReviewExamples(state, id, clinician.id);
+ seedElliotFamily(state);
  return state;
 }
 export function DemoProvider({children}:{children:ReactNode}) {
@@ -49,12 +51,12 @@ export function DemoProvider({children}:{children:ReactNode}) {
  const [sessionUser,setUser]=useState<any>(()=>family);
  const user=sessionUser?{...sessionUser,...state.previewProfiles?.[sessionUser.id]}:null;
  function access(patientId:string) {
-  if(!user||currentState().previewAccessWithdrawn?.[`${user.id}:${patientId}`]||!currentState().patients.some((patient:any)=>patient.id===patientId)||(user.role==='family'&&patientId!==id))throw new Error('This family record is unavailable to you.');
+  if(!user||currentState().previewAccessWithdrawn?.[`${user.id}:${patientId}`]||!currentState().patients.some((patient:any)=>patient.id===patientId)||(user.role==='family'&&!familyPreviewPatientIds.includes(patientId)))throw new Error('This family record is unavailable to you.');
  }
  function editableSession(snapshot:any,sessionId:string) {
   const session=snapshot.measurementSessions.find((item:any)=>item.id===sessionId&&item.contributorId===user?.id&&['draft','in_progress'].includes(item.status));
   const request=session&&snapshot.measurementRequests.find((item:any)=>item.id===session.requestId&&item.patientId===session.patientId&&['issued','pending','in_progress','overdue'].includes(item.status));
-  if(!session||!request||(user?.role==='family'&&(session.patientId!==id||session.informant!=='parent')))throw new Error('This synthetic draft is unavailable.');
+  if(!session||!request||(user?.role==='family'&&(!familyPreviewPatientIds.includes(session.patientId)||session.informant!=='parent')))throw new Error('This synthetic draft is unavailable.');
   return session;
  }
  async function append(collection:string,input:any,extra:any={}) {
@@ -68,12 +70,12 @@ export function DemoProvider({children}:{children:ReactNode}) {
  const methods=useMemo(()=>({
   ...createLocalAccountActions({currentState,setState,user,access}),
   localPreview:true, state,user,loading:false,error:null,recoveringPassword:false,
-  store:{accessiblePatients:(s:any)=>user?.role==='family'?s.patients.filter((p:any)=>p.id===id&&!s.previewAccessWithdrawn?.[`${user.id}:${p.id}`]):s.patients,patientForUser:(s:any,pid:string)=>s.patients.find((p:any)=>p.id===pid&&(user?.role!=='family'||(p.id===id&&!s.previewAccessWithdrawn?.[`${user.id}:${pid}`])))},
+  store:{accessiblePatients:(s:any)=>user?.role==='family'?s.patients.filter((p:any)=>familyPreviewPatientIds.includes(p.id)&&!s.previewAccessWithdrawn?.[`${user.id}:${p.id}`]):s.patients,patientForUser:(s:any,pid:string)=>s.patients.find((p:any)=>p.id===pid&&(user?.role!=='family'||(familyPreviewPatientIds.includes(p.id)&&!s.previewAccessWithdrawn?.[`${user.id}:${pid}`])))},
   refresh:async()=>refresh(),signOut:async()=>setUser(null),signIn:async()=>setUser(family),
   completeAction:async(actionId:string)=>{
    setState((s:any)=>{
     const task=s.actions.find((item:any)=>item.id===actionId);
-    if(!task||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===task.patientId)||(user.role==='family'&&(task.patientId!==id||task.audience!=='family')))throw new Error('This task is unavailable to you.');
+    if(!task||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===task.patientId)||(user.role==='family'&&(!familyPreviewPatientIds.includes(task.patientId)||task.audience!=='family')))throw new Error('This task is unavailable to you.');
     if(task.status==='complete')return s;
     if(task.status!=='open')throw new Error('This task status cannot be changed.');
     const now=new Date().toISOString();
@@ -83,7 +85,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   reopenFamilyTask:async(actionId:string)=>{
    setState((s:any)=>{
     const task=s.actions.find((item:any)=>item.id===actionId);
-    if(!task||task.audience!=='family'||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===task.patientId)||(user.role==='family'&&task.patientId!==id))throw new Error('This family task is unavailable to you.');
+    if(!task||task.audience!=='family'||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===task.patientId)||(user.role==='family'&&!familyPreviewPatientIds.includes(task.patientId)))throw new Error('This family task is unavailable to you.');
     if(task.status==='open')return s;
     if(task.status!=='complete')throw new Error('This task status cannot be changed.');
     const now=new Date().toISOString();
@@ -175,7 +177,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
    setState((s:any)=>{
     const report=s.reviewReports.find((item:any)=>item.id===reportId&&item.audience==='family'&&item.status==='approved'&&!item.revokedAt);
     if(!report||!s.patients.some((patient:any)=>patient.id===report.patientId)||s.reviewReports.some((item:any)=>item.supersedesId===report.id&&item.status==='approved'))throw new Error('Only a current approved family summary can be shared.');
-    if(report.patientId!==id||!s.relationships.some((relationship:any)=>relationship.patientId===report.patientId&&relationship.userId===user.id&&relationship.status==='active'))throw new Error('This synthetic record has no linked family to share with.');
+    if(!familyPreviewPatientIds.includes(report.patientId)||!s.relationships.some((relationship:any)=>relationship.patientId===report.patientId&&relationship.userId===user.id&&relationship.status==='active'))throw new Error('This synthetic record has no linked family to share with.');
     const now=new Date().toISOString();
     return {...s,reviewReports:s.reviewReports.map((item:any)=>item.id===reportId?{...item,sharingStatus:'shared',sharedAt:now,sharedBy:user.id}:item),reviewInstances:s.reviewInstances.map((item:any)=>item.id===report.reviewId?{...item,status:'shared'}:item),auditEvents:[...(s.auditEvents??[]),{id:crypto.randomUUID(),action:'family_review_report_shared',patientId:report.patientId,reportId,userId:user.id,createdAt:now,syntheticOnly:true}]};
    });
@@ -193,7 +195,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   markCareCommunicationRead:async(threadId:string)=>setState((s:any)=>({...s,messageReadReceipts:[...s.messageReadReceipts,{id:crypto.randomUUID(),threadId,userId:user.id,readThroughAt:new Date().toISOString()}]})),
   startMeasurementSession:async(patientId:string,requestId:string,informant:string,context:any={})=>{
    const request=currentState().measurementRequests.find((q:any)=>q.id===requestId&&q.patientId===patientId&&q.respondent===informant&&['issued','pending','in_progress','overdue'].includes(q.status));
-   if(!request||(user?.role==='family'&&(patientId!==id||informant!=='parent')))throw new Error('This synthetic questionnaire is unavailable.');
+   if(!request||(user?.role==='family'&&(!familyPreviewPatientIds.includes(patientId)||informant!=='parent')))throw new Error('This synthetic questionnaire is unavailable.');
    const existing=currentState().measurementSessions.find((s:any)=>s.requestId===requestId&&s.contributorId===user.id&&['draft','in_progress'].includes(s.status));
    if(existing)return existing.id;
    const record=currentState().instrumentDefinitions.find((d:any)=>d.id===request.instrumentDefinitionId);
@@ -219,7 +221,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
    setState((s:any)=>({...s,measurementSessions:s.measurementSessions.map((draft:any)=>draft.id===sessionId?{...draft,status:'submitted',submittedAt:now}:draft),measurementRequests:s.measurementRequests.map((q:any)=>q.id===session.requestId?{...q,status:'completed',completedAt:now}:q),measurementResults:[...s.measurementResults,{id:crypto.randomUUID(),sessionId,patientId:session.patientId,instrumentKey:session.instrumentKey,instrumentVersion:session.instrumentVersion,informant:session.informant,observedOn,scoringKey:result.scoringKey,scoringVersion:result.scoringVersion,values:result.values,answeredCounts:result.answeredCounts,calculationProvenance:{...result.provenance,syntheticOnly:true},sourceKind:'collected',raterKey:user.id,raterLabel:user.displayName}]}));
   },
   createCareCommunication:async(patientId:string,type:string,subject:string,body:string)=>{
-   if(!currentState().patients.some((p:any)=>p.id===patientId)||(user?.role==='family'&&patientId!==id)||!subject.trim()||!body.trim())throw new Error('Choose an available synthetic record and enter a subject and message.');
+   if(!currentState().patients.some((p:any)=>p.id===patientId)||(user?.role==='family'&&!familyPreviewPatientIds.includes(patientId))||!subject.trim()||!body.trim())throw new Error('Choose an available synthetic record and enter a subject and message.');
    const threadId=await append('careCommunicationThreads',{patientId,subject:subject.trim(),communicationType:type,status:'open',createdBy:user.id,updatedAt:new Date().toISOString()});
    await append('careCommunicationEntries',{threadId,patientId,authorId:user.id,authorRole:user.role,body:body.trim()});
    return threadId;
@@ -274,18 +276,18 @@ export function DemoProvider({children}:{children:ReactNode}) {
    return append('measurementRequests',{patientId:input.patientId,instrumentKey:definition.key,instrumentVersion:definition.version,instrumentDefinitionId:definition.id,displayName:definition.displayName,respondent:input.informant,status:input.informant==='teacher'?'pending':'issued',requestKind:input.requestKind,planVersionId:null,dueDate:input.dueDate,dueLabel:`Due ${input.dueDate}`,issuedAt:new Date().toISOString(),completedAt:null});
   },
   createPersonalisedGoal:async(input:any)=>{
-   if(!user||!['clinician','family'].includes(user.role)||!currentState().patients.some((patient:any)=>patient.id===input.patientId)||(user.role==='family'&&input.patientId!==id))throw new Error('This family record is unavailable to you.');
+   if(!user||!['clinician','family'].includes(user.role)||!currentState().patients.some((patient:any)=>patient.id===input.patientId)||(user.role==='family'&&!familyPreviewPatientIds.includes(input.patientId)))throw new Error('This family record is unavailable to you.');
    return append('personalisedGoals',input,{ownerType:user.role==='family'?'family_defined':'clinician_agreed',status:'active',createdBy:user.id});
   },
   recordGoalProgress:async(input:any)=>{
    const goal=currentState().personalisedGoals.find((item:any)=>item.id===input.goalId);
-   if(!goal||!user||!['clinician','family'].includes(user.role)||!currentState().patients.some((patient:any)=>patient.id===goal.patientId)||(user.role==='family'&&goal.patientId!==id))throw new Error('This goal is unavailable to you.');
+   if(!goal||!user||!['clinician','family'].includes(user.role)||!currentState().patients.some((patient:any)=>patient.id===goal.patientId)||(user.role==='family'&&!familyPreviewPatientIds.includes(goal.patientId)))throw new Error('This goal is unavailable to you.');
    return append('goalProgress',input,{patientId:goal.patientId,recordedBy:user.id});
   },
   transitionGoalStatus:async(goalId:string,nextStatus:string,reason:string)=>{
    setState((s:any)=>{
     const goal=s.personalisedGoals.find((item:any)=>item.id===goalId);
-    if(!goal||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===goal.patientId)||(user.role==='family'&&(goal.patientId!==id)))throw new Error('This goal status is unavailable to you.');
+    if(!goal||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===goal.patientId)||(user.role==='family'&&(!familyPreviewPatientIds.includes(goal.patientId))))throw new Error('This goal status is unavailable to you.');
     if(!['active','paused','achieved','closed'].includes(nextStatus))throw new Error('Choose a valid goal status.');
     const previous=[...(s.goalStatusEvents??[])].filter((item:any)=>item.goalId===goalId).sort((left:any,right:any)=>right.createdAt.localeCompare(left.createdAt))[0];
     return {...s,goalStatusEvents:[...(s.goalStatusEvents??[]),{id:crypto.randomUUID(),goalId,patientId:goal.patientId,fromStatus:previous?.toStatus??goal.status,toStatus:nextStatus,reason,createdBy:user.id,createdAt:new Date().toISOString()}]};
@@ -295,7 +297,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   activateSleepLayer:async(input:any)=>append('sleepLayerActivations',input,{status:'active',governanceSnapshot:{}}),
   recordSleepDiaryEntry:async(input:any)=>{
    const activation=currentState().sleepLayerActivations.find((item:any)=>item.id===input.activationId&&item.status==='active');
-   if(!activation||!user||!['clinician','family'].includes(user.role)||!currentState().patients.some((patient:any)=>patient.id===activation.patientId)||(user.role==='family'&&activation.patientId!==id))throw new Error('This sleep diary is unavailable to you.');
+   if(!activation||!user||!['clinician','family'].includes(user.role)||!currentState().patients.some((patient:any)=>patient.id===activation.patientId)||(user.role==='family'&&!familyPreviewPatientIds.includes(activation.patientId)))throw new Error('This sleep diary is unavailable to you.');
    return append('sleepDiaryEntries',input,{patientId:activation.patientId,informant:user.role==='family'?'parent':input.informant,createdBy:user.id});
   },
   configureChildParticipation:async(input:any)=>{await new Promise(r=>setTimeout(r,500));setState((s:any)=>({...s,childParticipationProfiles:[...s.childParticipationProfiles.filter((p:any)=>p.patientId!==input.patientId),{...input,id:'ux-child-profile',createdAt:new Date().toISOString()}]}));},

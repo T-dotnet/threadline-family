@@ -1,3 +1,4 @@
+import { seedElliotFamily } from './elliot-family';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Browser-origin scoped: these records never read or replace another preview's data.
@@ -17,7 +18,14 @@ export function parsePreviewEnvelope(raw: string | null): PreviewEnvelope | null
 }
 
 export function readPreviewState(fallback: any) {
-  try { return parsePreviewEnvelope(window.localStorage.getItem(PREVIEW_STORAGE_KEY))?.state ?? fallback; }
+  try {
+    const saved = parsePreviewEnvelope(window.localStorage.getItem(PREVIEW_STORAGE_KEY));
+    if (!saved) return fallback;
+    if (seedElliotFamily(saved.state)) {
+      try { window.localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify({...saved,revision:saved.revision+1})); } catch { /* Keep the migrated view usable if storage is full. */ }
+    }
+    return saved.state;
+  }
   catch { return fallback; }
 }
 
