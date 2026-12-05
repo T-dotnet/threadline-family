@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "echo \"Using verified family static export\"",
-  "buildCommand": null,
+  "buildCommand": "echo \"Using verified family static export\"",
   "outputDirectory": "site",
   "rewrites": [
     {

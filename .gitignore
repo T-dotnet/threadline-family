@@ -16,3 +16,5 @@ supabase/.temp/
 restricted-instruments/
 
 storybook-family-static/
+.vercel
+.env*
