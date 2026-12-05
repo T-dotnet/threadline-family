@@ -1,0 +1,112 @@
+{
+  "components": {
+    "components-history-modal-row": {
+      "id": "components-history-modal-row",
+      "name": "HistoryModalRow",
+      "path": "./src/stories/family-system/HistoryModal.stories.tsx",
+      "import": "import { HistoryModalRow } from '../../ui/history-modal-row';",
+      "stories": {
+        "components-history-modal-row--completed-tasks": {
+          "id": "components-history-modal-row--completed-tasks",
+          "name": "Completed Tasks",
+          "snippet": "const CompletedTasks = () => (\n  <HistoryModalRow label=\"Completed tasks (2)\">\n    Completed tasks and their original dates appear here.\n  </HistoryModalRow>\n);",
+          "template": [
+            "const CompletedTasks = () => (\n  <HistoryModalRow",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Completed tasks (2)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Completed tasks and their original dates appear here.",
+              "space": "\n    "
+            },
+            "\n  </HistoryModalRow>\n);"
+          ]
+        },
+        "components-history-modal-row--earlier-goals": {
+          "id": "components-history-modal-row--earlier-goals",
+          "name": "Earlier Goals",
+          "snippet": "const EarlierGoals = () => (\n  <HistoryModalRow label=\"Paused and earlier goals (3)\">\n    Previous goals retain their updates and status controls.\n  </HistoryModalRow>\n);",
+          "template": [
+            "const EarlierGoals = () => (\n  <HistoryModalRow",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Paused and earlier goals (3)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Previous goals retain their updates and status controls.",
+              "space": "\n    "
+            },
+            "\n  </HistoryModalRow>\n);"
+          ]
+        },
+        "components-history-modal-row--empty": {
+          "id": "components-history-modal-row--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <HistoryModalRow label=\"Paused and earlier goals (0)\">\n    No paused or earlier goals yet.\n  </HistoryModalRow>\n);",
+          "template": [
+            "const Empty = () => (\n  <HistoryModalRow",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Paused and earlier goals (0)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    No paused or earlier goals yet.",
+              "space": "\n    "
+            },
+            "\n  </HistoryModalRow>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

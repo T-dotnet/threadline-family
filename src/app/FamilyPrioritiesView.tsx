@@ -1,3 +1,4 @@
+import { HistoryModalRow } from "../ui/history-modal-row";
 import { FamilyChoiceButton } from "../ui/family";
 import { ArrowRight, ChevronRight, ClipboardList, Clock3, Info, Pause, Target } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -39,7 +40,6 @@ export function FamilyPrioritiesView({ patientId, onOpenStory, onOpenReviews, on
   const { state } = useDemo();
   const picture = familyPriorities(state, patientId);
   const [dialog, setDialog] = useState<GoalDialog | null>(null);
-  const [archiveOpen, setArchiveOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [connection, setConnection] = useState<Connection>("priorities");
@@ -60,10 +60,9 @@ export function FamilyPrioritiesView({ patientId, onOpenStory, onOpenReviews, on
       <FamilySectionLabel>Goals</FamilySectionLabel><div className="family-priority-section-heading"><SectionHeading id="family-priority-title">What your family is working towards.</SectionHeading></div>
       {notice ? <p role="status" className="family-priority-notice">{notice}</p> : null}
       {picture.current.length ? <div className="family-priority-timeline">{picture.current.map((item) => <PriorityRow key={item.goal.id} item={item} onUpdate={() => setDialog({ type: "update", goalId: item.goal.id })} onViewUpdates={() => setDialog({ type: "history", goalId: item.goal.id })} />)}</div> : <EmptyState icon={Target} title="Start with something that matters to your family" description="A goal can be a small change in everyday life, something to work towards or something you would like to notice more of." action={<Button onClick={() => setDialog({ type: "create" })}>Set a goal</Button>} />}
-    <Disclosure className={picture.current.length ? "border-t-0" : undefined} open={archiveOpen} onToggle={(event) => setArchiveOpen(event.currentTarget.open)}>
-      <summary>Paused and earlier goals ({picture.goals.filter(item => item.status !== "active").length})</summary>
-      {archiveOpen ? <div className="space-y-4 pt-5"><p className="text-sm text-text-secondary">Your previous goals and updates stay here. Open a goal to resume or restart it.</p>{picture.goals.filter(item => item.status !== "active").map(item => <RecordRow key={item.goal.id} title={item.goal.title} metadata={item.status} actions={<Button variant="secondary" onClick={() => setDialog({ type: "history", goalId: item.goal.id })}>View goal and updates</Button>} />)}{!picture.goals.some(item => item.status !== "active") ? <p>No paused or earlier goals yet.</p> : null}</div> : null}
-    </Disclosure>
+    <HistoryModalRow key={patientId} label={`Paused and earlier goals (${picture.goals.filter(item => item.status !== "active").length})`}>
+      <div className="space-y-4"><p className="text-sm text-text-secondary">Your previous goals and updates stay here. Open a goal to resume or restart it.</p>{picture.goals.filter(item => item.status !== "active").map(item => <RecordRow key={item.goal.id} title={item.goal.title} metadata={item.status} actions={<Button variant="secondary" onClick={() => setDialog({ type: "history", goalId: item.goal.id })}>View goal and updates</Button>} />)}{!picture.goals.some(item => item.status !== "active") ? <p>No paused or earlier goals yet.</p> : null}</div>
+    </HistoryModalRow>
     </section>
 
 

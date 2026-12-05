@@ -5,7 +5,7 @@ import { displayDate } from "../domain/longitudinal";
 import { familyVisibleRequests } from "../domain/story";
 import { Button } from "../ui/button";
 import { RecordRow } from "../ui/record-row";
-import { Disclosure } from "../ui/disclosure";
+import { HistoryModalRow } from "../ui/history-modal-row";
 import { FamilySectionLabel } from "../ui/family/surface";
 import { EmptyState, SectionHeading } from "../ui/section";
 import { useDemo } from "./use-demo";
@@ -97,6 +97,6 @@ export function FamilyTaskSection({ patientId, onOpenQuestionnaire }: { patientI
       <p className="text-sm text-text-secondary" aria-live="polite">{pageStart + 1}–{Math.min(pageStart + pageSize, open.length)} of {open.length} tasks</p>
       <div className="flex gap-2"><Button variant="ghost" aria-label="Previous tasks" disabled={currentPage === 0 || Boolean(busy)} onClick={() => setTaskPage({ patientId, index: currentPage - 1 })}>Previous</Button><Button variant="secondary" aria-label="Next tasks" disabled={currentPage === lastPage || Boolean(busy)} onClick={() => setTaskPage({ patientId, index: currentPage + 1 })}>Next</Button></div>
     </nav> : null}
-    {completed.length ? <Disclosure className="family-completed-tasks"><summary>Completed tasks ({completed.length})</summary><div className="family-practical-task-list" role="list" aria-label="Completed tasks">{completed.map((task) => <div role="listitem" key={task.id}>{row(task)}</div>)}</div></Disclosure> : null}
+    {completed.length ? <HistoryModalRow key={patientId} label={`Completed tasks (${completed.length})`} busy={Boolean(busy)} className="border-t border-divider"><div className="family-practical-task-list" role="list" aria-label="Completed tasks">{completed.map((task) => <div role="listitem" key={task.id}>{row(task)}</div>)}</div></HistoryModalRow> : null}
   </section>;
 }

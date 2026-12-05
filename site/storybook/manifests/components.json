@@ -62,6 +62,16 @@
         "$ref": "../services/core/story-docs/foundations-master-tokens.json#/components/foundations-master-tokens"
       }
     },
+    "components-history-modal-row": {
+      "id": "components-history-modal-row",
+      "name": "HistoryModalRow",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-history-modal-row.json#/components/components-history-modal-row"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-history-modal-row.json#/components/components-history-modal-row"
+      }
+    },
     "components-content-and-layout": {
       "id": "components-content-and-layout",
       "name": "Contentandlayout",
