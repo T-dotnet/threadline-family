@@ -1,0 +1,133 @@
+{
+  "components": {
+    "components-content-and-layout": {
+      "id": "components-content-and-layout",
+      "name": "Contentandlayout",
+      "path": "./src/stories/family-system/Layout.stories.tsx",
+      "import": "import { Button } from '../../ui/button';\nimport {\n  Divider,\n  DividerList,\n  EmptyState,\n  PageHeader,\n  Section,\n  SectionContent,\n  SectionHeader,\n  SectionHeading,\n} from '../../ui/section';\nimport { FamilySectionLabel, FamilySurface } from '../../ui/family/surface';\nimport { LabelValue, LabelValueList } from '../../ui/label-value';\nimport { Plus } from 'lucide-react';\nimport { RecordHeading, RecordMetadata, RecordText } from '../../ui/record-timeline';\nimport { UiThemeProvider } from '../../ui/ui-theme';",
+      "stories": {
+        "components-content-and-layout--page-header-master": {
+          "id": "components-content-and-layout--page-header-master",
+          "name": "Page Header Master",
+          "snippet": "const PageHeaderMaster = () => <div className=\"family-workspace\" style={frame}><PageHeader context=\"Your family workspace\" title=\"Ready when you are.\" description=\"One shared header controls page type, supporting text and action spacing.\" actions={<Button><Plus className=\"size-4\" aria-hidden=\"true\" />Add a note</Button>} /></div>;",
+          "template": [
+            "const PageHeaderMaster = () => <div className=\"family-workspace\" style={frame}><PageHeader context=\"Your family workspace\" title=\"Ready when you are.\" description=\"One shared header controls page type, supporting text and action spacing.\" actions={<Button><Plus className=\"size-4\" aria-hidden=\"true\" />Add a note</Button>} /></div>;"
+          ]
+        },
+        "components-content-and-layout--heading-hierarchy": {
+          "id": "components-content-and-layout--heading-hierarchy",
+          "name": "Heading Hierarchy",
+          "snippet": "const HeadingHierarchy = () => <div className=\"family-workspace space-y-8\" style={frame}><FamilySectionLabel>Section label</FamilySectionLabel><SectionHeading>A section heading</SectionHeading><SectionHeading level={3}>A subsection heading</SectionHeading><RecordHeading>A record heading</RecordHeading><RecordText>Body text keeps original words and source detail readable.</RecordText><RecordMetadata>Family observation · 4 Dec 2026</RecordMetadata></div>;",
+          "template": [
+            "const HeadingHierarchy = () => <div className=\"family-workspace space-y-8\" style={frame}><FamilySectionLabel>Section label</FamilySectionLabel><SectionHeading>A section heading</SectionHeading><SectionHeading level={3}>A subsection heading</SectionHeading><RecordHeading>A record heading</RecordHeading><RecordText>Body text keeps original words and source detail readable.</RecordText><RecordMetadata>Family observation · 4 Dec 2026</RecordMetadata></div>;"
+          ]
+        },
+        "components-content-and-layout--section-master": {
+          "id": "components-content-and-layout--section-master",
+          "name": "Section Master",
+          "snippet": "const SectionMaster = () => <Section><SectionHeader heading=\"A shared section\" description=\"Header, actions and content use the same slots everywhere.\" actions={<Button variant=\"outline\">View details</Button>} /><SectionContent><p className=\"text-sm text-text-secondary\">The section uses one divider and the shared content rhythm.</p></SectionContent></Section>;",
+          "template": [
+            "const SectionMaster = () => <Section><SectionHeader heading=\"A shared section\" description=\"Header, actions and content use the same slots everywhere.\" actions={<Button variant=\"outline\">View details</Button>} /><SectionContent><p className=\"text-sm text-text-secondary\">The section uses one divider and the shared content rhythm.</p></SectionContent></Section>;"
+          ]
+        },
+        "components-content-and-layout--compact-section": {
+          "id": "components-content-and-layout--compact-section",
+          "name": "Compact Section",
+          "snippet": "const CompactSection = () => <Section><SectionHeader variant=\"compact\" heading=\"A compact section\" /><SectionContent variant=\"embedded\"><RecordText>A compact section preserves heading hierarchy and body typography.</RecordText></SectionContent></Section>;",
+          "template": [
+            "const CompactSection = () => <Section><SectionHeader variant=\"compact\" heading=\"A compact section\" /><SectionContent variant=\"embedded\"><RecordText>A compact section preserves heading hierarchy and body typography.</RecordText></SectionContent></Section>;"
+          ]
+        },
+        "components-content-and-layout--embedded-section": {
+          "id": "components-content-and-layout--embedded-section",
+          "name": "Embedded Section",
+          "snippet": "const EmbeddedSection = () => <FamilySurface><SectionHeader variant=\"embedded\" heading=\"Inside a surface\" description=\"The same section slots can be embedded.\" /><SectionContent variant=\"flush\"><RecordText>Content keeps its shared master typography.</RecordText></SectionContent></FamilySurface>;",
+          "template": [
+            "const EmbeddedSection = () => <FamilySurface><SectionHeader variant=\"embedded\" heading=\"Inside a surface\" description=\"The same section slots can be embedded.\" /><SectionContent variant=\"flush\"><RecordText>Content keeps its shared master typography.</RecordText></SectionContent></FamilySurface>;"
+          ]
+        },
+        "components-content-and-layout--surface-tones": {
+          "id": "components-content-and-layout--surface-tones",
+          "name": "Surface Tones",
+          "snippet": "const SurfaceTones = () => <div className=\"grid gap-6 md:grid-cols-3\">{([\"white\", \"mint\", \"cream\"] as const).map(tone => <FamilySurface key={tone} tone={tone}><FamilySectionLabel>{tone}</FamilySectionLabel><SectionHeading level={3}>A reusable surface</SectionHeading><p className=\"mt-4 text-sm leading-6 text-text-secondary\">Use the tone and padding API to compose a section.</p></FamilySurface>)}</div>;",
+          "template": [
+            "const SurfaceTones = () => <div className=\"grid gap-6 md:grid-cols-3\">{([\"white\", \"mint\", \"cream\"] as const).map(tone => <FamilySurface key={tone} tone={tone}><FamilySectionLabel>{tone}</FamilySectionLabel><SectionHeading level={3}>A reusable surface</SectionHeading><p className=\"mt-4 text-sm leading-6 text-text-secondary\">Use the tone and padding API to compose a section.</p></FamilySurface>)}</div>;"
+          ]
+        },
+        "components-content-and-layout--surface-padding": {
+          "id": "components-content-and-layout--surface-padding",
+          "name": "Surface Padding",
+          "snippet": "const SurfacePadding = () => <div className=\"grid gap-6 md:grid-cols-3\">{([\"regular\", \"compact\", \"none\"] as const).map(padding => <FamilySurface key={padding} padding={padding}><RecordHeading>{padding} padding</RecordHeading><RecordText>Spacing comes from the master.</RecordText></FamilySurface>)}</div>;",
+          "template": [
+            "const SurfacePadding = () => <div className=\"grid gap-6 md:grid-cols-3\">{([\"regular\", \"compact\", \"none\"] as const).map(padding => <FamilySurface key={padding} padding={padding}><RecordHeading>{padding} padding</RecordHeading><RecordText>Spacing comes from the master.</RecordText></FamilySurface>)}</div>;"
+          ]
+        },
+        "components-content-and-layout--data-pairs": {
+          "id": "components-content-and-layout--data-pairs",
+          "name": "Data Pairs",
+          "snippet": "const DataPairs = () => <LabelValueList><LabelValue label=\"Recorded by\">Family member</LabelValue><LabelValue label=\"Original date\" detail=\"Source dates remain attached to the record.\">4 Dec 2026</LabelValue><LabelValue label=\"Stored on\">This device</LabelValue><LabelValue label=\"Shared with\" actions={<Button variant=\"link\">View access</Button>}>Care team</LabelValue></LabelValueList>;",
+          "template": [
+            "const DataPairs = () => <LabelValueList><LabelValue label=\"Recorded by\">Family member</LabelValue><LabelValue label=\"Original date\" detail=\"Source dates remain attached to the record.\">4 Dec 2026</LabelValue><LabelValue label=\"Stored on\">This device</LabelValue><LabelValue label=\"Shared with\" actions={<Button variant=\"link\">View access</Button>}>Care team</LabelValue></LabelValueList>;"
+          ]
+        },
+        "components-content-and-layout--record-list": {
+          "id": "components-content-and-layout--record-list",
+          "name": "Record List",
+          "snippet": "const RecordList = () => <DividerList>{[\"An everyday observation\", \"Something that went well\", \"A shared care update\"].map(title => <article key={title} className=\"py-5\"><RecordHeading>{title}</RecordHeading><RecordMetadata className=\"mt-2\">Synthetic example · 4 Dec 2026</RecordMetadata><RecordText className=\"mt-3\">The same record title, metadata and narrative masters are used across the app.</RecordText></article>)}</DividerList>;",
+          "template": [
+            "const RecordList = () => <DividerList>{[\"An everyday observation\", \"Something that went well\", \"A shared care update\"].map(title => <article key={title} className=\"py-5\"><RecordHeading>{title}</RecordHeading><RecordMetadata className=\"mt-2\">Synthetic example · 4 Dec 2026</RecordMetadata><RecordText className=\"mt-3\">The same record title, metadata and narrative masters are used across the app.</RecordText></article>)}</DividerList>;"
+          ]
+        },
+        "components-content-and-layout--divider-master": {
+          "id": "components-content-and-layout--divider-master",
+          "name": "Divider Master",
+          "snippet": "const DividerMaster = () => <div className=\"space-y-6\"><RecordText>One section of information.</RecordText><Divider /><RecordText>The next section of information.</RecordText></div>;",
+          "template": [
+            "const DividerMaster = () => <div className=\"space-y-6\"><RecordText>One section of information.</RecordText><Divider /><RecordText>The next section of information.</RecordText></div>;"
+          ]
+        },
+        "components-content-and-layout--empty-with-action": {
+          "id": "components-content-and-layout--empty-with-action",
+          "name": "Empty With Action",
+          "snippet": "const EmptyWithAction = () => <EmptyState icon={FolderOpen} title=\"No documents added yet\" description=\"Your documents will appear here after you add them.\" action={<Button>Add a document</Button>} />;",
+          "template": [
+            "const EmptyWithAction = () => <EmptyState icon={FolderOpen} title=\"No documents added yet\" description=\"Your documents will appear here after you add them.\" action={<Button>Add a document</Button>} />;"
+          ]
+        },
+        "components-content-and-layout--empty-compact": {
+          "id": "components-content-and-layout--empty-compact",
+          "name": "Empty Compact",
+          "snippet": "const EmptyCompact = () => <EmptyState compact title=\"No earlier updates\" description=\"Earlier updates remain available when they are recorded.\" />;",
+          "template": [
+            "const EmptyCompact = () => <EmptyState compact title=\"No earlier updates\" description=\"Earlier updates remain available when they are recorded.\" />;"
+          ]
+        },
+        "components-content-and-layout--family-theme": {
+          "id": "components-content-and-layout--family-theme",
+          "name": "Family Theme",
+          "snippet": "const FamilyTheme = () => <UiThemeProvider value=\"family\"><FamilySurface tone=\"mint\"><FamilySectionLabel>Family theme context</FamilySectionLabel><SectionHeading level={3}>One context for the app and its dialogs.</SectionHeading><div className=\"mt-5\"><Button>Family action</Button></div></FamilySurface></UiThemeProvider>;",
+          "template": [
+            "const FamilyTheme = () => <UiThemeProvider value=\"family\"><FamilySurface tone=\"mint\"><FamilySectionLabel>Family theme context</FamilySectionLabel><SectionHeading level={3}>One context for the app and its dialogs.</SectionHeading><div className=\"mt-5\"><Button>Family action</Button></div></FamilySurface></UiThemeProvider>;"
+          ]
+        },
+        "components-content-and-layout--section-heading-presentations": {
+          "id": "components-content-and-layout--section-heading-presentations",
+          "name": "Section Heading Presentations",
+          "snippet": "const SectionHeadingPresentations = () => <div className=\"space-y-8\">{([\"ready\", \"tasks\", \"overview\"] as const).map(presentation => <SectionHeading key={presentation} presentation={presentation}>{presentation} section heading</SectionHeading>)}</div>;",
+          "template": [
+            "const SectionHeadingPresentations = () => <div className=\"space-y-8\">{([\"ready\", \"tasks\", \"overview\"] as const).map(presentation => <SectionHeading key={presentation} presentation={presentation}>{presentation} section heading</SectionHeading>)}</div>;"
+          ]
+        },
+        "components-content-and-layout--upload-surface-densities": {
+          "id": "components-content-and-layout--upload-surface-densities",
+          "name": "Upload Surface Densities",
+          "snippet": "const UploadSurfaceDensities = () => <FamilySurface tone=\"mint\" padding=\"upload-frame\"><FamilySurface padding=\"upload-content\"><SectionHeading>Upload composition</SectionHeading><RecordText>Responsive spacing is owned by named surface densities.</RecordText></FamilySurface></FamilySurface>;",
+          "template": [
+            "const UploadSurfaceDensities = () => <FamilySurface tone=\"mint\" padding=\"upload-frame\"><FamilySurface padding=\"upload-content\"><SectionHeading>Upload composition</SectionHeading><RecordText>Responsive spacing is owned by named surface densities.</RecordText></FamilySurface></FamilySurface>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

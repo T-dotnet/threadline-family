@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-fields-and-choices": {
+      "id": "components-fields-and-choices",
+      "name": "Fieldsandchoices",
+      "path": "./src/stories/family-system/Fields.stories.tsx",
+      "import": "import { Checkbox, Input, Radio, Select, Textarea } from '../../ui/input';\nimport { FamilyQuestionOption } from '../../ui/family/question-option';\nimport { FormField } from '../../ui/form';",
+      "stories": {
+        "components-fields-and-choices--text-field": {
+          "id": "components-fields-and-choices--text-field",
+          "name": "Text Field",
+          "snippet": "const TextField = () => <div className=\"max-w-md\"><FormField label=\"What did you notice?\"><Input placeholder=\"A moment from today\" /></FormField></div>;",
+          "template": [
+            "const TextField = () => <div className=\"max-w-md\"><FormField label=\"What did you notice?\"><Input placeholder=\"A moment from today\" /></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--long-answer": {
+          "id": "components-fields-and-choices--long-answer",
+          "name": "Long Answer",
+          "snippet": "const LongAnswer = () => <div className=\"max-w-xl\"><FormField label=\"Your note\"><Textarea placeholder=\"Write in your family's own words.\" /></FormField></div>;",
+          "template": [
+            "const LongAnswer = () => <div className=\"max-w-xl\"><FormField label=\"Your note\"><Textarea placeholder=\"Write in your family's own words.\" /></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--dropdown": {
+          "id": "components-fields-and-choices--dropdown",
+          "name": "Dropdown",
+          "snippet": "const Dropdown = () => <div className=\"max-w-md\"><FormField label=\"Show updates\"><Select defaultValue=\"all\"><option value=\"all\">All updates</option><option value=\"family\">Family observations</option><option value=\"summary\">Shared summaries</option></Select></FormField></div>;",
+          "template": [
+            "const Dropdown = () => <div className=\"max-w-md\"><FormField label=\"Show updates\"><Select defaultValue=\"all\"><option value=\"all\">All updates</option><option value=\"family\">Family observations</option><option value=\"summary\">Shared summaries</option></Select></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--date-field": {
+          "id": "components-fields-and-choices--date-field",
+          "name": "Date Field",
+          "snippet": "const DateField = () => <div className=\"max-w-md\"><FormField label=\"Observation date\"><Input type=\"date\" defaultValue=\"2026-12-04\" /></FormField></div>;",
+          "template": [
+            "const DateField = () => <div className=\"max-w-md\"><FormField label=\"Observation date\"><Input type=\"date\" defaultValue=\"2026-12-04\" /></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--error": {
+          "id": "components-fields-and-choices--error",
+          "name": "Error",
+          "snippet": "const Error = () => <div className=\"max-w-md\"><FormField label=\"Your note\"><Input aria-invalid=\"true\" aria-describedby=\"note-error\" /></FormField><p id=\"note-error\" className=\"mt-2 text-sm text-error\">Add a note before saving.</p></div>;",
+          "template": [
+            "const Error = () => <div className=\"max-w-md\"><FormField label=\"Your note\"><Input aria-invalid=\"true\" aria-describedby=\"note-error\" /></FormField><p id=\"note-error\" className=\"mt-2 text-sm text-error\">Add a note before saving.</p></div>;"
+          ]
+        },
+        "components-fields-and-choices--disabled": {
+          "id": "components-fields-and-choices--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <div className=\"max-w-md\"><FormField label=\"Saving your note\"><Input disabled value=\"An example note\" readOnly /></FormField></div>;",
+          "template": [
+            "const Disabled = () => <div className=\"max-w-md\"><FormField label=\"Saving your note\"><Input disabled value=\"An example note\" readOnly /></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--selection-controls": {
+          "id": "components-fields-and-choices--selection-controls",
+          "name": "Selection Controls",
+          "snippet": "const SelectionControls = () => <div className=\"space-y-4 text-sm\"><label className=\"flex items-center gap-3\"><Checkbox />Include original dates</label><label className=\"flex items-center gap-3\"><Radio name=\"source\" defaultChecked />Show all sources</label><label className=\"flex items-center gap-3\"><Radio name=\"source\" />Show family entries</label></div>;",
+          "template": [
+            "const SelectionControls = () => <div className=\"space-y-4 text-sm\"><label className=\"flex items-center gap-3\"><Checkbox />Include original dates</label><label className=\"flex items-center gap-3\"><Radio name=\"source\" defaultChecked />Show all sources</label><label className=\"flex items-center gap-3\"><Radio name=\"source\" />Show family entries</label></div>;"
+          ]
+        },
+        "components-fields-and-choices--question-choices": {
+          "id": "components-fields-and-choices--question-choices",
+          "name": "Question Choices",
+          "snippet": "const QuestionChoices = () => <ChoiceExample />;",
+          "template": [
+            "const QuestionChoices = () => <ChoiceExample />;"
+          ]
+        },
+        "components-fields-and-choices--selected-choice": {
+          "id": "components-fields-and-choices--selected-choice",
+          "name": "Selected Choice",
+          "snippet": "const SelectedChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected>A selected response</FamilyQuestionOption></div>;",
+          "template": [
+            "const SelectedChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected>A selected response</FamilyQuestionOption></div>;"
+          ]
+        },
+        "components-fields-and-choices--disabled-choice": {
+          "id": "components-fields-and-choices--disabled-choice",
+          "name": "Disabled Choice",
+          "snippet": "const DisabledChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected={false} disabled>A disabled response</FamilyQuestionOption></div>;",
+          "template": [
+            "const DisabledChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected={false} disabled>A disabled response</FamilyQuestionOption></div>;"
+          ]
+        },
+        "components-fields-and-choices--required-field": {
+          "id": "components-fields-and-choices--required-field",
+          "name": "Required Field",
+          "snippet": "const RequiredField = () => <div className=\"max-w-md\"><FormField label=\"Your note\" required><Input required placeholder=\"A required example field\" /></FormField></div>;",
+          "template": [
+            "const RequiredField = () => <div className=\"max-w-md\"><FormField label=\"Your note\" required><Input required placeholder=\"A required example field\" /></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--invalid-multiline": {
+          "id": "components-fields-and-choices--invalid-multiline",
+          "name": "Invalid Multiline",
+          "snippet": "const InvalidMultiline = () => <div className=\"max-w-xl\"><FormField label=\"Your note\" required><Textarea aria-invalid=\"true\" aria-describedby=\"textarea-example-error\" required /></FormField><p id=\"textarea-example-error\" className=\"mt-2 text-sm text-error\">Add a note before saving.</p></div>;",
+          "template": [
+            "const InvalidMultiline = () => <div className=\"max-w-xl\"><FormField label=\"Your note\" required><Textarea aria-invalid=\"true\" aria-describedby=\"textarea-example-error\" required /></FormField><p id=\"textarea-example-error\" className=\"mt-2 text-sm text-error\">Add a note before saving.</p></div>;"
+          ]
+        },
+        "components-fields-and-choices--disabled-dropdown": {
+          "id": "components-fields-and-choices--disabled-dropdown",
+          "name": "Disabled Dropdown",
+          "snippet": "const DisabledDropdown = () => <div className=\"max-w-md\"><FormField label=\"Source\"><Select disabled defaultValue=\"family\"><option value=\"family\">Family observation</option></Select></FormField></div>;",
+          "template": [
+            "const DisabledDropdown = () => <div className=\"max-w-md\"><FormField label=\"Source\"><Select disabled defaultValue=\"family\"><option value=\"family\">Family observation</option></Select></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--read-only-field": {
+          "id": "components-fields-and-choices--read-only-field",
+          "name": "Read Only Field",
+          "snippet": "const ReadOnlyField = () => <div className=\"max-w-md\"><FormField label=\"Original reporter\"><Input readOnly value=\"Family member\" /></FormField></div>;",
+          "template": [
+            "const ReadOnlyField = () => <div className=\"max-w-md\"><FormField label=\"Original reporter\"><Input readOnly value=\"Family member\" /></FormField></div>;"
+          ]
+        },
+        "components-fields-and-choices--disabled-selection-controls": {
+          "id": "components-fields-and-choices--disabled-selection-controls",
+          "name": "Disabled Selection Controls",
+          "snippet": "const DisabledSelectionControls = () => <div className=\"space-y-4 text-sm\"><label className=\"flex items-center gap-3\"><Checkbox disabled defaultChecked />An existing choice</label><label className=\"flex items-center gap-3\"><Checkbox disabled />An unavailable choice</label><label className=\"flex items-center gap-3\"><Radio disabled defaultChecked name=\"disabled-source\" />Selected source</label></div>;",
+          "template": [
+            "const DisabledSelectionControls = () => <div className=\"space-y-4 text-sm\"><label className=\"flex items-center gap-3\"><Checkbox disabled defaultChecked />An existing choice</label><label className=\"flex items-center gap-3\"><Checkbox disabled />An unavailable choice</label><label className=\"flex items-center gap-3\"><Radio disabled defaultChecked name=\"disabled-source\" />Selected source</label></div>;"
+          ]
+        },
+        "components-fields-and-choices--long-choice": {
+          "id": "components-fields-and-choices--long-choice",
+          "name": "Long Choice",
+          "snippet": "const LongChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected>An example response with enough words to show how the master wraps over several lines on a narrow screen.</FamilyQuestionOption></div>;",
+          "template": [
+            "const LongChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected>An example response with enough words to show how the master wraps over several lines on a narrow screen.</FamilyQuestionOption></div>;"
+          ]
+        },
+        "components-fields-and-choices--seven-ordered-choices": {
+          "id": "components-fields-and-choices--seven-ordered-choices",
+          "name": "Seven Ordered Choices",
+          "snippet": "const SevenOrderedChoices = () => <SevenChoicesExample />;",
+          "template": [
+            "const SevenOrderedChoices = () => <SevenChoicesExample />;"
+          ]
+        },
+        "components-fields-and-choices--selected-disabled-choice": {
+          "id": "components-fields-and-choices--selected-disabled-choice",
+          "name": "Selected Disabled Choice",
+          "snippet": "const SelectedDisabledChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected disabled>A previously selected response while saving</FamilyQuestionOption></div>;",
+          "template": [
+            "const SelectedDisabledChoice = () => <div className=\"max-w-md\"><FamilyQuestionOption selected disabled>A previously selected response while saving</FamilyQuestionOption></div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

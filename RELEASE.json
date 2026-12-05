@@ -1,6 +1,23 @@
 {
-  "source_checkpoint": "/Users/danielenicoletti/Documents/ChatGPT/Treadline review/local-server/checkpoints/family-5195-green-note-20261205T015754Z/source",
-  "released_at": "2026-12-05T02:01:22.735897+00:00",
-  "scope": "Family UI only, synthetic browser-local preview",
-  "local_index_sha256": "e76fe0bfa77c5cf192ecd91b8d2f211893df9872526d40f2e19144d42b4cff8b"
+  "version": "5197",
+  "source_checkpoint": "/Users/danielenicoletti/Documents/ChatGPT/Treadline review/local-server/checkpoints/family-parity-5197-20261205/source",
+  "released_at": "2026-12-05T02:29:17.915482+00:00",
+  "scope": "Family-only synthetic browser-local preview",
+  "local_index_sha256": "d1556a884f651ded30558e9ee8db115bd157f64cbdc5d4cfa7daf0b0e6d5a36f",
+  "validation": {
+    "family_regression_tests": 208,
+    "legal_tests": 5,
+    "typecheck": "passed",
+    "ui_masters": "passed"
+  },
+  "intentional_hosted_adaptations": [
+    "src/main.tsx",
+    "preview/ux/use-demo.tsx",
+    "preview/ux/vite.config.ts",
+    ".storybook-family/manager.ts",
+    "src/stories/family-system/Buttons.stories.tsx",
+    "src/stories/family-system/Reference.stories.tsx"
+  ],
+  "hosted_index_sha256": "bb02832e3c7534846723797d97aebe62b96d93fdc5b420eaf06d8a462c79455b",
+  "catalogue_index_sha256": "97e41934f69afeb0d46ba85561689583949ba1a2a456936f8792ca2beeff16a2"
 }

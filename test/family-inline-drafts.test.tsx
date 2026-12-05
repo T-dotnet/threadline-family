@@ -40,7 +40,7 @@ describe("Family inline drafts", () => {
     fireEvent.change(screen.getByLabelText("Type"), { target: { value: "strength" } });
     fireEvent.change(screen.getByLabelText("Date"), { target: { value: "2026-12-01" } });
     fireEvent.click(screen.getByRole("link", { name: "Settings" }));
-    await screen.findByRole("heading", { name: "Profile" });
+    await screen.findByRole("heading", { name: "Settings" });
     const unload = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(unload);
     expect(unload.defaultPrevented).toBe(true);

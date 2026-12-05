@@ -1,0 +1,859 @@
+{
+  "components": {
+    "components-buttons": {
+      "id": "components-buttons",
+      "name": "Button",
+      "path": "./src/stories/family-system/Buttons.stories.tsx",
+      "import": "import { ArrowRight, BookOpen, MessageCircle, Plus } from 'lucide-react';\nimport { Button, ButtonLink } from '../../ui/button';\nimport { FamilyIconButton, FamilyIconLink } from '../../ui/family/icon-button';",
+      "stories": {
+        "components-buttons--mint": {
+          "id": "components-buttons--mint",
+          "name": "Mint",
+          "snippet": "const Mint = () => (\n  <Button variant=\"mint\" disabled={false} isLoading={false}>\n    Continue\n  </Button>\n);",
+          "template": [
+            "const Mint = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mint\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Continue",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--primary": {
+          "id": "components-buttons--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Button variant=\"primary\" disabled={false} isLoading={false}>\n    Continue\n  </Button>\n);",
+          "template": [
+            "const Primary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Continue",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--muted": {
+          "id": "components-buttons--muted",
+          "name": "Muted",
+          "snippet": "const Muted = () => (\n  <Button variant=\"muted\" disabled={false} isLoading={false}>\n    Maybe later\n  </Button>\n);",
+          "template": [
+            "const Muted = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Maybe later",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--outline": {
+          "id": "components-buttons--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => (\n  <Button variant=\"outline\" disabled={false} isLoading={false}>\n    View details\n  </Button>\n);",
+          "template": [
+            "const Outline = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    View details",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--white": {
+          "id": "components-buttons--white",
+          "name": "White",
+          "snippet": "const White = () => (\n  <Button variant=\"white\" disabled={false} isLoading={false}>\n    Continue\n  </Button>\n);",
+          "template": [
+            "const White = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"white\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Continue",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--slate": {
+          "id": "components-buttons--slate",
+          "name": "Slate",
+          "snippet": "const Slate = () => (\n  <Button variant=\"slate\" disabled={false} isLoading={false}>\n    Continue\n  </Button>\n);",
+          "template": [
+            "const Slate = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"slate\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Continue",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--ghost": {
+          "id": "components-buttons--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => (\n  <Button variant=\"ghost\" disabled={false} isLoading={false}>\n    All questionnaires\n  </Button>\n);",
+          "template": [
+            "const Ghost = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    All questionnaires",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--link": {
+          "id": "components-buttons--link",
+          "name": "Link",
+          "snippet": "const Link = () => (\n  <Button variant=\"link\" disabled={false} isLoading={false}>\n    Read more\n  </Button>\n);",
+          "template": [
+            "const Link = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"link\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Read more",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--destructive": {
+          "id": "components-buttons--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <Button variant=\"danger\" disabled={false} isLoading={false}>\n    Discard changes\n  </Button>\n);",
+          "template": [
+            "const Destructive = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Discard changes",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--disabled": {
+          "id": "components-buttons--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Button variant=\"mint\" disabled isLoading={false}>\n    Continue\n  </Button>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mint\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Continue",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--loading": {
+          "id": "components-buttons--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <Button variant=\"mint\" disabled={false} isLoading>\n    Saving...\n  </Button>\n);",
+          "template": [
+            "const Loading = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mint\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Saving...",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--with-icon": {
+          "id": "components-buttons--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button variant=\"mint\" disabled={false} isLoading={false}>\n    <>Add a note<Plus className=\"size-4\" aria-hidden=\"true\" /></>\n  </Button>\n);",
+          "template": [
+            "const WithIcon = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mint\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>Add a note<Plus className=\"size-4\" aria-hidden=\"true\" /></>",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--full-width": {
+          "id": "components-buttons--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => (\n  <Button variant=\"mint\" disabled={false} isLoading={false} fullWidth>\n    <>Continue<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></>\n  </Button>\n);",
+          "template": [
+            "const FullWidth = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mint\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>Continue<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></>",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--navigation-link": {
+          "id": "components-buttons--navigation-link",
+          "name": "Navigation Link",
+          "snippet": "const NavigationLink = () => <ButtonLink href=\"/?view=family\" variant=\"mint\">Open family workspace<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></ButtonLink>;",
+          "template": [
+            "const NavigationLink = () => <ButtonLink href=\"/?view=family\" variant=\"mint\">Open family workspace<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></ButtonLink>;"
+          ]
+        },
+        "components-buttons--icon-controls": {
+          "id": "components-buttons--icon-controls",
+          "name": "Icon Controls",
+          "snippet": "const IconControls = () => <IconExample />;",
+          "template": [
+            "const IconControls = () => <IconExample />;"
+          ]
+        },
+        "components-buttons--default": {
+          "id": "components-buttons--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Button variant={undefined} disabled={false} isLoading={false}>\n    Default action\n  </Button>\n);",
+          "template": [
+            "const Default = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Default action",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--brand": {
+          "id": "components-buttons--brand",
+          "name": "Brand",
+          "snippet": "const Brand = () => (\n  <Button variant=\"brand\" disabled={false} isLoading={false}>\n    Continue\n  </Button>\n);",
+          "template": [
+            "const Brand = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Continue",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--secondary": {
+          "id": "components-buttons--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <Button variant=\"secondary\" disabled={false} isLoading={false}>\n    Secondary action\n  </Button>\n);",
+          "template": [
+            "const Secondary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Secondary action",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--disabled-icon": {
+          "id": "components-buttons--disabled-icon",
+          "name": "Disabled Icon",
+          "snippet": "const DisabledIcon = () => <FamilyIconButton label=\"Notifications unavailable\" disabled><MessageCircle aria-hidden=\"true\" /></FamilyIconButton>;",
+          "template": [
+            "const DisabledIcon = () => <FamilyIconButton label=\"Notifications unavailable\" disabled><MessageCircle aria-hidden=\"true\" /></FamilyIconButton>;"
+          ]
+        },
+        "components-buttons--long-label": {
+          "id": "components-buttons--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => (\n  <Button variant=\"mint\" disabled={false} isLoading={false}>\n    An example action label that can wrap when space is limited\n  </Button>\n);",
+          "template": [
+            "const LongLabel = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mint\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "isLoading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    An example action label that can wrap when space is limited",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-buttons--presentation-recipes": {
+          "id": "components-buttons--presentation-recipes",
+          "name": "Presentation Recipes",
+          "snippet": "const PresentationRecipes = () => <div className=\"flex flex-wrap items-start gap-6\">{([\"standard\", \"questionnaire\", \"questionnaire-start\", \"caption\", \"compact\", \"strength-link\", \"insight-link\"] as const).map(presentation => <Button key={presentation} presentation={presentation} variant=\"secondary\">{presentation}</Button>)}</div>;",
+          "template": [
+            "const PresentationRecipes = () => <div className=\"flex flex-wrap items-start gap-6\">{([\"standard\", \"questionnaire\", \"questionnaire-start\", \"caption\", \"compact\", \"strength-link\", \"insight-link\"] as const).map(presentation => <Button key={presentation} presentation={presentation} variant=\"secondary\">{presentation}</Button>)}</div>;"
+          ]
+        },
+        "components-buttons--strength-action": {
+          "id": "components-buttons--strength-action",
+          "name": "Strength Action",
+          "snippet": "const StrengthAction = () => <div className=\"max-w-sm\"><Button presentation=\"strength-add\" variant=\"ghost\"><span className=\"family-picture-action-icon\"><Plus aria-hidden=\"true\" /></span><span className=\"family-strength-add-title\">Add a strength</span><small>Share an interest, a moment or something going well.</small></Button></div>;",
+          "template": [
+            "const StrengthAction = () => <div className=\"max-w-sm\"><Button presentation=\"strength-add\" variant=\"ghost\"><span className=\"family-picture-action-icon\"><Plus aria-hidden=\"true\" /></span><span className=\"family-strength-add-title\">Add a strength</span><small>Share an interest, a moment or something going well.</small></Button></div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

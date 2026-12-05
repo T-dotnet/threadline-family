@@ -12,7 +12,7 @@ import { familyLocation } from "./family-navigation";
 import { FamilySurface } from "../ui/family/surface";
 
 export function AccountOperationsPanel({ onNotice, onError = onNotice, section, supportPatientId }: { onNotice(message: string): void; onError?(message: string): void; section?: "practice" | "security" | "support"; supportPatientId?: string }) {
-  const { state, user, revokeAppSession, createSupportRequest, requestDataCorrection, recordOperationalEvent, inviteOrganisationMember, respondToOrganisationInvitation, withdrawOrganisationMembership, updateOrganisationConfiguration } = useDemo();
+  const { state, user, localPreview, revokeAppSession, createSupportRequest, requestDataCorrection, recordOperationalEvent, inviteOrganisationMember, respondToOrganisationInvitation, withdrawOrganisationMembership, updateOrganisationConfiguration } = useDemo();
   const [supportSubject, setSupportSubject] = useState("");
   const [supportCategory, setSupportCategory] = useState("technical");
   const [supportPending, setSupportPending] = useState(false);
@@ -33,7 +33,7 @@ export function AccountOperationsPanel({ onNotice, onError = onNotice, section, 
     try {
       await createSupportRequest({ category: supportCategory, urgency: supportCategory === "privacy" || supportCategory === "information_sharing" ? "priority" : "routine", subject: supportSubject, description: "No patient-specific information supplied." });
       await recordOperationalEvent("support.request", "completed", null, { category: supportCategory });
-      setSupportSubject(""); onNotice("Support request recorded. Threadline is not an emergency service and requests are not continuously monitored.");
+      setSupportSubject(""); onNotice(localPreview ? "Support request saved in this browser. It has not been sent to support." : "Support request recorded. Threadline is not an emergency service and requests are not continuously monitored.");
     } catch (cause) { onError(cause instanceof Error ? cause.message : "Unable to record the support request."); }
     finally { supportSubmitting.current = false; setSupportPending(false); }
   }

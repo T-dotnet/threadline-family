@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-protected-dialogs": {
+      "id": "components-protected-dialogs",
+      "name": "Protecteddialogs",
+      "path": "./src/stories/family-system/Dialogs.stories.tsx",
+      "import": "import { Button } from '../../ui/button';\nimport { FeedbackNotice } from '../../ui/save-feedback';\nimport { FormField, FormIntro } from '../../ui/form';\nimport { Input, Textarea } from '../../ui/input';\nimport { Modal, ModalActions } from '../../ui/modal';",
+      "stories": {
+        "components-protected-dialogs--editing": {
+          "id": "components-protected-dialogs--editing",
+          "name": "Editing",
+          "snippet": "const Editing = () => <DialogExample />;",
+          "template": [
+            "const Editing = () => <DialogExample />;"
+          ]
+        },
+        "components-protected-dialogs--unsaved-changes": {
+          "id": "components-protected-dialogs--unsaved-changes",
+          "name": "Unsaved Changes",
+          "snippet": "const UnsavedChanges = () => <DialogExample dirty />;",
+          "template": [
+            "const UnsavedChanges = () => <DialogExample dirty />;"
+          ]
+        },
+        "components-protected-dialogs--busy": {
+          "id": "components-protected-dialogs--busy",
+          "name": "Busy",
+          "snippet": "const Busy = () => <DialogExample busy />;",
+          "template": [
+            "const Busy = () => <DialogExample busy />;"
+          ]
+        },
+        "components-protected-dialogs--save-error": {
+          "id": "components-protected-dialogs--save-error",
+          "name": "Save Error",
+          "snippet": "const SaveError = () => <DialogExample error />;",
+          "template": [
+            "const SaveError = () => <DialogExample error />;"
+          ]
+        },
+        "components-protected-dialogs--retained-reply": {
+          "id": "components-protected-dialogs--retained-reply",
+          "name": "Retained Reply",
+          "snippet": "const RetainedReply = () => <RetainedReplyExample />;",
+          "template": [
+            "const RetainedReply = () => <RetainedReplyExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

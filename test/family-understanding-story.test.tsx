@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { initialDemoState } from "../src/data/fixtures";
 import { FamilyUnderstandingView } from "../src/app/FamilyUnderstandingView";
@@ -112,17 +112,19 @@ describe("Story content inside Understanding", () => {
     expect(screen.queryByText("Confidential child-only material")).not.toBeInTheDocument();
   });
 
-  it("keeps exploration focused on the merged records and omits the saved note prompt from the page", () => {
+  it("opens the complete story browser from a strength while preserving the page", async () => {
     const route = window.location.hash;
     const onOpenStory = vi.fn();
     render(content({ onOpenStory }));
     const section = screen.getByRole("region", { name: "Areas affecting Priya's day." });
     section.scrollIntoView = vi.fn();
     fireEvent.click(screen.getByRole("button", { name: "Explore in story" }));
-    expect(section).toHaveFocus();
+    const history = screen.getByText("Browse all story entries");
+    await waitFor(() => expect(history).toHaveFocus());
+    expect(screen.getByLabelText("Search contributions")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Open story" })).not.toBeInTheDocument();
     expect(screen.queryByText("A small note can keep the picture growing.")).not.toBeInTheDocument();
-    expect(section.scrollIntoView).toHaveBeenCalledOnce();
+
     expect(onOpenStory).not.toHaveBeenCalled();
     expect(window.location.hash).toBe(route);
   });

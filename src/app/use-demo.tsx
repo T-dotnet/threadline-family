@@ -41,6 +41,7 @@ const store = {
 };
 
 interface DemoContextValue {
+  localPreview?: boolean;
   state: DemoState;
   store: typeof store;
   user: DemoUser | null;

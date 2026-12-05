@@ -118,7 +118,7 @@ describe("Family notebook shortcut", () => {
 
   it.each([
     ["#/family/second-child/resources", "Resources"],
-    ["#/settings?child=second-child", "Profile"],
+    ["#/settings?child=second-child", "Settings"],
   ])("opens the selected child's note modal from %s without navigating", async (address, heading) => {
     window.history.replaceState(null, "", `/${address}`);
     await renderApp();

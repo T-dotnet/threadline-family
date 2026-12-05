@@ -1,0 +1,101 @@
+{
+  "components": {
+    "components-family-actions": {
+      "id": "components-family-actions",
+      "name": "Familyactions",
+      "path": "./src/stories/family-system/FamilyActions.stories.tsx",
+      "import": "import { ChevronLeft, Upload } from 'lucide-react';\nimport {\n  FamilyChoiceButton,\n  FamilyDropzone,\n  FamilyNavigationButton,\n  FamilyPictureAction,\n} from '../../ui/family';\nimport { FeedbackNotice } from '../../ui/save-feedback';\nimport { FileInput } from '../../ui/input';",
+      "stories": {
+        "components-family-actions--picture-action": {
+          "id": "components-family-actions--picture-action",
+          "name": "Picture Action",
+          "snippet": "const PictureAction = () => <PictureActionExample />;",
+          "template": [
+            "const PictureAction = () => <PictureActionExample />;"
+          ]
+        },
+        "components-family-actions--disabled-picture-action": {
+          "id": "components-family-actions--disabled-picture-action",
+          "name": "Disabled Picture Action",
+          "snippet": "const DisabledPictureAction = () => <FamilyPictureAction disabled icon={BookOpen} label=\"View your story\" description=\"Action unavailable\" />;",
+          "template": [
+            "const DisabledPictureAction = () => <FamilyPictureAction disabled icon={BookOpen} label=\"View your story\" description=\"Action unavailable\" />;"
+          ]
+        },
+        "components-family-actions--connection-choices": {
+          "id": "components-family-actions--connection-choices",
+          "name": "Connection Choices",
+          "snippet": "const ConnectionChoices = () => <ChoiceExample />;",
+          "template": [
+            "const ConnectionChoices = () => <ChoiceExample />;"
+          ]
+        },
+        "components-family-actions--profile-choice": {
+          "id": "components-family-actions--profile-choice",
+          "name": "Profile Choice",
+          "snippet": "const ProfileChoice = () => <FamilyChoiceButton variant=\"profile\" selected><span className=\"family-profile-avatar\" aria-hidden=\"true\">P</span><span>Priya's workspace</span></FamilyChoiceButton>;",
+          "template": [
+            "const ProfileChoice = () => <FamilyChoiceButton variant=\"profile\" selected><span className=\"family-profile-avatar\" aria-hidden=\"true\">P</span><span>Priya's workspace</span></FamilyChoiceButton>;"
+          ]
+        },
+        "components-family-actions--document-dropzone": {
+          "id": "components-family-actions--document-dropzone",
+          "name": "Document Dropzone",
+          "snippet": "const DocumentDropzone = () => <UploadExample />;",
+          "template": [
+            "const DocumentDropzone = () => <UploadExample />;"
+          ]
+        },
+        "components-family-actions--dragging-document": {
+          "id": "components-family-actions--dragging-document",
+          "name": "Dragging Document",
+          "snippet": "const DraggingDocument = () => <div className=\"family-doclocker max-w-xl\"><FamilyDropzone dragging><Upload aria-hidden=\"true\" /><span>Drop the example file here</span><small>Dragging state</small></FamilyDropzone></div>;",
+          "template": [
+            "const DraggingDocument = () => <div className=\"family-doclocker max-w-xl\"><FamilyDropzone dragging><Upload aria-hidden=\"true\" /><span>Drop the example file here</span><small>Dragging state</small></FamilyDropzone></div>;"
+          ]
+        },
+        "components-family-actions--disabled-dropzone": {
+          "id": "components-family-actions--disabled-dropzone",
+          "name": "Disabled Dropzone",
+          "snippet": "const DisabledDropzone = () => <div className=\"family-doclocker max-w-xl\"><FamilyDropzone disabled><Upload aria-hidden=\"true\" /><span>Document selection unavailable</span><small>Disabled state</small></FamilyDropzone></div>;",
+          "template": [
+            "const DisabledDropzone = () => <div className=\"family-doclocker max-w-xl\"><FamilyDropzone disabled><Upload aria-hidden=\"true\" /><span>Document selection unavailable</span><small>Disabled state</small></FamilyDropzone></div>;"
+          ]
+        },
+        "components-family-actions--navigation-collapse": {
+          "id": "components-family-actions--navigation-collapse",
+          "name": "Navigation Collapse",
+          "snippet": "const NavigationCollapse = () => <CollapseExample />;",
+          "template": [
+            "const NavigationCollapse = () => <CollapseExample />;"
+          ]
+        },
+        "components-family-actions--standalone-connection-choice": {
+          "id": "components-family-actions--standalone-connection-choice",
+          "name": "Standalone Connection Choice",
+          "snippet": "const StandaloneConnectionChoice = () => <FamilyChoiceButton selected>Selected connection</FamilyChoiceButton>;",
+          "template": [
+            "const StandaloneConnectionChoice = () => <FamilyChoiceButton selected>Selected connection</FamilyChoiceButton>;"
+          ]
+        },
+        "components-family-actions--disabled-connection-choice": {
+          "id": "components-family-actions--disabled-connection-choice",
+          "name": "Disabled Connection Choice",
+          "snippet": "const DisabledConnectionChoice = () => <FamilyChoiceButton disabled selected={false}>Connection unavailable</FamilyChoiceButton>;",
+          "template": [
+            "const DisabledConnectionChoice = () => <FamilyChoiceButton disabled selected={false}>Connection unavailable</FamilyChoiceButton>;"
+          ]
+        },
+        "components-family-actions--long-dropzone": {
+          "id": "components-family-actions--long-dropzone",
+          "name": "Long Dropzone",
+          "snippet": "const LongDropzone = () => <div className=\"max-w-xs\"><FamilyDropzone><Upload aria-hidden=\"true\" /><span>Choose a document with a longer descriptive label</span><small>The master keeps its layout without the document page wrapper.</small></FamilyDropzone></div>;",
+          "template": [
+            "const LongDropzone = () => <div className=\"max-w-xs\"><FamilyDropzone><Upload aria-hidden=\"true\" /><span>Choose a document with a longer descriptive label</span><small>The master keeps its layout without the document page wrapper.</small></FamilyDropzone></div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

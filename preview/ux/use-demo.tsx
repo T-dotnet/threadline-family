@@ -7,9 +7,8 @@ import { parseVerifiedMeasurementImport } from '../../src/domain/measurement-imp
 import { seedEvidenceExamples } from './evidence-examples';
 import { exampleReport, exampleReviewConfiguration, seedReviewExamples } from './review-examples';
 import { examplePdfArtifacts } from './review-preview';
+import { createLocalAccountActions } from './local-account-actions';
 import { usePreviewState } from './shared-state';
-
-
 
 
 const id = 'ux-client-anika';
@@ -47,9 +46,10 @@ function fixture() {
 export function DemoProvider({children}:{children:ReactNode}) {
  const {state,setState,currentState,refresh}=usePreviewState(fixture);
  useEffect(()=>{for(const [key,value] of Object.entries(state.localPdfArtifacts??{})){try{examplePdfArtifacts.set(key,Uint8Array.from(atob(String(value)),c=>c.charCodeAt(0)));}catch{/* Keep a damaged artifact unavailable. */}}},[state]);
- const [user,setUser]=useState<any>(()=>family);
+ const [sessionUser,setUser]=useState<any>(()=>family);
+ const user=sessionUser?{...sessionUser,...state.previewProfiles?.[sessionUser.id]}:null;
  function access(patientId:string) {
-  if(!user||!currentState().patients.some((patient:any)=>patient.id===patientId)||(user.role==='family'&&patientId!==id))throw new Error('This family record is unavailable to you.');
+  if(!user||currentState().previewAccessWithdrawn?.[`${user.id}:${patientId}`]||!currentState().patients.some((patient:any)=>patient.id===patientId)||(user.role==='family'&&patientId!==id))throw new Error('This family record is unavailable to you.');
  }
  function editableSession(snapshot:any,sessionId:string) {
   const session=snapshot.measurementSessions.find((item:any)=>item.id===sessionId&&item.contributorId===user?.id&&['draft','in_progress'].includes(item.status));
@@ -66,8 +66,9 @@ export function DemoProvider({children}:{children:ReactNode}) {
   return rid;
  }
  const methods=useMemo(()=>({
-  state,user,loading:false,error:null,recoveringPassword:false,
-  store:{accessiblePatients:(s:any)=>user?.role==='family'?s.patients.filter((p:any)=>p.id===id):s.patients,patientForUser:(s:any,pid:string)=>s.patients.find((p:any)=>p.id===pid&&(user?.role!=='family'||p.id===id))},
+  ...createLocalAccountActions({currentState,setState,user,access}),
+  localPreview:true, state,user,loading:false,error:null,recoveringPassword:false,
+  store:{accessiblePatients:(s:any)=>user?.role==='family'?s.patients.filter((p:any)=>p.id===id&&!s.previewAccessWithdrawn?.[`${user.id}:${p.id}`]):s.patients,patientForUser:(s:any,pid:string)=>s.patients.find((p:any)=>p.id===pid&&(user?.role!=='family'||(p.id===id&&!s.previewAccessWithdrawn?.[`${user.id}:${pid}`])))},
   refresh:async()=>refresh(),signOut:async()=>setUser(null),signIn:async()=>setUser(family),
   completeAction:async(actionId:string)=>{
    setState((s:any)=>{
@@ -284,7 +285,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   transitionGoalStatus:async(goalId:string,nextStatus:string,reason:string)=>{
    setState((s:any)=>{
     const goal=s.personalisedGoals.find((item:any)=>item.id===goalId);
-    if(!goal||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===goal.patientId)||(user.role==='family'&&(goal.patientId!==id||goal.ownerType!=='family_defined')))throw new Error('This goal status is unavailable to you.');
+    if(!goal||!user||!['clinician','family'].includes(user.role)||!s.patients.some((patient:any)=>patient.id===goal.patientId)||(user.role==='family'&&(goal.patientId!==id)))throw new Error('This goal status is unavailable to you.');
     if(!['active','paused','achieved','closed'].includes(nextStatus))throw new Error('Choose a valid goal status.');
     const previous=[...(s.goalStatusEvents??[])].filter((item:any)=>item.goalId===goalId).sort((left:any,right:any)=>right.createdAt.localeCompare(left.createdAt))[0];
     return {...s,goalStatusEvents:[...(s.goalStatusEvents??[]),{id:crypto.randomUUID(),goalId,patientId:goal.patientId,fromStatus:previous?.toStatus??goal.status,toStatus:nextStatus,reason,createdBy:user.id,createdAt:new Date().toISOString()}]};
@@ -308,9 +309,11 @@ export function DemoProvider({children}:{children:ReactNode}) {
   recordStrength:async(input:any)=>{access(input.patientId);return append('strengthReflections',input,{contributorId:user.id});},
   addPatient:async(input:any)=>{const pid=crypto.randomUUID();setState((s:any)=>({...s,patients:[...s.patients,{...input,id:pid,createdAt:new Date().toISOString()}]}));return pid;},
  }),[state,user]);
- const familyMethods=new Set(['refresh','signIn','signOut','completeAction','reopenFamilyTask','markCareCommunicationRead','startMeasurementSession','saveMeasurementResponse','submitMeasurementSession','createCareCommunication','replyCareCommunication','closeCareCommunication','createPersonalisedGoal','recordGoalProgress','transitionGoalStatus','recordSleepObservation','recordSleepDiaryEntry','recordObservation','recordStrength']);
+ const familyMethods=new Set(['refresh','signIn','signOut','completeAction','reopenFamilyTask','markCareCommunicationRead','startMeasurementSession','saveMeasurementResponse','submitMeasurementSession','createCareCommunication','replyCareCommunication','closeCareCommunication','createPersonalisedGoal','recordGoalProgress','transitionGoalStatus','recordSleepObservation','recordSleepDiaryEntry','recordObservation','recordStrength','updateOwnProfile','setNotificationPreferences','recordConsentEvent','exportPatientRecord','requestAccountClosure','cancelAccountClosureRequest','requestClinicianConnection','createSupportRequest','requestDataCorrection','recordOperationalEvent','resendEmailVerification','requestSmsContactVerification','confirmSmsContactVerification','revokeDeliveryContact']);
  const demo=new Proxy(methods,{get:(target,key)=>{
   const value=Reflect.get(target,key);
+  const accountMethods=new Set(['refresh','signIn','signOut','updateOwnProfile','setNotificationPreferences','requestAccountClosure','cancelAccountClosureRequest','createSupportRequest','requestDataCorrection','recordOperationalEvent','resendEmailVerification']);
+  if(typeof value==='function'&&user?.role==='family'&&currentState().previewAccessWithdrawn?.[`${user.id}:${id}`]&&!accountMethods.has(String(key)))return async()=>{throw new Error('Access to this child has been withdrawn. Historical records are retained.');};
   if(typeof value==='function'&&user?.role==='family'&&!familyMethods.has(String(key)))return async()=>{throw new Error('Only your clinician can change this care information.');};
   return key in target?value:async()=>{throw new Error('This local UX sandbox has no connected backend.');};
  }});

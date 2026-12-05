@@ -27,7 +27,7 @@ export function FamilyContributionList({ items, label = "Family story contributi
   return <RecordTimeline label={label} className={appearance === "area" ? "family-understanding-care-list" : undefined}>{items.map((item) => <StoryContributionEntry key={item.id} item={item} headingLevel={headingLevel} appearance={appearance} showDetails={showDetails} />)}</RecordTimeline>;
 }
 
-export function FamilyStoryView({ patientId, summaryId, onAddNote, embedded = false, careActivitiesOnly = false }: { patientId: string; summaryId: string | null; onAddNote(): void; embedded?: boolean; careActivitiesOnly?: boolean }) {
+export function FamilyStoryView({ patientId, summaryId, onAddNote, embedded = false, careActivitiesOnly = false, includeHistory = false }: { patientId: string; summaryId: string | null; onAddNote(): void; embedded?: boolean; careActivitiesOnly?: boolean; includeHistory?: boolean }) {
   const { state } = useDemo();
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
@@ -54,8 +54,9 @@ export function FamilyStoryView({ patientId, summaryId, onAddNote, embedded = fa
       </section>
       {!embedded ? <>
         <FamilySharedSummaries patientId={patientId} openId={summaryId} />
-        <EarlierChapters state={state} patientId={patientId} audience="family" />
+
       </> : null}
+      {(!embedded || includeHistory) ? <EarlierChapters state={state} patientId={patientId} audience="family" /> : null}
     </div>
     {!embedded ? <aside aria-label="What matters to your family" className="family-story-support min-w-0"><GoalExperience patientId={patientId} compact appearance="overview" /></aside> : null}
   </div>;

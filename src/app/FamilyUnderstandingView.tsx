@@ -1,6 +1,6 @@
 import { FamilyPictureAction } from "../ui/family";
 import { ArrowRight, BookOpen, Clock3, MessageSquarePlus, NotebookPen, Plus, ShieldCheck } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { FamilyContextPanel } from "../ui/family/context-panel";
 import { FamilySurface, FamilySectionLabel as Label } from "../ui/family/surface";
 import { familyUnderstanding } from "../domain/family-understanding";
@@ -8,7 +8,8 @@ import { displayDate } from "../domain/longitudinal";
 import { currentChapterStart, sentenceLabel, storyDevelopments } from "../domain/story";
 import { Button } from "../ui/button";
 import { EmptyState, SectionHeading } from "../ui/section";
-import { FamilyContributionList } from "./FamilyStoryView";
+import { Disclosure } from "../ui/disclosure";
+import { FamilyStoryView, FamilyContributionList } from "./FamilyStoryView";
 import "../family-understanding.css";
 import { useDemo } from "./use-demo";
 
@@ -48,8 +49,10 @@ export function FamilyUnderstandingView({ patientId, onOpenSummary, onAddNote, o
     .filter((item) => observationTitles.has(item.id) || ((item.kind === "care" || item.kind === "life") && item.date >= since))
     .slice(0, 3)
     .map((item) => ({ ...item, title: observationTitles.get(item.id) ?? item.title }));
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const history = useRef<HTMLDetailsElement>(null);
   const updates = useRef<HTMLElement>(null);
-  function openUpdates() { updates.current?.scrollIntoView?.({ block: "start" }); updates.current?.focus({ preventScroll: true }); }
+  function openUpdates() { setHistoryOpen(true); requestAnimationFrame(() => { history.current?.scrollIntoView?.({ block: "start" }); history.current?.querySelector("summary")?.focus(); }); }
   const images = ["strength-creativity.jpg", "strength-rhythm.jpeg", "strength-flow.jpeg"];
   return <div className="family-understanding">
     <FamilyPicture patientId={patientId} onOpenSummary={onOpenSummary} onAddNote={onAddNote} action="add-note" />
@@ -65,9 +68,11 @@ export function FamilyUnderstandingView({ patientId, onOpenSummary, onAddNote, o
         </FamilySurface> : null}
       </div>
     </section>
-    <section ref={updates} id="family-understanding-updates" tabIndex={-1} className="family-editorial-section" aria-labelledby="family-noticing-title"><Label>What you're seeing</Label><SectionHeading id="family-noticing-title">Areas affecting {patient.givenName}'s day.</SectionHeading><p className="family-section-description">Everyday observations from your family, alongside recorded care events and support activities. Each keeps its original date and source.</p>
+    <section ref={updates} id="family-understanding-updates" tabIndex={-1} className="family-editorial-section family-story-records-section" aria-labelledby="family-noticing-title"><Label>What you're seeing</Label><SectionHeading id="family-noticing-title">Areas affecting {patient.givenName}'s day.</SectionHeading><p className="family-section-description">Everyday observations from your family, alongside recorded care events and support activities. Each keeps its original date and source.</p>
       {developments.length ? <FamilyContributionList items={developments} label="Observations, care events and support activities" appearance="area" showDetails={false} /> : <FamilySurface padding="inherit" className="family-understanding-empty"><EmptyState icon={NotebookPen} title="Nothing recorded yet." description="Add an everyday moment or something you would like to discuss. Observations, care events and support activities stay with their dates and sources." action={<Button variant="ghost" onClick={onAddNote}>Add an observation<ArrowRight className="size-4" aria-hidden="true" /></Button>} /></FamilySurface>}
+    <Disclosure className="border-t-0" ref={history} open={historyOpen} onToggle={(event) => setHistoryOpen(event.currentTarget.open)}><summary>Browse all story entries</summary>{historyOpen ? <div className="pt-5"><FamilyStoryView patientId={patientId} summaryId={null} onAddNote={onAddNote} embedded includeHistory /></div> : null}</Disclosure>
     </section>
+
     <div className="family-values-grid"><FamilySurface tone="mint" padding="inherit"><ValueCardRings /><h3>Your words stay visible</h3><p>Your observations stay in your family's own words, with the original date and source alongside each contribution.</p></FamilySurface><FamilySurface padding="inherit"><ValueCardRings /><h3>Clear about what is shared</h3><p>Care-team summaries appear here when they have been approved and shared with your family. They stay distinct from your own observations.</p></FamilySurface></div>
     <footer className="family-page-footer"><p>Start with what matters to your family.</p><Button onClick={onOpenPriorities}>See your priorities<ArrowRight className="size-4" aria-hidden="true" /></Button></footer>
   </div>;

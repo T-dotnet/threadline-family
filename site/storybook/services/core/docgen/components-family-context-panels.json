@@ -1,0 +1,331 @@
+{
+  "components": {
+    "components-family-context-panels": {
+      "id": "components-family-context-panels",
+      "path": "./src/stories/family-system/ContextPanels.stories.tsx",
+      "name": "FamilyContextPanel",
+      "description": "One narrative anatomy with explicit layouts; callers own content and actions.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FamilyContextPanel",
+        "exportName": "FamilyContextPanel",
+        "filePath": "src/ui/family/context-panel.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "source": {
+            "name": "source",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"context\" | \"picture\" | \"update\" | \"summary\"",
+              "value": [
+                {
+                  "value": "\"context\""
+                },
+                {
+                  "value": "\"picture\""
+                },
+                {
+                  "value": "\"update\""
+                },
+                {
+                  "value": "\"summary\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"context\""
+            },
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          },
+          "actionPlacement": {
+            "name": "actionPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"footer\" | \"aside\"",
+              "value": [
+                {
+                  "value": "\"footer\""
+                },
+                {
+                  "value": "\"aside\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"footer\""
+            },
+            "parent": {
+              "name": "ContextPanelProps",
+              "fileName": "src/ui/family/context-panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/family/context-panel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "source": {
+          "name": "source",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"context\" | \"picture\" | \"update\" | \"summary\"",
+            "name": "enum",
+            "value": [
+              "context",
+              "picture",
+              "update",
+              "summary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"context\" | \"picture\" | \"update\" | \"summary\""
+            },
+            "defaultValue": {
+              "summary": "\"context\""
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "actionPlacement": {
+          "name": "actionPlacement",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"footer\" | \"aside\"",
+            "name": "enum",
+            "value": [
+              "footer",
+              "aside"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"footer\" | \"aside\""
+            },
+            "defaultValue": {
+              "summary": "\"footer\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

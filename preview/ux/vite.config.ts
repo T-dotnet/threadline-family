@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: fileURLToPath(new URL("../..", import.meta.url)),
   envDir: false,
-  cacheDir: "/private/tmp/threadline-family-release-cache",
+  cacheDir: "/private/tmp/threadline-family-release-5197/vite-cache",
   plugins: [react(), tailwindcss()],
   define: {
     "import.meta.env.MODE": JSON.stringify("test"),

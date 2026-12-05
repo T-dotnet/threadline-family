@@ -20,7 +20,7 @@ export const Disabled: Story = { args: { disabled: true } };
 export const Loading: Story = { args: { isLoading: true, children: "Saving..." } };
 export const WithIcon: Story = { args: { children: <>Add a note<Plus className="size-4" aria-hidden="true" /></> } };
 export const FullWidth: Story = { args: { fullWidth: true, children: <>Continue<ArrowRight className="size-4" aria-hidden="true" /></> } };
-export const NavigationLink: Story = { render: () => <ButtonLink href="http://127.0.0.1:5195/?view=family" variant="mint">Open family workspace<ArrowRight className="size-4" aria-hidden="true" /></ButtonLink> };
+export const NavigationLink: Story = { render: () => <ButtonLink href="/?view=family" variant="mint">Open family workspace<ArrowRight className="size-4" aria-hidden="true" /></ButtonLink> };
 function IconExample() { const [badge, setBadge] = useState(true); return <div className="flex gap-3"><FamilyIconButton label="Toggle notification badge" hasBadge={badge} onClick={() => setBadge(!badge)}><MessageCircle aria-hidden="true" /></FamilyIconButton><FamilyIconLink label="Open the reference style guide" href="https://threadline-nav-5-4a.vercel.app/style-guide"><BookOpen aria-hidden="true" /></FamilyIconLink></div>; }
 export const IconControls: Story = { render: () => <IconExample /> };
 export const Default: Story = { args: { variant: undefined, children: "Default action" } };

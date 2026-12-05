@@ -1,0 +1,181 @@
+{
+  "components": {
+    "pages-family-sections": {
+      "id": "pages-family-sections",
+      "name": "Familysections",
+      "path": "./src/stories/family-system/Pages.stories.tsx",
+      "import": "import { PagePreview } from '../page-preview';",
+      "stories": {
+        "pages-family-sections--all-children": {
+          "id": "pages-family-sections--all-children",
+          "name": "All Children",
+          "snippet": "const AllChildren = () => <PagePreview route={locationHref(familyAllChildrenLocation)} />;",
+          "template": [
+            "const AllChildren = () => <PagePreview route={locationHref(familyAllChildrenLocation)} />;"
+          ]
+        },
+        "pages-family-sections--home": {
+          "id": "pages-family-sections--home",
+          "name": "Home",
+          "snippet": "const Home = () => <PagePreview route=\"#/family/patient-priya/overview\" />;",
+          "template": [
+            "const Home = () => <PagePreview route=\"#/family/patient-priya/overview\" />;"
+          ]
+        },
+        "pages-family-sections--understanding": {
+          "id": "pages-family-sections--understanding",
+          "name": "Your story",
+          "snippet": "const Understanding = () => <PagePreview route=\"#/family/patient-priya/understanding\" />;",
+          "template": [
+            "const Understanding = () => <PagePreview route=\"#/family/patient-priya/understanding\" />;"
+          ]
+        },
+        "pages-family-sections--assessment": {
+          "id": "pages-family-sections--assessment",
+          "name": "Assessment",
+          "snippet": "const Assessment = () => <PagePreview route=\"#/family/patient-priya/evidence\" />;",
+          "template": [
+            "const Assessment = () => <PagePreview route=\"#/family/patient-priya/evidence\" />;"
+          ]
+        },
+        "pages-family-sections--previous-results": {
+          "id": "pages-family-sections--previous-results",
+          "name": "Previous Results",
+          "snippet": "const PreviousResults = () => <PagePreview route=\"#/family/patient-priya/evidence/history\" />;",
+          "template": [
+            "const PreviousResults = () => <PagePreview route=\"#/family/patient-priya/evidence/history\" />;"
+          ]
+        },
+        "pages-family-sections--priorities": {
+          "id": "pages-family-sections--priorities",
+          "name": "Priorities",
+          "snippet": "const Priorities = () => <PagePreview route=\"#/family/patient-priya/priorities\" />;",
+          "template": [
+            "const Priorities = () => <PagePreview route=\"#/family/patient-priya/priorities\" />;"
+          ]
+        },
+        "pages-family-sections--reviews": {
+          "id": "pages-family-sections--reviews",
+          "name": "Reviews",
+          "snippet": "const Reviews = () => <PagePreview route=\"#/family/patient-priya/reviews\" />;",
+          "template": [
+            "const Reviews = () => <PagePreview route=\"#/family/patient-priya/reviews\" />;"
+          ]
+        },
+        "pages-family-sections--messages": {
+          "id": "pages-family-sections--messages",
+          "name": "Messages",
+          "snippet": "const Messages = () => <PagePreview route=\"#/family/patient-priya/sharing/messages\" />;",
+          "template": [
+            "const Messages = () => <PagePreview route=\"#/family/patient-priya/sharing/messages\" />;"
+          ]
+        },
+        "pages-family-sections--resources": {
+          "id": "pages-family-sections--resources",
+          "name": "Resources",
+          "snippet": "const Resources = () => <PagePreview route=\"#/family/patient-priya/resources\" />;",
+          "template": [
+            "const Resources = () => <PagePreview route=\"#/family/patient-priya/resources\" />;"
+          ]
+        },
+        "pages-family-sections--care-team": {
+          "id": "pages-family-sections--care-team",
+          "name": "Care Team",
+          "snippet": "const CareTeam = () => <PagePreview route=\"#/family/patient-priya/sharing/permissions\" />;",
+          "template": [
+            "const CareTeam = () => <PagePreview route=\"#/family/patient-priya/sharing/permissions\" />;"
+          ]
+        },
+        "pages-family-sections--document-locker": {
+          "id": "pages-family-sections--document-locker",
+          "name": "Document Locker",
+          "snippet": "const DocumentLocker = () => <PagePreview route=\"#/family/patient-priya/documents\" />;",
+          "template": [
+            "const DocumentLocker = () => <PagePreview route=\"#/family/patient-priya/documents\" />;"
+          ]
+        },
+        "pages-family-sections--settings": {
+          "id": "pages-family-sections--settings",
+          "name": "Settings",
+          "snippet": "const Settings = () => <PagePreview route=\"#/settings\" />;",
+          "template": [
+            "const Settings = () => <PagePreview route=\"#/settings\" />;"
+          ]
+        },
+        "pages-family-sections--empty-workspace": {
+          "id": "pages-family-sections--empty-workspace",
+          "name": "Empty Workspace",
+          "snippet": "const EmptyWorkspace = () => <PagePreview route=\"#/home\" />;",
+          "template": [
+            "const EmptyWorkspace = () => <PagePreview route=\"#/home\" />;"
+          ]
+        },
+        "pages-family-sections--notification-settings": {
+          "id": "pages-family-sections--notification-settings",
+          "name": "Notification Settings",
+          "snippet": "const NotificationSettings = () => <PagePreview route=\"#/settings/notifications\" />;",
+          "template": [
+            "const NotificationSettings = () => <PagePreview route=\"#/settings/notifications\" />;"
+          ]
+        },
+        "pages-family-sections--security-settings": {
+          "id": "pages-family-sections--security-settings",
+          "name": "Security Settings",
+          "snippet": "const SecuritySettings = () => <PagePreview route=\"#/settings/security\" />;",
+          "template": [
+            "const SecuritySettings = () => <PagePreview route=\"#/settings/security\" />;"
+          ]
+        },
+        "pages-family-sections--support": {
+          "id": "pages-family-sections--support",
+          "name": "Support",
+          "snippet": "const Support = () => <PagePreview route=\"#/settings/support\" />;",
+          "template": [
+            "const Support = () => <PagePreview route=\"#/settings/support\" />;"
+          ]
+        },
+        "pages-family-sections--assessment-understanding": {
+          "id": "pages-family-sections--assessment-understanding",
+          "name": "Understanding",
+          "snippet": "const AssessmentUnderstanding = () => <PagePreview route=\"#/family/patient-priya/measurements\" />;",
+          "template": [
+            "const AssessmentUnderstanding = () => <PagePreview route=\"#/family/patient-priya/measurements\" />;"
+          ]
+        },
+        "pages-family-sections--legal-and-policies": {
+          "id": "pages-family-sections--legal-and-policies",
+          "name": "Legal And Policies",
+          "snippet": "const LegalAndPolicies = () => <PagePreview route=\"#/settings/legal\" />;",
+          "template": [
+            "const LegalAndPolicies = () => <PagePreview route=\"#/settings/legal\" />;"
+          ]
+        },
+        "pages-family-sections--profile-settings": {
+          "id": "pages-family-sections--profile-settings",
+          "name": "Profile Settings",
+          "snippet": "const ProfileSettings = () => <PagePreview route=\"#/settings/account\" />;",
+          "template": [
+            "const ProfileSettings = () => <PagePreview route=\"#/settings/account\" />;"
+          ]
+        },
+        "pages-family-sections--connected-product-settings": {
+          "id": "pages-family-sections--connected-product-settings",
+          "name": "Connected Product Settings",
+          "snippet": "const ConnectedProductSettings = () => <PagePreview route=\"#/settings/connections\" />;",
+          "template": [
+            "const ConnectedProductSettings = () => <PagePreview route=\"#/settings/connections\" />;"
+          ]
+        },
+        "pages-family-sections--care-team-settings": {
+          "id": "pages-family-sections--care-team-settings",
+          "name": "Care Team Settings",
+          "snippet": "const CareTeamSettings = () => <PagePreview route=\"#/settings/permissions\" />;",
+          "template": [
+            "const CareTeamSettings = () => <PagePreview route=\"#/settings/permissions\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

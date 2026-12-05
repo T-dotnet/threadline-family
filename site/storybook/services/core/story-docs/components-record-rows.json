@@ -1,0 +1,85 @@
+{
+  "components": {
+    "components-record-rows": {
+      "id": "components-record-rows",
+      "name": "RecordRow",
+      "path": "./src/stories/family-system/RecordRows.stories.tsx",
+      "import": "import { ArrowUpRight, BookOpen, ClipboardList, Pause, Plus } from 'lucide-react';\nimport { Badge } from '../../ui/badge';\nimport { Button } from '../../ui/button';\nimport { Disclosure } from '../../ui/disclosure';\nimport { FamilySectionLabel, FamilySurface } from '../../ui/family/surface';\nimport { LabelValue, LabelValueList } from '../../ui/label-value';\nimport { RecordRow } from '../../ui/record-row';",
+      "stories": {
+        "components-record-rows--goal": {
+          "id": "components-record-rows--goal",
+          "name": "Goal",
+          "snippet": "const Goal = () => <GoalExample />;",
+          "template": [
+            "const Goal = () => <GoalExample />;"
+          ]
+        },
+        "components-record-rows--task": {
+          "id": "components-record-rows--task",
+          "name": "Task",
+          "snippet": "const Task = () => <RecordRow title=\"Family questionnaire\" leading={<ClipboardList aria-hidden=\"true\" />} leadingKind=\"icon\" metadata={<>Questionnaire · <time dateTime=\"2026-12-06\">Due 6 Dec 2026</time></>} description=\"Complete the questionnaire assigned to your family.\" actions={<Button>Open questionnaire</Button>} />;",
+          "template": [
+            "const Task = () => <RecordRow title=\"Family questionnaire\" leading={<ClipboardList aria-hidden=\"true\" />} leadingKind=\"icon\" metadata={<>Questionnaire · <time dateTime=\"2026-12-06\">Due 6 Dec 2026</time></>} description=\"Complete the questionnaire assigned to your family.\" actions={<Button>Open questionnaire</Button>} />;"
+          ]
+        },
+        "components-record-rows--compact": {
+          "id": "components-record-rows--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => <RecordRow title=\"Family questionnaire\" density=\"compact\" metadata=\"Questionnaire · No due date recorded\" actions={<Button>Open questionnaire</Button>} />;",
+          "template": [
+            "const Compact = () => <RecordRow title=\"Family questionnaire\" density=\"compact\" metadata=\"Questionnaire · No due date recorded\" actions={<Button>Open questionnaire</Button>} />;"
+          ]
+        },
+        "components-record-rows--disclosure-header": {
+          "id": "components-record-rows--disclosure-header",
+          "name": "Disclosure Header",
+          "snippet": "const DisclosureHeader = () => <Disclosure><summary><RecordRow as=\"div\" density=\"flush\" title=\"Family questionnaire\" leading={<ClipboardList aria-hidden=\"true\" />} leadingKind=\"icon\" badge={<Badge>Not started</Badge>} metadata=\"One-off request · No answers saved\" /></summary><p className=\"mt-4\">Details and native expand/collapse remain owned by Disclosure.</p></Disclosure>;",
+          "template": [
+            "const DisclosureHeader = () => <Disclosure><summary><RecordRow as=\"div\" density=\"flush\" title=\"Family questionnaire\" leading={<ClipboardList aria-hidden=\"true\" />} leadingKind=\"icon\" badge={<Badge>Not started</Badge>} metadata=\"One-off request · No answers saved\" /></summary><p className=\"mt-4\">Details and native expand/collapse remain owned by Disclosure.</p></Disclosure>;"
+          ]
+        },
+        "components-record-rows--narrative": {
+          "id": "components-record-rows--narrative",
+          "name": "Narrative",
+          "snippet": "const Narrative = () => <RecordRow title=\"Everyday observation\" headingVariant=\"domain\" eyebrow={<FamilySectionLabel><time dateTime=\"2026-12-02\">2 Dec 2026</time></FamilySectionLabel>} description=\"An original family observation, retained with its date and source.\" metadata=\"Parent report\" />;",
+          "template": [
+            "const Narrative = () => <RecordRow title=\"Everyday observation\" headingVariant=\"domain\" eyebrow={<FamilySectionLabel><time dateTime=\"2026-12-02\">2 Dec 2026</time></FamilySectionLabel>} description=\"An original family observation, retained with its date and source.\" metadata=\"Parent report\" />;"
+          ]
+        },
+        "components-record-rows--long-content": {
+          "id": "components-record-rows--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => <div className=\"max-w-sm\"><RecordRow title=\"A longer record title that needs to wrap naturally on a narrow screen\" leading={<ClipboardList aria-hidden=\"true\" />} leadingKind=\"icon\" metadata=\"Recorded by the family · Original source retained\" description=\"Supporting text can contain several sentences. The action wraps below the content without squeezing the title or changing the reading order.\" actions={<><Button>Continue questionnaire</Button><Button variant=\"ghost\"><Plus aria-hidden=\"true\" />Add a note</Button></>} /></div>;",
+          "template": [
+            "const LongContent = () => <div className=\"max-w-sm\"><RecordRow title=\"A longer record title that needs to wrap naturally on a narrow screen\" leading={<ClipboardList aria-hidden=\"true\" />} leadingKind=\"icon\" metadata=\"Recorded by the family · Original source retained\" description=\"Supporting text can contain several sentences. The action wraps below the content without squeezing the title or changing the reading order.\" actions={<><Button>Continue questionnaire</Button><Button variant=\"ghost\"><Plus aria-hidden=\"true\" />Add a note</Button></>} /></div>;"
+          ]
+        },
+        "components-record-rows--paused": {
+          "id": "components-record-rows--paused",
+          "name": "Paused",
+          "snippet": "const Paused = () => <RecordRow title=\"A paused family goal\" leading={<><Pause aria-hidden=\"true\" /><span className=\"sr-only\">Paused</span></>} leadingKind=\"icon\" metadata=\"Family defined · Paused for now, with updates kept\" actions={<Button variant=\"secondary\">Update goal</Button>} />;",
+          "template": [
+            "const Paused = () => <RecordRow title=\"A paused family goal\" leading={<><Pause aria-hidden=\"true\" /><span className=\"sr-only\">Paused</span></>} leadingKind=\"icon\" metadata=\"Family defined · Paused for now, with updates kept\" actions={<Button variant=\"secondary\">Update goal</Button>} />;"
+          ]
+        },
+        "components-record-rows--shared-summary-header": {
+          "id": "components-record-rows--shared-summary-header",
+          "name": "Shared Summary Header",
+          "snippet": "const SharedSummaryHeader = () => <FamilySurface as=\"article\"><Disclosure><summary><RecordRow as=\"div\" density=\"flush\" title=\"Family review summary\" leading={<BookOpen aria-hidden=\"true\" />} leadingKind=\"icon\" eyebrow={<FamilySectionLabel>Shared <time dateTime=\"2026-11-28\">28 Nov 2026</time></FamilySectionLabel>} metadata={<><Badge tone=\"success\">Approved</Badge><span>Version 1</span></>} /></summary><p className=\"mt-4\">The date, title and approval metadata use the record-row master's spacing.</p></Disclosure></FamilySurface>;",
+          "template": [
+            "const SharedSummaryHeader = () => <FamilySurface as=\"article\"><Disclosure><summary><RecordRow as=\"div\" density=\"flush\" title=\"Family review summary\" leading={<BookOpen aria-hidden=\"true\" />} leadingKind=\"icon\" eyebrow={<FamilySectionLabel>Shared <time dateTime=\"2026-11-28\">28 Nov 2026</time></FamilySectionLabel>} metadata={<><Badge tone=\"success\">Approved</Badge><span>Version 1</span></>} /></summary><p className=\"mt-4\">The date, title and approval metadata use the record-row master's spacing.</p></Disclosure></FamilySurface>;"
+          ]
+        },
+        "components-record-rows--message-full-row-click": {
+          "id": "components-record-rows--message-full-row-click",
+          "name": "Message Full Row Click",
+          "snippet": "const MessageFullRowClick = () => <MessageClickAreaExample />;",
+          "template": [
+            "const MessageFullRowClick = () => <MessageClickAreaExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -57,3 +57,6 @@
 
 .family-understanding > [data-context-variant='picture'] { margin-bottom: var(--family-space-96px); }
 @media (max-width: 767px) { .family-understanding > [data-context-variant='picture'] { margin-bottom: var(--family-space-64px); } }
+
+/* History follows the existing record divider without a second rule or blank band. */
+.family-understanding > .family-story-records-section { margin-bottom: var(--family-space-32px); }

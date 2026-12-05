@@ -18,7 +18,8 @@ const purposes = [
 
 export function ConsentControls({ patientId, appearance = "divider" }: { patientId: string; appearance?: "card" | "divider" | "page" }) {
   const divider = appearance !== "card";
-  const { user, recordConsentEvent } = useDemo();
+  const { user, state, localPreview, recordConsentEvent } = useDemo();
+  const localEvents = (state as unknown as { localConsentEvents?: (ConsentRow & { patient_id: string })[] }).localConsentEvents;
   const [events, setEvents] = useState<ConsentRow[]>([]);
   const { notice, kind: noticeKind, setNotice, setError } = useFeedback();
   async function load() {
@@ -26,7 +27,7 @@ export function ConsentControls({ patientId, appearance = "divider" }: { patient
     const result = await supabase.from("consent_events").select("id,subject_user_id,purpose,decision,authority_basis,occurred_at").eq("patient_id", patientId).order("occurred_at", { ascending: false });
     if (!result.error) setEvents(result.data as ConsentRow[]);
   }
-  useEffect(() => { void load(); }, [patientId]);
+  useEffect(() => { if (localPreview) setEvents((localEvents ?? []).filter(event => event.patient_id === patientId)); else void load(); }, [patientId, localPreview, localEvents]);
   const latest = useMemo(() => new Map(purposes.map((purpose) => [purpose.key, events.find((event) => event.purpose === purpose.key && (user?.role !== "family" || event.subject_user_id === user.id))])), [events, user]);
   async function record(purpose: string, decision: "granted" | "withdrawn") {
     const prior = latest.get(purpose);

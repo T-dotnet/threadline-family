@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import { DividerList, EmptyState, Section, SectionContent, SectionHeader } from "../ui/section";
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { RecordHeading, RecordMetadata, RecordText } from "../ui/record-timeline";
+import { RecordRow } from "../ui/record-row";
 import { Input, Select, Checkbox } from "../ui/input";
 import { Modal, ModalActions } from "../ui/modal";
 import { FormField } from "../ui/form";
@@ -23,7 +24,7 @@ export function ConnectedProductsPanel({ patientId: workspacePatientId, appearan
   const connectId = useId();
   const connectSummary = useRef<HTMLElement>(null);
   const [connectionFormOpen, setConnectionFormOpen] = useState(false);
-  const { state, user, createThreadConnectionRequest, disconnectThreadConnection, syncThreadConnection, previewThreadInvitation, establishThreadInvitation } = useDemo();
+  const { state, user, localPreview, createThreadConnectionRequest, disconnectThreadConnection, syncThreadConnection, previewThreadInvitation, establishThreadInvitation } = useDemo();
   const [selectedPatientId, setSelectedPatientId] = useState(workspacePatientId ?? state.patients[0]?.id ?? "");
   const patientId = workspacePatientId ?? selectedPatientId;
   const [sourceSystem, setSourceSystem] = useState<"snap5" | "navigator">("snap5");
@@ -96,6 +97,8 @@ export function ConnectedProductsPanel({ patientId: workspacePatientId, appearan
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to establish the connection."); }
     finally { setConnecting(false); }
   }
+
+  if (localPreview) return <Section><SectionHeader heading="Connected products" description="Connect products through your online Threadline account." /><SectionContent><p className="max-w-prose text-sm leading-6 text-text-secondary">This local checkpoint does not connect to SNAP-5 or Navigator. Invitation verification, syncing and changes to online sharing require the connected service. Your existing local records remain available.</p>{connections.map(connection => <RecordRow key={connection.id} title={productName(connection.sourceSystem)} metadata={`Saved connection: ${connection.status.replaceAll("_", " ")}`} />)}</SectionContent></Section>;
 
   return <Section id="your-thread" className={divider ? "border-0" : undefined}>
     {showHeader ? <SectionHeader variant={appearance === "page" ? "page" : divider ? "divided" : "section"} heading="Connected products" description="Connect once. Share automatically. Stay in control." icon={<Link2 />} /> : null}

@@ -1,0 +1,250 @@
+{
+  "components": {
+    "components-buttons": {
+      "id": "components-buttons",
+      "path": "./src/stories/family-system/Buttons.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/ui/button.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"brand\" | \"primary\" | \"secondary\" | \"mint\" | \"muted\" | \"outline\" | \"slate\" | \"white\" | \"ghost\" | \"link\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"mint\""
+                },
+                {
+                  "value": "\"muted\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"slate\""
+                },
+                {
+                  "value": "\"white\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/ui/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/ui/button.tsx"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"standard\" | \"questionnaire\" | \"questionnaire-start\" | \"caption\" | \"compact\" | \"strength-link\" | \"insight-link\" | \"strength-add\"",
+              "value": [
+                {
+                  "value": "\"standard\""
+                },
+                {
+                  "value": "\"questionnaire\""
+                },
+                {
+                  "value": "\"questionnaire-start\""
+                },
+                {
+                  "value": "\"caption\""
+                },
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"strength-link\""
+                },
+                {
+                  "value": "\"insight-link\""
+                },
+                {
+                  "value": "\"strength-add\""
+                }
+              ]
+            },
+            "description": "Family presentation recipes are owned by the master, never by page selectors.",
+            "defaultValue": {
+              "value": "\"standard\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/ui/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/ui/button.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/ui/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/ui/button.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/ui/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/ui/button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"brand\" | \"primary\" | \"secondary\" | \"mint\" | \"muted\" | \"outline\" | \"slate\" | \"white\" | \"ghost\" | \"link\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "brand",
+              "primary",
+              "secondary",
+              "mint",
+              "muted",
+              "outline",
+              "slate",
+              "white",
+              "ghost",
+              "link",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"brand\" | \"primary\" | \"secondary\" | \"mint\" | \"muted\" | \"outline\" | \"slate\" | \"white\" | \"ghost\" | \"link\" | \"danger\""
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "Family presentation recipes are owned by the master, never by page selectors.",
+          "type": {
+            "required": false,
+            "raw": "\"standard\" | \"questionnaire\" | \"questionnaire-start\" | \"caption\" | \"compact\" | \"strength-link\" | \"insight-link\" | \"strength-add\"",
+            "name": "enum",
+            "value": [
+              "standard",
+              "questionnaire",
+              "questionnaire-start",
+              "caption",
+              "compact",
+              "strength-link",
+              "insight-link",
+              "strength-add"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"questionnaire\" | \"questionnaire-start\" | \"caption\" | \"compact\" | \"strength-link\" | \"insight-link\" | \"strength-add\""
+            },
+            "defaultValue": {
+              "summary": "\"standard\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

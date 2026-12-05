@@ -1,0 +1,85 @@
+{
+  "components": {
+    "foundations-master-tokens": {
+      "id": "foundations-master-tokens",
+      "name": "Mastertokens",
+      "path": "./src/stories/family-system/Foundations.stories.tsx",
+      "import": "import { FamilySectionLabel, FamilySurface } from '../../ui/family/surface';\nimport { PageHeader, SectionHeading } from '../../ui/section';",
+      "stories": {
+        "foundations-master-tokens--all-tokens": {
+          "id": "foundations-master-tokens--all-tokens",
+          "name": "All Tokens",
+          "snippet": "const AllTokens = () => <TokenCatalog />;",
+          "template": [
+            "const AllTokens = () => <TokenCatalog />;"
+          ]
+        },
+        "foundations-master-tokens--palette": {
+          "id": "foundations-master-tokens--palette",
+          "name": "Palette",
+          "snippet": "const Palette = () => <TokenCatalog kind=\"color\" />;",
+          "template": [
+            "const Palette = () => <TokenCatalog kind=\"color\" />;"
+          ]
+        },
+        "foundations-master-tokens--spacing-and-sizing": {
+          "id": "foundations-master-tokens--spacing-and-sizing",
+          "name": "Spacing And Sizing",
+          "snippet": "const SpacingAndSizing = () => <TokenCatalog kind=\"length\" />;",
+          "template": [
+            "const SpacingAndSizing = () => <TokenCatalog kind=\"length\" />;"
+          ]
+        },
+        "foundations-master-tokens--corners": {
+          "id": "foundations-master-tokens--corners",
+          "name": "Corners",
+          "snippet": "const Corners = () => <TokenCatalog groupName=\"radii\" />;",
+          "template": [
+            "const Corners = () => <TokenCatalog groupName=\"radii\" />;"
+          ]
+        },
+        "foundations-master-tokens--fonts": {
+          "id": "foundations-master-tokens--fonts",
+          "name": "Fonts",
+          "snippet": "const Fonts = () => <TokenCatalog kind=\"font\" />;",
+          "template": [
+            "const Fonts = () => <TokenCatalog kind=\"font\" />;"
+          ]
+        },
+        "foundations-master-tokens--shadows": {
+          "id": "foundations-master-tokens--shadows",
+          "name": "Shadows",
+          "snippet": "const Shadows = () => <TokenCatalog kind=\"shadow\" />;",
+          "template": [
+            "const Shadows = () => <TokenCatalog kind=\"shadow\" />;"
+          ]
+        },
+        "foundations-master-tokens--motion": {
+          "id": "foundations-master-tokens--motion",
+          "name": "Motion",
+          "snippet": "const Motion = () => <TokenCatalog kind=\"motion\" />;",
+          "template": [
+            "const Motion = () => <TokenCatalog kind=\"motion\" />;"
+          ]
+        },
+        "foundations-master-tokens--typography": {
+          "id": "foundations-master-tokens--typography",
+          "name": "Typography",
+          "snippet": "const Typography = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><PageHeader title=\"A clear picture, together.\" context=\"Your family workspace\" description=\"Fraunces for display headings. Inter for controls, sections and supporting text.\" /><SectionHeading>In your family's own words.</SectionHeading><SectionHeading level={3} className=\"mt-6\">A shared section heading</SectionHeading><p className=\"mt-5 max-w-prose text-base leading-7 text-text-secondary\">Everyday observations, shared summaries and original dates belong together. The same type and spacing roles appear in the app and this catalogue.</p><div className=\"mt-8\"><FamilySectionLabel>Original dates and sources</FamilySectionLabel><p className=\"text-sm text-text-secondary\">Supporting text remains readable on both white and mint surfaces.</p></div></div>;",
+          "template": [
+            "const Typography = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><PageHeader title=\"A clear picture, together.\" context=\"Your family workspace\" description=\"Fraunces for display headings. Inter for controls, sections and supporting text.\" /><SectionHeading>In your family's own words.</SectionHeading><SectionHeading level={3} className=\"mt-6\">A shared section heading</SectionHeading><p className=\"mt-5 max-w-prose text-base leading-7 text-text-secondary\">Everyday observations, shared summaries and original dates belong together. The same type and spacing roles appear in the app and this catalogue.</p><div className=\"mt-8\"><FamilySectionLabel>Original dates and sources</FamilySectionLabel><p className=\"text-sm text-text-secondary\">Supporting text remains readable on both white and mint surfaces.</p></div></div>;"
+          ]
+        },
+        "foundations-master-tokens--surfaces": {
+          "id": "foundations-master-tokens--surfaces",
+          "name": "Surfaces",
+          "snippet": "const Surfaces = () => <div className=\"grid gap-6 sm:grid-cols-3\">{([\"white\", \"mint\", \"cream\"] as const).map(tone => <FamilySurface key={tone} tone={tone}><SectionHeading level={3}>{tone} surface.</SectionHeading><p className=\"mt-4 text-sm leading-7 text-text-secondary\">One expressive corner, a clear heading and room for the family's words.</p></FamilySurface>)}</div>;",
+          "template": [
+            "const Surfaces = () => <div className=\"grid gap-6 sm:grid-cols-3\">{([\"white\", \"mint\", \"cream\"] as const).map(tone => <FamilySurface key={tone} tone={tone}><SectionHeading level={3}>{tone} surface.</SectionHeading><p className=\"mt-4 text-sm leading-7 text-text-secondary\">One expressive corner, a clear heading and room for the family's words.</p></FamilySurface>)}</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

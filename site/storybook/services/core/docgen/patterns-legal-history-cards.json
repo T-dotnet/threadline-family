@@ -1,0 +1,156 @@
+{
+  "components": {
+    "patterns-legal-history-cards": {
+      "id": "patterns-legal-history-cards",
+      "path": "./src/stories/family-system/LegalHistory.stories.tsx",
+      "name": "LegalCentre",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LegalCentre",
+        "exportName": "LegalCentre",
+        "filePath": "src/app/LegalCentre.tsx",
+        "props": {
+          "onOpenDocument": {
+            "name": "onOpenDocument",
+            "required": true,
+            "type": {
+              "name": "(key: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/LegalCentre.tsx"
+              }
+            ]
+          },
+          "showHeader": {
+            "name": "showHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/LegalCentre.tsx"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"buttons\" | \"tabs\"",
+              "value": [
+                {
+                  "value": "\"buttons\""
+                },
+                {
+                  "value": "\"tabs\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"buttons\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/LegalCentre.tsx"
+              }
+            ]
+          },
+          "policyKey": {
+            "name": "policyKey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/LegalCentre.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onOpenDocument": {
+          "name": "onOpenDocument",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(key: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string) => void"
+            }
+          }
+        },
+        "showHeader": {
+          "name": "showHeader",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"buttons\" | \"tabs\"",
+            "name": "enum",
+            "value": [
+              "buttons",
+              "tabs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"buttons\" | \"tabs\""
+            },
+            "defaultValue": {
+              "summary": "\"buttons\""
+            }
+          }
+        },
+        "policyKey": {
+          "name": "policyKey",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

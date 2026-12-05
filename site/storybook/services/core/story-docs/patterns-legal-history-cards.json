@@ -1,0 +1,52 @@
+{
+  "components": {
+    "patterns-legal-history-cards": {
+      "id": "patterns-legal-history-cards",
+      "name": "LegalCentre",
+      "path": "./src/stories/family-system/LegalHistory.stories.tsx",
+      "import": "import { LegalCentre } from '../../app/LegalCentre';",
+      "stories": {
+        "patterns-legal-history-cards--history-details": {
+          "id": "patterns-legal-history-cards--history-details",
+          "name": "History Details",
+          "snippet": "const HistoryDetails = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><LegalCentre\n  onOpenDocument={() => undefined}\n  presentation=\"tabs\"\n  showHeader={false}\n/></div>;",
+          "template": [
+            "const HistoryDetails = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><LegalCentre",
+            {
+              "kind": "attr",
+              "arg": "onOpenDocument",
+              "text": "\n  onOpenDocument={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "presentation",
+              "text": "\n  presentation=\"tabs\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showHeader",
+              "text": "\n  showHeader={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onOpenDocument",
+                "presentation",
+                "showHeader"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/></div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

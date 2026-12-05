@@ -38,7 +38,7 @@ describe("Family Document Locker navigation", () => {
     expect(await screen.findByText(`Documents for ${hook.state.patients[0].id}`)).toBeVisible();
     fireEvent.click(screen.getByRole("link", { name: "Settings" }));
     fireEvent.click((await screen.findByRole("navigation", { name: "Account settings" })).querySelector<HTMLAnchorElement>('a[href*="permissions"]')!);
-    expect(await screen.findByRole("heading", { name: "Care team and access", level: 1 })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
     expect(window.location.hash).toBe(`#/settings/permissions?child=${hook.state.patients[0].id}`);
   });
 

@@ -104,7 +104,7 @@ describe("Family priority record boundaries", () => {
     hook.state.goalProgress.push(update("earlier", { observedOn: "2026-11-29", value: { kind: "numeric", value: 1 }, note: "The first morning." }));
     view();
     const row = goalRow();
-    expect(within(row).getByText("Latest update").nextElementSibling).toHaveTextContent(/^3 mornings ago$/);
+    expect(within(row).getByText("Latest update").nextElementSibling).toHaveTextContent(/^3 mornings$/);
     expect(within(row).queryByText("How we keep track")).not.toBeInTheDocument();
     expect(within(row).queryByText("Target date")).not.toBeInTheDocument();
     expect(within(row).queryByText("Status", { exact: true })).not.toBeInTheDocument();
@@ -132,7 +132,7 @@ describe("Family priority record boundaries", () => {
   it("shows the recorded mornings value in the latest summary without replacing it with the update age", () => {
     hook.state.goalProgress = [update("two-mornings", { observedOn: "2020-01-01", value: { kind: "numeric", value: 2 } })];
     view();
-    expect(within(goalRow()).getByText("Latest update").nextElementSibling).toHaveTextContent(/^2 mornings ago$/);
+    expect(within(goalRow()).getByText("Latest update").nextElementSibling).toHaveTextContent(/^2 mornings$/);
   });
 
   it("opens empty update history without manufacturing progress and returns focus on Escape", () => {
@@ -180,7 +180,7 @@ describe("Family priority editing", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Save update" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Your goal update has been saved.");
     expect(hook.recordGoalProgress).toHaveBeenCalledExactlyOnceWith({ goalId: "morning", observedOn: "2026-12-03", value: { kind: "numeric", value: 5 }, note: "Five calmer mornings." });
-    expect(within(row).getByText("Latest update").nextElementSibling).toHaveTextContent(/^5 mornings ago$/);
+    expect(within(row).getByText("Latest update").nextElementSibling).toHaveTextContent(/^5 mornings$/);
     fireEvent.click(within(row).getByRole("button", { name: "View updates" }));
     const historyDialog = screen.getByRole("dialog", { name: "Updates for Morning routine" });
     expect(within(historyDialog).getByText("Five calmer mornings.")).toBeVisible();
@@ -275,4 +275,20 @@ describe("Connected family story", () => {
     fireEvent.click(within(screen.getByRole("region", { name: "What your family is working towards." })).getByRole("button", { name: "Set a goal" }));
     expect(screen.getByRole("dialog", { name: "Set a goal" })).toBeVisible();
   });
+});
+
+
+it("restores access to paused goals and their updates without adding them to current priorities", async () => {
+  hook.state.goalStatusEvents.push({ id: "paused", patientId, goalId: "morning", fromStatus: "active", toStatus: "paused", reason: "Break", actorId: "family", createdAt: "2026-12-04T00:00:00Z" });
+  view();
+  fireEvent.click(screen.getByText("Paused and earlier goals (1)"));
+  const trigger = await screen.findByRole("button", { name: "View goal and updates" });
+  fireEvent.click(trigger);
+  expect(screen.getByText("Breakfast felt less rushed.")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Change goal status" }));
+  const dialog = screen.getByRole("dialog", { name: "Change goal status" });
+  fireEvent.change(within(dialog).getByLabelText(/^Change status/), { target: { value: "active" } });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Save status" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Your goal status has been updated.");
+  expect(familyPriorities(hook.state, patientId).current).toHaveLength(1);
 });

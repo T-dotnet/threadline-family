@@ -1,0 +1,93 @@
+{
+  "components": {
+    "components-records-and-feedback": {
+      "id": "components-records-and-feedback",
+      "name": "Recordsandfeedback",
+      "path": "./src/stories/family-system/Records.stories.tsx",
+      "import": "import { Badge } from '../../ui/badge';\nimport { Button } from '../../ui/button';\nimport { Disclosure } from '../../ui/disclosure';\nimport { DisclosureRow } from '../../ui/disclosure-row';\nimport { FeedbackNotice, SaveFeedback } from '../../ui/save-feedback';\nimport { InlineDisclosure } from '../../ui/inline-disclosure';\nimport { RecordFilterField, RecordListControls, RecordSearchField } from '../../ui/record-list-controls';\nimport { RecordText, RecordTimeline, RecordTimelineEntry } from '../../ui/record-timeline';",
+      "stories": {
+        "components-records-and-feedback--native-disclosure": {
+          "id": "components-records-and-feedback--native-disclosure",
+          "name": "Native Disclosure",
+          "snippet": "const NativeDisclosure = () => <Disclosure><summary>Original date and source</summary><RecordText className=\"mt-4\">Recorded on 4 Dec 2026 by a family member. This is a synthetic example.</RecordText></Disclosure>;",
+          "template": [
+            "const NativeDisclosure = () => <Disclosure><summary>Original date and source</summary><RecordText className=\"mt-4\">Recorded on 4 Dec 2026 by a family member. This is a synthetic example.</RecordText></Disclosure>;"
+          ]
+        },
+        "components-records-and-feedback--disclosure-expanded": {
+          "id": "components-records-and-feedback--disclosure-expanded",
+          "name": "Disclosure Expanded",
+          "snippet": "const DisclosureExpanded = () => <Disclosure open><summary>Original date and source</summary><RecordText className=\"mt-4\">Original source details stay available below the summary.</RecordText></Disclosure>;",
+          "template": [
+            "const DisclosureExpanded = () => <Disclosure open><summary>Original date and source</summary><RecordText className=\"mt-4\">Original source details stay available below the summary.</RecordText></Disclosure>;"
+          ]
+        },
+        "components-records-and-feedback--disclosure-row-master": {
+          "id": "components-records-and-feedback--disclosure-row-master",
+          "name": "Disclosure Row Master",
+          "snippet": "const DisclosureRowMaster = () => <DisclosureRow label=\"Source details\" summary=\"Family observation · 4 Dec 2026\"><RecordText>The family's original wording is retained here.</RecordText></DisclosureRow>;",
+          "template": [
+            "const DisclosureRowMaster = () => <DisclosureRow label=\"Source details\" summary=\"Family observation · 4 Dec 2026\"><RecordText>The family's original wording is retained here.</RecordText></DisclosureRow>;"
+          ]
+        },
+        "components-records-and-feedback--disclosure-row-expanded": {
+          "id": "components-records-and-feedback--disclosure-row-expanded",
+          "name": "Disclosure Row Expanded",
+          "snippet": "const DisclosureRowExpanded = () => <DisclosureRow defaultOpen label=\"Source details\" summary=\"Family observation · 4 Dec 2026\"><RecordText>The family's original wording is retained here.</RecordText></DisclosureRow>;",
+          "template": [
+            "const DisclosureRowExpanded = () => <DisclosureRow defaultOpen label=\"Source details\" summary=\"Family observation · 4 Dec 2026\"><RecordText>The family's original wording is retained here.</RecordText></DisclosureRow>;"
+          ]
+        },
+        "components-records-and-feedback--inline-details": {
+          "id": "components-records-and-feedback--inline-details",
+          "name": "Inline Details",
+          "snippet": "const InlineDetails = () => <InlineDisclosure label=\"View source\" accessibleLabel=\"View source of this family observation\"><RecordText>Original date: 4 Dec 2026. Reporter: family member.</RecordText></InlineDisclosure>;",
+          "template": [
+            "const InlineDetails = () => <InlineDisclosure label=\"View source\" accessibleLabel=\"View source of this family observation\"><RecordText>Original date: 4 Dec 2026. Reporter: family member.</RecordText></InlineDisclosure>;"
+          ]
+        },
+        "components-records-and-feedback--timeline": {
+          "id": "components-records-and-feedback--timeline",
+          "name": "Timeline",
+          "snippet": "const Timeline = () => <RecordTimeline label=\"Example family updates\"><RecordTimelineEntry title=\"An everyday observation\" date=\"2026-12-04\" source=\"Family observation\" kind=\"Story\" badge={<Badge tone=\"info\">Family</Badge>}><RecordText>A short example in the family's own words.</RecordText></RecordTimelineEntry><RecordTimelineEntry title=\"An earlier update\" date=\"2026-12-01\" source=\"Family observation\" sourceDetails=\"This entry retains its original reporter and date.\"><RecordText>Earlier information remains available in the same list.</RecordText></RecordTimelineEntry></RecordTimeline>;",
+          "template": [
+            "const Timeline = () => <RecordTimeline label=\"Example family updates\"><RecordTimelineEntry title=\"An everyday observation\" date=\"2026-12-04\" source=\"Family observation\" kind=\"Story\" badge={<Badge tone=\"info\">Family</Badge>}><RecordText>A short example in the family's own words.</RecordText></RecordTimelineEntry><RecordTimelineEntry title=\"An earlier update\" date=\"2026-12-01\" source=\"Family observation\" sourceDetails=\"This entry retains its original reporter and date.\"><RecordText>Earlier information remains available in the same list.</RecordText></RecordTimelineEntry></RecordTimeline>;"
+          ]
+        },
+        "components-records-and-feedback--list-controls": {
+          "id": "components-records-and-feedback--list-controls",
+          "name": "List Controls",
+          "snippet": "const ListControls = () => <Filters />;",
+          "template": [
+            "const ListControls = () => <Filters />;"
+          ]
+        },
+        "components-records-and-feedback--notice-tones": {
+          "id": "components-records-and-feedback--notice-tones",
+          "name": "Notice Tones",
+          "snippet": "const NoticeTones = () => <div className=\"max-w-2xl\">{([\"success\", \"info\", \"warning\", \"error\"] as const).map(tone => <FeedbackNotice key={tone} tone={tone}>{tone === \"success\" ? \"Your change was saved.\" : tone === \"info\" ? \"Your original record stays available.\" : tone === \"warning\" ? \"Keep your own copy of this document.\" : \"Your change could not be saved.\"}</FeedbackNotice>)}</div>;",
+          "template": [
+            "const NoticeTones = () => <div className=\"max-w-2xl\">{([\"success\", \"info\", \"warning\", \"error\"] as const).map(tone => <FeedbackNotice key={tone} tone={tone}>{tone === \"success\" ? \"Your change was saved.\" : tone === \"info\" ? \"Your original record stays available.\" : tone === \"warning\" ? \"Keep your own copy of this document.\" : \"Your change could not be saved.\"}</FeedbackNotice>)}</div>;"
+          ]
+        },
+        "components-records-and-feedback--save-states": {
+          "id": "components-records-and-feedback--save-states",
+          "name": "Save States",
+          "snippet": "const SaveStates = () => <div className=\"max-w-2xl\">{([\"saving\", \"saved\", \"pending\", \"unconfirmed\", \"error\"] as SaveState[]).map(state => <SaveFeedback key={state} state={state} savedWhere=\"your record\" error=\"Try again when ready\" />)}</div>;",
+          "template": [
+            "const SaveStates = () => <div className=\"max-w-2xl\">{([\"saving\", \"saved\", \"pending\", \"unconfirmed\", \"error\"] as SaveState[]).map(state => <SaveFeedback key={state} state={state} savedWhere=\"your record\" error=\"Try again when ready\" />)}</div>;"
+          ]
+        },
+        "components-records-and-feedback--retry-feedback": {
+          "id": "components-records-and-feedback--retry-feedback",
+          "name": "Retry Feedback",
+          "snippet": "const RetryFeedback = () => <RetryExample />;",
+          "template": [
+            "const RetryFeedback = () => <RetryExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

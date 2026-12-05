@@ -1,0 +1,638 @@
+{
+  "components": {
+    "components-record-rows": {
+      "id": "components-record-rows",
+      "path": "./src/stories/family-system/RecordRows.stories.tsx",
+      "name": "RecordRow",
+      "description": "Shared record hierarchy and responsive layout. Callers retain data and interactions.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RecordRow",
+        "exportName": "RecordRow",
+        "filePath": "src/ui/record-row.tsx",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"article\" | \"div\"",
+              "value": [
+                {
+                  "value": "\"article\""
+                },
+                {
+                  "value": "\"div\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"article\""
+            },
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "headingLevel": {
+            "name": "headingLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "3 | 4 | 5",
+              "value": [
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "headingVariant": {
+            "name": "headingVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"record\" | \"domain\"",
+              "value": [
+                {
+                  "value": "\"record\""
+                },
+                {
+                  "value": "\"domain\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"record\""
+            },
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "titleId": {
+            "name": "titleId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "metadata": {
+            "name": "metadata",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "leading": {
+            "name": "leading",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "leadingKind": {
+            "name": "leadingKind",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"icon\" | \"label\" | \"date\" | \"custom\"",
+              "value": [
+                {
+                  "value": "\"icon\""
+                },
+                {
+                  "value": "\"label\""
+                },
+                {
+                  "value": "\"date\""
+                },
+                {
+                  "value": "\"custom\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"custom\""
+            },
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "eyebrow": {
+            "name": "eyebrow",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "badge": {
+            "name": "badge",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "actionsPlacement": {
+            "name": "actionsPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"responsive\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"responsive\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "Short disclosure/status controls may stay beside the heading on narrow rows.",
+            "defaultValue": {
+              "value": "\"responsive\""
+            },
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "details": {
+            "name": "details",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          },
+          "density": {
+            "name": "density",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"regular\" | \"compact\" | \"flush\"",
+              "value": [
+                {
+                  "value": "\"regular\""
+                },
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"flush\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"regular\""
+            },
+            "parent": {
+              "name": "RecordRowProps",
+              "fileName": "src/ui/record-row.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RecordRowProps",
+                "fileName": "src/ui/record-row.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"article\" | \"div\"",
+            "name": "enum",
+            "value": [
+              "article",
+              "div"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"article\" | \"div\""
+            },
+            "defaultValue": {
+              "summary": "\"article\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "headingLevel": {
+          "name": "headingLevel",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "3 | 4 | 5",
+            "name": "enum",
+            "value": [
+              3,
+              4,
+              5
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "3 | 4 | 5"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "headingVariant": {
+          "name": "headingVariant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"record\" | \"domain\"",
+            "name": "enum",
+            "value": [
+              "record",
+              "domain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"record\" | \"domain\""
+            },
+            "defaultValue": {
+              "summary": "\"record\""
+            }
+          }
+        },
+        "titleId": {
+          "name": "titleId",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "metadata": {
+          "name": "metadata",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "leading": {
+          "name": "leading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "leadingKind": {
+          "name": "leadingKind",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"icon\" | \"label\" | \"date\" | \"custom\"",
+            "name": "enum",
+            "value": [
+              "icon",
+              "label",
+              "date",
+              "custom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"icon\" | \"label\" | \"date\" | \"custom\""
+            },
+            "defaultValue": {
+              "summary": "\"custom\""
+            }
+          }
+        },
+        "eyebrow": {
+          "name": "eyebrow",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "badge": {
+          "name": "badge",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actionsPlacement": {
+          "name": "actionsPlacement",
+          "description": "Short disclosure/status controls may stay beside the heading on narrow rows.",
+          "type": {
+            "required": false,
+            "raw": "\"responsive\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "responsive",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"responsive\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "\"responsive\""
+            }
+          }
+        },
+        "details": {
+          "name": "details",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "density": {
+          "name": "density",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"regular\" | \"compact\" | \"flush\"",
+            "name": "enum",
+            "value": [
+              "regular",
+              "compact",
+              "flush"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"regular\" | \"compact\" | \"flush\""
+            },
+            "defaultValue": {
+              "summary": "\"regular\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

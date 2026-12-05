@@ -1,0 +1,21 @@
+{
+  "components": {
+    "patterns-family-note-prompt": {
+      "id": "patterns-family-note-prompt",
+      "name": "FamilyNotePrompt",
+      "path": "./src/stories/family-system/NotePrompt.stories.tsx",
+      "import": "import { FamilyNotePrompt } from '../../app/FamilyNotePrompt';",
+      "stories": {
+        "patterns-family-note-prompt--saved-for-reuse": {
+          "id": "patterns-family-note-prompt--saved-for-reuse",
+          "name": "Saved For Reuse",
+          "snippet": "const SavedForReuse = () => <SavedPrompt />;",
+          "template": [
+            "const SavedForReuse = () => <SavedPrompt />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

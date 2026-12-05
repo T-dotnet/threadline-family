@@ -73,3 +73,7 @@ The owner requested a token and component master library in Storybook, applied a
 The owner requested the family All Children page based on Navigator 4a.1 at `https://threadline-nav-4a-1.vercel.app/`. Keep its update carousel and paired child summary/progress layout, using shared masters and only the account's accessible children. Use actual family-shared summaries and assigned questionnaire completion, with no invented clinical milestones or progress. The new family overview lives at `#/family`; child profiles keep their existing routes.
 
 All application dialogs use the shared Modal and ModalActions master. Keep one action footer with protected Cancel and the primary action together; only the body scrolls. Submit controls in the footer must retain native form association and disabled state. Do not reintroduce caller-owned footer markup or sticky action bars inside modal bodies. Inline forms keep their inline action layout.
+
+## Separate parity checkpoint, 5 December 2026
+
+The owner explicitly requested this separate checkpoint based on 5195. This revision belongs to port 5197. Preserve 5195 and its service. The parity checkpoint manifest is `local-server/family-5197.json` in the workspace root. Account actions are local browser records; external verification and product sync require the connected service. Keep those boundaries explicit.

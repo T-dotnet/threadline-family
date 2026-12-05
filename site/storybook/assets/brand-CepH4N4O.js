@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DaJ6WEGw.js";import{t}from"./jsx-runtime-cM__dR4X.js";import{n,t as r}from"./utils-CX9wMeva.js";function i({inverse:e=!1,className:t}){return(0,a.jsx)(`img`,{src:e?`/logo/threadline-logo-white.svg`:`/logo/threadline-logo.svg`,alt:`Threadline`,className:r(`block h-auto`,t)})}var a,o=e((()=>{n(),a=t()}));export{o as n,i as t};

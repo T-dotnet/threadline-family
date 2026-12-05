@@ -1,0 +1,171 @@
+{
+  "components": {
+    "components-family-context-panels": {
+      "id": "components-family-context-panels",
+      "name": "FamilyContextPanel",
+      "path": "./src/stories/family-system/ContextPanels.stories.tsx",
+      "import": "import { ArrowRight, ShieldCheck, Target, Plus } from 'lucide-react';\nimport { Button } from '../../ui/button';\nimport { FamilyContextPanel } from '../../ui/family/context-panel';\nimport { FamilyPictureAction } from '../../ui/family';\nimport { FeedbackNotice } from '../../ui/save-feedback';",
+      "stories": {
+        "components-family-context-panels--shared-summary": {
+          "id": "components-family-context-panels--shared-summary",
+          "name": "Shared Summary",
+          "snippet": "const SharedSummary = () => <SummaryExample />;",
+          "template": [
+            "const SharedSummary = () => <SummaryExample />;"
+          ]
+        },
+        "components-family-context-panels--key-synthesis": {
+          "id": "components-family-context-panels--key-synthesis",
+          "name": "Key Synthesis",
+          "snippet": "const KeySynthesis = () => (\n  <FamilyContextPanel\n    label=\"Key synthesis\"\n    action={<Button variant=\"secondary\">View your story<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></Button>}\n  >\n    There are no questionnaires or tasks to complete for this example family right now. Keep everyday observations together at your own pace.\n  </FamilyContextPanel>\n);",
+          "template": [
+            "const KeySynthesis = () => (\n  <FamilyContextPanel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Key synthesis\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button variant=\"secondary\">View your story<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    There are no questionnaires or tasks to complete for this example family right now. Keep everyday observations together at your own pace.",
+              "space": "\n    "
+            },
+            "\n  </FamilyContextPanel>\n);"
+          ]
+        },
+        "components-family-context-panels--without-shared-summary": {
+          "id": "components-family-context-panels--without-shared-summary",
+          "name": "Without Shared Summary",
+          "snippet": "const WithoutSharedSummary = () => (\n  <FamilyContextPanel\n    label=\"The long view\"\n    source={<><ShieldCheck aria-hidden=\"true\" />Shared summaries from your care team</>}\n  >\n    Approved summaries will appear here when your care team shares them.\n  </FamilyContextPanel>\n);",
+          "template": [
+            "const WithoutSharedSummary = () => (\n  <FamilyContextPanel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"The long view\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "source",
+              "text": "\n    source={<><ShieldCheck aria-hidden=\"true\" />Shared summaries from your care team</>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "source",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Approved summaries will appear here when your care team shares them.",
+              "space": "\n    "
+            },
+            "\n  </FamilyContextPanel>\n);"
+          ]
+        },
+        "components-family-context-panels--priorities": {
+          "id": "components-family-context-panels--priorities",
+          "name": "Priorities",
+          "snippet": "const Priorities = () => (\n  <FamilyContextPanel\n    label=\"How we prioritise\"\n    source={<><Target aria-hidden=\"true\" />Your family's goals and dated updates</>}\n    actionPlacement=\"aside\"\n    action={<FamilyPictureAction icon={Plus} label=\"Set a goal\" description=\"What matters to your family\" />}\n  >\n    Keep your family's new and in-progress goals in view. Dated updates show what has been recorded.\n  </FamilyContextPanel>\n);",
+          "template": [
+            "const Priorities = () => (\n  <FamilyContextPanel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"How we prioritise\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "source",
+              "text": "\n    source={<><Target aria-hidden=\"true\" />Your family's goals and dated updates</>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionPlacement",
+              "text": "\n    actionPlacement=\"aside\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<FamilyPictureAction icon={Plus} label=\"Set a goal\" description=\"What matters to your family\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "source",
+                "actionPlacement",
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Keep your family's new and in-progress goals in view. Dated updates show what has been recorded.",
+              "space": "\n    "
+            },
+            "\n  </FamilyContextPanel>\n);"
+          ]
+        },
+        "components-family-context-panels--narrow-with-long-content": {
+          "id": "components-family-context-panels--narrow-with-long-content",
+          "name": "Narrow With Long Content",
+          "snippet": "const NarrowWithLongContent = () => <div className=\"max-w-xs\"><FamilyContextPanel label=\"The long view\" source={<><ShieldCheck aria-hidden=\"true\" />An example shared summary with its original source retained</>}\n  action={<Button variant=\"secondary\">Read shared summary<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></Button>}>\n  A longer family introduction can wrap naturally across several lines. Its source and action remain separate and readable when the available space is narrow.\n  </FamilyContextPanel></div>;",
+          "template": [
+            "const NarrowWithLongContent = () => <div className=\"max-w-xs\"><FamilyContextPanel label=\"The long view\" source={<><ShieldCheck aria-hidden=\"true\" />An example shared summary with its original source retained</>}\n  action={<Button variant=\"secondary\">Read shared summary<ArrowRight className=\"size-4\" aria-hidden=\"true\" /></Button>}>\n  A longer family introduction can wrap naturally across several lines. Its source and action remain separate and readable when the available space is narrow.\n  </FamilyContextPanel></div>;"
+          ]
+        },
+        "components-family-context-panels--narrative-layouts": {
+          "id": "components-family-context-panels--narrative-layouts",
+          "name": "Narrative Layouts",
+          "snippet": "const NarrativeLayouts = () => <div className=\"space-y-8\">{([\"picture\", \"update\", \"summary\"] as const).map(variant => <FamilyContextPanel key={variant} variant={variant} label=\"Shared narrative\" source=\"Original date and source\" description={variant === \"update\" ? \"A synthetic update description.\" : undefined} action={<Button variant=\"secondary\">View details</Button>}>This example shows the shared narrative anatomy with its explicit layout.</FamilyContextPanel>)}</div>;",
+          "template": [
+            "const NarrativeLayouts = () => <div className=\"space-y-8\">{([\"picture\", \"update\", \"summary\"] as const).map(variant => <FamilyContextPanel key={variant} variant={variant} label=\"Shared narrative\" source=\"Original date and source\" description={variant === \"update\" ? \"A synthetic update description.\" : undefined} action={<Button variant=\"secondary\">View details</Button>}>This example shows the shared narrative anatomy with its explicit layout.</FamilyContextPanel>)}</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

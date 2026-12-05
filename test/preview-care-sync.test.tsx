@@ -163,3 +163,15 @@ describe("Connected local preview care records", () => {
     expect(accounts.clinician.state.actions.find((item: any) => item.id === "ux-task-1").status).toBe("open");
   });
 });
+
+
+it("withdraws local family access while preserving account settings and historical records", async () => {
+  const count = accounts.family.state.personalisedGoals.length;
+  await change(() => accounts.family.recordConsentEvent({ patientId, purpose: "care_team_access", decision: "withdrawn" }));
+  expect(accounts.family.store.accessiblePatients(accounts.family.state)).toEqual([]);
+  await expect(accounts.family.createPersonalisedGoal({ patientId, title: "Unavailable" })).rejects.toThrow("withdrawn");
+  await expect(accounts.family.exportPatientRecord(patientId)).rejects.toThrow("withdrawn");
+  await change(() => accounts.family.updateOwnProfile({ displayName: "Family account", phone: "" }));
+  expect(accounts.family.user.displayName).toBe("Family account");
+  expect(accounts.family.state.personalisedGoals).toHaveLength(count);
+});

@@ -1,0 +1,162 @@
+{
+  "v": 1,
+  "components": {
+    "components-buttons": {
+      "id": "components-buttons",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-buttons.json#/components/components-buttons"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-buttons.json#/components/components-buttons"
+      }
+    },
+    "components-family-context-panels": {
+      "id": "components-family-context-panels",
+      "name": "FamilyContextPanel",
+      "description": "One narrative anatomy with explicit layouts; callers own content and actions.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-family-context-panels.json#/components/components-family-context-panels"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-family-context-panels.json#/components/components-family-context-panels"
+      }
+    },
+    "components-protected-dialogs": {
+      "id": "components-protected-dialogs",
+      "name": "Protecteddialogs",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-protected-dialogs.json#/components/components-protected-dialogs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-protected-dialogs.json#/components/components-protected-dialogs"
+      }
+    },
+    "components-family-actions": {
+      "id": "components-family-actions",
+      "name": "Familyactions",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-family-actions.json#/components/components-family-actions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-family-actions.json#/components/components-family-actions"
+      }
+    },
+    "components-fields-and-choices": {
+      "id": "components-fields-and-choices",
+      "name": "Fieldsandchoices",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fields-and-choices.json#/components/components-fields-and-choices"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fields-and-choices.json#/components/components-fields-and-choices"
+      }
+    },
+    "foundations-master-tokens": {
+      "id": "foundations-master-tokens",
+      "name": "Mastertokens",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-master-tokens.json#/components/foundations-master-tokens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-master-tokens.json#/components/foundations-master-tokens"
+      }
+    },
+    "components-content-and-layout": {
+      "id": "components-content-and-layout",
+      "name": "Contentandlayout",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-content-and-layout.json#/components/components-content-and-layout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-content-and-layout.json#/components/components-content-and-layout"
+      }
+    },
+    "patterns-legal-history-cards": {
+      "id": "patterns-legal-history-cards",
+      "name": "LegalCentre",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-legal-history-cards.json#/components/patterns-legal-history-cards"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-legal-history-cards.json#/components/patterns-legal-history-cards"
+      }
+    },
+    "patterns-family-note-prompt": {
+      "id": "patterns-family-note-prompt",
+      "name": "FamilyNotePrompt",
+      "description": "One note action inside the shared family prompt.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-family-note-prompt.json#/components/patterns-family-note-prompt"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-family-note-prompt.json#/components/patterns-family-note-prompt"
+      }
+    },
+    "pages-family-sections": {
+      "id": "pages-family-sections",
+      "name": "Familysections",
+      "docgen": {
+        "$ref": "../services/core/docgen/pages-family-sections.json#/components/pages-family-sections"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pages-family-sections.json#/components/pages-family-sections"
+      }
+    },
+    "patterns-family-presentation": {
+      "id": "patterns-family-presentation",
+      "name": "Familypresentation",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-family-presentation.json#/components/patterns-family-presentation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-family-presentation.json#/components/patterns-family-presentation"
+      }
+    },
+    "components-record-rows": {
+      "id": "components-record-rows",
+      "name": "RecordRow",
+      "description": "Shared record hierarchy and responsive layout. Callers retain data and interactions.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-record-rows.json#/components/components-record-rows"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-record-rows.json#/components/components-record-rows"
+      }
+    },
+    "components-records-and-feedback": {
+      "id": "components-records-and-feedback",
+      "name": "Recordsandfeedback",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-records-and-feedback.json#/components/components-records-and-feedback"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-records-and-feedback.json#/components/components-records-and-feedback"
+      }
+    },
+    "start-here-master-library": {
+      "id": "start-here-master-library",
+      "name": "Masterlibrary",
+      "docgen": {
+        "$ref": "../services/core/docgen/start-here-master-library.json#/components/start-here-master-library"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/start-here-master-library.json#/components/start-here-master-library"
+      }
+    },
+    "components-status-and-progress": {
+      "id": "components-status-and-progress",
+      "name": "Statusandprogress",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-status-and-progress.json#/components/components-status-and-progress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-status-and-progress.json#/components/components-status-and-progress"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

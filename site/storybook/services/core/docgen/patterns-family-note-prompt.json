@@ -1,0 +1,124 @@
+{
+  "components": {
+    "patterns-family-note-prompt": {
+      "id": "patterns-family-note-prompt",
+      "path": "./src/stories/family-system/NotePrompt.stories.tsx",
+      "name": "FamilyNotePrompt",
+      "description": "One note action inside the shared family prompt.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FamilyNotePrompt",
+        "exportName": "FamilyNotePrompt",
+        "filePath": "src/app/FamilyNotePrompt.tsx",
+        "props": {
+          "childName": {
+            "name": "childName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/FamilyNotePrompt.tsx"
+              }
+            ]
+          },
+          "headingLevel": {
+            "name": "headingLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 3",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "2"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/FamilyNotePrompt.tsx"
+              }
+            ]
+          },
+          "onAddNote": {
+            "name": "onAddNote",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/app/FamilyNotePrompt.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "childName": {
+          "name": "childName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "headingLevel": {
+          "name": "headingLevel",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "2 | 3",
+            "name": "enum",
+            "value": [
+              2,
+              3
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 3"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "onAddNote": {
+          "name": "onAddNote",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "components": {
+    "patterns-family-presentation": {
+      "id": "patterns-family-presentation",
+      "name": "Familypresentation",
+      "path": "./src/stories/family-system/Patterns.stories.tsx",
+      "import": "import { Button } from '../../ui/button';\nimport { Disclosure } from '../../ui/disclosure';\nimport { EmptyState, PageHeader } from '../../ui/section';\nimport { FamilyPicture } from '../../app/FamilyUnderstandingView';\nimport { FamilyReviewSummaries } from '../../app/FamilyReviewSummaries';\nimport { FormField } from '../../ui/form';\nimport { Input } from '../../ui/input';\nimport { Modal, ModalActions } from '../../ui/modal';\nimport { SectionNavigation } from '../../ui/section-navigation';",
+      "stories": {
+        "patterns-family-presentation--the-picture-so-far": {
+          "id": "patterns-family-presentation--the-picture-so-far",
+          "name": "The Picture So Far",
+          "snippet": "const ThePictureSoFar = () => <PictureExample />;",
+          "template": [
+            "const ThePictureSoFar = () => <PictureExample />;"
+          ]
+        },
+        "patterns-family-presentation--picture-add-contribution": {
+          "id": "patterns-family-presentation--picture-add-contribution",
+          "name": "Picture Add Contribution",
+          "snippet": "const PictureAddContribution = () => <PictureExample action=\"add-note\" />;",
+          "template": [
+            "const PictureAddContribution = () => <PictureExample action=\"add-note\" />;"
+          ]
+        },
+        "patterns-family-presentation--picture-without-summary": {
+          "id": "patterns-family-presentation--picture-without-summary",
+          "name": "Picture Without Summary",
+          "snippet": "const PictureWithoutSummary = () => <PictureExample />;",
+          "template": [
+            "const PictureWithoutSummary = () => <PictureExample />;"
+          ]
+        },
+        "patterns-family-presentation--shared-review-expanded": {
+          "id": "patterns-family-presentation--shared-review-expanded",
+          "name": "Shared Review Expanded",
+          "snippet": "const SharedReviewExpanded = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><FamilyReviewSummaries patientId=\"patient-priya\" openId=\"storybook-shared-family-summary\" /></div>;",
+          "template": [
+            "const SharedReviewExpanded = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><FamilyReviewSummaries patientId=\"patient-priya\" openId=\"storybook-shared-family-summary\" /></div>;"
+          ]
+        },
+        "patterns-family-presentation--shared-reviews-collapsed": {
+          "id": "patterns-family-presentation--shared-reviews-collapsed",
+          "name": "Shared Reviews Collapsed",
+          "snippet": "const SharedReviewsCollapsed = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><FamilyReviewSummaries patientId=\"patient-priya\" openId={null} /></div>;",
+          "template": [
+            "const SharedReviewsCollapsed = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><FamilyReviewSummaries patientId=\"patient-priya\" openId={null} /></div>;"
+          ]
+        },
+        "patterns-family-presentation--page-heading": {
+          "id": "patterns-family-presentation--page-heading",
+          "name": "Page Heading",
+          "snippet": "const PageHeading = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><PageHeader title=\"A clear picture of how Priya is doing.\" context=\"Your story · What's happening\" description=\"Family notes and shared summaries\" actions={<Button>Add a note</Button>} /></div>;",
+          "template": [
+            "const PageHeading = () => <div className=\"family-workspace\" style={{ display: \"block\", minHeight: 0 }}><PageHeader title=\"A clear picture of how Priya is doing.\" context=\"Your story · What's happening\" description=\"Family notes and shared summaries\" actions={<Button>Add a note</Button>} /></div>;"
+          ]
+        },
+        "patterns-family-presentation--source-disclosure": {
+          "id": "patterns-family-presentation--source-disclosure",
+          "name": "Source Disclosure",
+          "snippet": "const SourceDisclosure = () => <div className=\"max-w-2xl\"><Disclosure><summary>Original date and source</summary><dl className=\"mt-5 grid grid-cols-2 gap-4 text-sm\"><dt className=\"text-text-secondary\">Recorded</dt><dd>4 Dec 2026</dd><dt className=\"text-text-secondary\">Source</dt><dd>Family observation</dd></dl></Disclosure></div>;",
+          "template": [
+            "const SourceDisclosure = () => <div className=\"max-w-2xl\"><Disclosure><summary>Original date and source</summary><dl className=\"mt-5 grid grid-cols-2 gap-4 text-sm\"><dt className=\"text-text-secondary\">Recorded</dt><dd>4 Dec 2026</dd><dt className=\"text-text-secondary\">Source</dt><dd>Family observation</dd></dl></Disclosure></div>;"
+          ]
+        },
+        "patterns-family-presentation--empty": {
+          "id": "patterns-family-presentation--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <EmptyState title=\"Your updates will appear here\" description=\"Keep an everyday observation or something going well in your family's own words.\" action={<Button>Add a note</Button>} />;",
+          "template": [
+            "const Empty = () => <EmptyState title=\"Your updates will appear here\" description=\"Keep an everyday observation or something going well in your family's own words.\" action={<Button>Add a note</Button>} />;"
+          ]
+        },
+        "patterns-family-presentation--navigation-tabs": {
+          "id": "patterns-family-presentation--navigation-tabs",
+          "name": "Navigation Tabs",
+          "snippet": "const NavigationTabs = () => <TabsExample />;",
+          "template": [
+            "const NavigationTabs = () => <TabsExample />;"
+          ]
+        },
+        "patterns-family-presentation--protected-dialog": {
+          "id": "patterns-family-presentation--protected-dialog",
+          "name": "Protected Dialog",
+          "snippet": "const ProtectedDialog = () => <DialogExample />;",
+          "template": [
+            "const ProtectedDialog = () => <DialogExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
