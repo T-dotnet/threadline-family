@@ -52,13 +52,12 @@ export function FamilyUnderstandingView({ patientId, onOpenSummary, onAddNote, o
   const [historyOpen, setHistoryOpen] = useState(false);
   const history = useRef<HTMLDetailsElement>(null);
   const updates = useRef<HTMLElement>(null);
-  function openUpdates() { setHistoryOpen(true); requestAnimationFrame(() => { history.current?.scrollIntoView?.({ block: "start" }); history.current?.querySelector("summary")?.focus(); }); }
   const images = ["strength-creativity.jpg", "strength-rhythm.jpeg", "strength-flow.jpeg"];
   return <div className="family-understanding">
     <FamilyPicture patientId={patientId} onOpenSummary={onOpenSummary} onAddNote={onAddNote} action="add-note" />
     <section className="family-editorial-section" aria-labelledby="family-strengths-title"><Label>What's going well</Label><SectionHeading id="family-strengths-title">Strengths to build on.</SectionHeading><p className="family-section-description">The moments, interests and qualities your family has noticed in {patient.givenName}.</p>
       <div className="family-strength-grid">
-        {strengths.map((item, index) => <FamilySurface as="article" padding="inherit" className="family-strength-card" key={item.id}><img src={`/images/family/${images[index]}`} alt="" loading="lazy" /><div><h3>{item.reflection}</h3><Label>{item.category === "strength" ? "Something going well" : sentenceLabel(item.category)}</Label><p className="family-record-source">Your family · <time dateTime={item.observedOn}>{displayDate(item.observedOn)}</time></p><Button presentation="strength-link" variant="ghost" onClick={openUpdates}>Explore in story<ArrowRight className="size-4" aria-hidden="true" /></Button></div></FamilySurface>)}
+        {strengths.map((item, index) => <FamilySurface as="article" padding="inherit" className="family-strength-card" key={item.id}><img src={`/images/family/${images[index]}`} alt="" loading="lazy" /><div><h3>{item.reflection}</h3><Label>{item.category === "strength" ? "Something going well" : sentenceLabel(item.category)}</Label><p className="family-record-source">Your family · <time dateTime={item.observedOn}>{displayDate(item.observedOn)}</time></p></div></FamilySurface>)}
         {strengths.length < 3 ? <FamilySurface as="article" tone="mint" padding="inherit" className="family-strength-card family-strength-add-card">
           <Button presentation="strength-add" variant="ghost" className="family-strength-add-action" aria-label="Add a strength" aria-haspopup="dialog" onClick={onAddStrength}>
             <span className="family-picture-action-icon"><Plus aria-hidden="true" /></span>
