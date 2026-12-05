@@ -1,0 +1,176 @@
+{
+  "pack": "Threadline Goal E Product Acceptance and Synthetic Patient Journey Pack",
+  "version": "1.1",
+  "date": "2026-11-28",
+  "status": "Prepared for activation after Goals D3 and D4. No test executed or passed.",
+  "files": [
+    {
+      "path": "README.md",
+      "version": "1.1",
+      "bytes": 1507,
+      "sha256": "f2c138e5e81e5deef7c06fdfa4d95cba0ec9a27b9a99dd81dcdc62b56346a01d",
+      "description": "Start here: contents, order of reading, how to verify"
+    },
+    {
+      "path": "01-acceptance-plan-v1.1.md",
+      "version": "1.1",
+      "bytes": 23763,
+      "sha256": "c931d06bbe38d1887090c4987a70c9f5d9cb73fff9194489253721ce00261ccf",
+      "description": "Product Acceptance Testing Plan, journey catalogue, pillar criteria, report acceptance, evidence checklist"
+    },
+    {
+      "path": "02-reconciliation-report-v1.1.md",
+      "version": "1.1",
+      "bytes": 8515,
+      "sha256": "689cabc99b2810bdf920e27674f47b66cb7dd258d7cd4575151676d92352b266",
+      "description": "Changes from v1.0 and remaining limitations"
+    },
+    {
+      "path": "03-decision-register-v1.1.md",
+      "version": "1.1",
+      "bytes": 4867,
+      "sha256": "4f0d0cdf4e79de9659509e1a85ce34e4339fe3ea0ba4fa37d4ccb05b4807b41d",
+      "description": "Approved decisions E-01 to E-06 and the carried ecosystem decisions"
+    },
+    {
+      "path": "04-codex-handover-v1.1.md",
+      "version": "1.1",
+      "bytes": 4518,
+      "sha256": "2e7a58fced74211aeb4782ec1b8a03f23513b0231a4bd77e163298eca6468304",
+      "description": "Codex fixture, runner and reset tasks"
+    },
+    {
+      "path": "05-ken-qa-guide-v1.1.md",
+      "version": "1.1",
+      "bytes": 3718,
+      "sha256": "93183e659c7f7717423936918e317671790078b4c1f67672a263aeadbd9cf329",
+      "description": "Independent QA execution guide for Ken"
+    },
+    {
+      "path": "data/goal-e-synthetic-patients-v1.1.json",
+      "version": "1.1",
+      "bytes": 174901,
+      "sha256": "bc81fba016729adec264cf0d7bd7268545a15f3f3fe5ec4c1ca8b0ee9e820b29",
+      "description": "Eight synthetic cases with expected results"
+    },
+    {
+      "path": "data/goal-e-acceptance-scripts-v1.1.json",
+      "version": "1.1",
+      "bytes": 128111,
+      "sha256": "0bfe6fb762462fe3d49e55896a84231cdff945a26c9d31168835a3ecf258173d",
+      "description": "47 acceptance scripts, technical and clinical components"
+    },
+    {
+      "path": "data/goal-e-starting-states-v1.1.json",
+      "version": "1.1",
+      "bytes": 14069,
+      "sha256": "03e152ecdd48831ad82846b5cb457034a9d4b651e3cff478e3b8f04eaead544d",
+      "description": "21 reproducible starting states and the reset procedure"
+    },
+    {
+      "path": "data/goal-e-traceability-matrix-v1.1.csv",
+      "version": "1.1",
+      "bytes": 42066,
+      "sha256": "7948f0808168303362cc5812939faa77e079abe403ebe60ece25dbdd69bd693e",
+      "description": "Traceability matrix with dependency classification"
+    },
+    {
+      "path": "data/goal-e-decision-register-v1.1.json",
+      "version": "1.1",
+      "bytes": 6863,
+      "sha256": "080cadaeda379538d994dacb816b9b7fa58958af61feb1f337783ad6b5f4b6bf",
+      "description": "Machine-readable decision register"
+    },
+    {
+      "path": "documents/mateo-school-note.pdf",
+      "version": "1.0 (unchanged)",
+      "bytes": 1775,
+      "sha256": "651acc338232b322ee91cf003bc84249eb21125e6f5cb30f79b6a2dd333a0268",
+      "description": "Synthetic original document"
+    },
+    {
+      "path": "documents/priya-paediatric-letter.pdf",
+      "version": "1.0 (unchanged)",
+      "bytes": 1798,
+      "sha256": "35ec8dcb72f560cf9ccc0ea7893e34fb5ef511ecbc4109347f9e111aec34da4a",
+      "description": "Synthetic original document"
+    },
+    {
+      "path": "documents/priya-school-report-2025.pdf",
+      "version": "1.0 (unchanged)",
+      "bytes": 1764,
+      "sha256": "1c98f5df8b93d59d4dd25b4478ce9afd6e6d5d76f36fdb6ecbd3ab01a91d1bee",
+      "description": "Synthetic original document"
+    },
+    {
+      "path": "documents/FINGERPRINTS.sha256",
+      "version": "1.1",
+      "bytes": 277,
+      "sha256": "6f754af458501e41626579b7751d501afcc5dfd77e1dea3603808c8cea5ddd87",
+      "description": "Verified SHA-256 of each document"
+    },
+    {
+      "path": "generators/build_datasets.py",
+      "version": "1.1",
+      "bytes": 40082,
+      "sha256": "13f9d9ad6a47babc3a1ea98586dacb2c70f4d33e678f996688256e3cbcbb78f1",
+      "description": "Deterministic dataset and document generator"
+    },
+    {
+      "path": "generators/build_scripts.py",
+      "version": "1.1",
+      "bytes": 67303,
+      "sha256": "3c72920fdf103e7eb5a52863685fe2d3d53c62e932bfe1c761b417cfd2ed7680",
+      "description": "Scripts, states, register and traceability generator"
+    },
+    {
+      "path": "generators/verify_pack.py",
+      "version": "1.1",
+      "bytes": 7119,
+      "sha256": "1d40678092e3ae52c2e589e55fe5784ef0da3de64da8cfce19fd4b24b7a58610",
+      "description": "Read-only verifier, with optional rebuild check"
+    },
+    {
+      "path": "generators/build_pack.py",
+      "version": "1.1",
+      "bytes": 5397,
+      "sha256": "96d7c82709cd7934f35617958bbc325be284c1912b6a6bf66f1f38ad087f4fbe",
+      "description": "Writes fingerprints, provenance, manifest and ZIP"
+    },
+    {
+      "path": "generators/requirements.txt",
+      "version": "1.1",
+      "bytes": 17,
+      "sha256": "905a4d823bdd13cd21ed118b51d5a48fd4c352d978e3db5e3a6a7022d93c13ff",
+      "description": "Python dependency pin"
+    },
+    {
+      "path": "generators/inputs/INPUTS.json",
+      "version": "1.1",
+      "bytes": 1105,
+      "sha256": "be9b1242cbbad08ac5b3d35fed2acfe154c12d71cf04af49a1bf496f83fe14b7",
+      "description": "Provenance and hashes of bundled inputs"
+    },
+    {
+      "path": "generators/inputs/FEATURE_RECONCILIATION.csv",
+      "version": "Monitor d426b666",
+      "bytes": 1166670,
+      "sha256": "8d8e990ac3fcc1c6bd32f640371118ad48045ea81e37bfe0ae7fddfac45137dc",
+      "description": "Bundled read-only input"
+    },
+    {
+      "path": "generators/inputs/GOAL_D2_SUPPLEMENTARY_REQUIREMENTS.csv",
+      "version": "Monitor d426b666",
+      "bytes": 5789,
+      "sha256": "0d555dec92991940904555ba8cecf13f0589c0f82c73b32d9650625cea97ce31",
+      "description": "Bundled read-only input"
+    },
+    {
+      "path": "generators/inputs/d3-acceptance-scenarios-v1.2.json",
+      "version": "D3 v1.2",
+      "bytes": 42157,
+      "sha256": "d92a2dcec9d5aa2d3486a3b2830c528645c1078eb1bb1cec374f27f595887603",
+      "description": "Bundled read-only input"
+    }
+  ]
+}

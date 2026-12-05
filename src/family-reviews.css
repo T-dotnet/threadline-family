@@ -1,0 +1,28 @@
+/* Reviews share Navigator's white surface, expressive corner and mint actions. */
+.family-review-summaries { min-width: 0; }
+.family-review-summaries-header { margin-bottom: var(--family-space-24px); }
+.family-review-summaries-header > p { max-width: 60ch; margin: var(--family-space-12px) 0 0; color: var(--color-text-secondary); font-size: var(--family-text-15px); line-height: var(--family-leading-1-7); }
+.family-review-summary-list { display: grid; gap: var(--family-space-24px); }
+.family-review-summary-card { padding: var(--family-space-32px); }
+.family-review-summary-card > .family-review-summary-disclosure { padding: 0; border: 0; scroll-margin-top: 116px; }
+.family-review-summary-disclosure > .family-review-summary-toggle { display: block; padding-right: var(--family-space-32px); }
+.family-review-summary-toggle:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 6px; }
+.family-review-summary-content { margin-top: var(--family-space-28px); padding-top: var(--family-space-28px); border-top: 1px solid var(--color-divider); font-size: var(--family-text-15px); line-height: var(--family-leading-1-8); overflow-wrap: anywhere; }
+.family-review-summary-narrative { max-width: 68ch; font-size: var(--family-text-16px); line-height: var(--family-leading-1-8); }
+.family-review-summary-narrative > p { margin: 0; }
+.family-review-summary-sections { margin-top: var(--family-space-32px); }
+.family-review-summary-sections > [data-ui='label-value']:only-child { grid-column: 1 / -1; max-width: 68ch; }
+.family-review-summary-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--family-space-16px); margin-top: var(--family-space-28px); padding-top: var(--family-space-24px); border-top: 1px solid var(--color-divider); }
+.family-review-summary-footer [role='alert'] { flex: 1 1 15rem; margin: 0; }
+@media (max-width: 767px) {
+  .family-review-summary-card { padding: var(--family-space-24px) var(--family-space-20px); }
+  .family-review-summary-disclosure > .family-review-summary-toggle { padding-right: var(--family-space-24px); }
+  .family-review-summary-content { margin-top: var(--family-space-24px); padding-top: var(--family-space-24px); }
+  .family-review-summary-sections { margin-top: var(--family-space-24px); }
+  .family-review-summary-footer { margin-top: var(--family-space-24px); padding-top: var(--family-space-20px); }
+  .family-review-summary-footer > button { width: 100%; }
+}
+
+.family-review-action-entries { display: grid; gap: var(--family-space-16px); }
+.family-review-action-entries > [data-ui='record-text'] { margin: 0; }
+.family-review-action-entries strong { font-weight: var(--family-weight-semibold); }

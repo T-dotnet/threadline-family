@@ -1,0 +1,1598 @@
+{
+  "schema": "threadline.d3.acceptance-scenarios.v1.2",
+  "supersedes": "threadline.d3.acceptance-scenarios.v1.1",
+  "generatedOn": "2026-11-27",
+  "harness": {
+    "final": "The three actual applications (SNAP-5, Navigator, Monitor) running locally or in dedicated non-production environments with synthetic data and synthetic per-pair partner credentials. Never Navigator's prod-linked project.",
+    "ci": "A SNAP-5 contract stub may run the same scenarios in CI; a stub pass is never final acceptance (PD-3).",
+    "clock": "Injectable test clock for expiry and backoff."
+  },
+  "scenarios": [
+    {
+      "id": "D3-AT-01",
+      "pathway": "A",
+      "title": "Establish SNAP-5 to Navigator, new account, defaults",
+      "preconditions": [
+        "Completed SNAP-5 screening for synthetic child 'Priya'"
+      ],
+      "steps": [
+        "Parent creates invitation in SNAP-5 (all eligible, automatic)",
+        "Opens link, signs up in Navigator, creates child prefilled, confirms"
+      ],
+      "expected": [
+        "One connection at both ends, grant v1 recorded with approver and re-auth time",
+        "Existing screening delivered automatically"
+      ],
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "covers": [
+        "persistent connection",
+        "explicit approval at establishment"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-02",
+      "pathway": "A",
+      "title": "Original SNAP-5 results shown in Navigator",
+      "preconditions": [
+        "D3-AT-01 complete"
+      ],
+      "steps": [
+        "Open Prior screening card"
+      ],
+      "expected": [
+        "Values, labels and limitation statement exactly as SNAP-5 supplied, with 'Reported by SNAP-5', date, informant",
+        "No Navigator-computed value, band, ranking or interpretation; copy scan passes",
+        "Not counted as a Navigator questionnaire"
+      ],
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "covers": [
+        "PD-1"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-03",
+      "pathway": "B",
+      "title": "SNAP-5 to Monitor, family-independent",
+      "preconditions": [
+        "Monitor family account, family_independent"
+      ],
+      "steps": [
+        "Establish connection",
+        "Wait for sync"
+      ],
+      "expected": [
+        "Family-provided history; no series; no baseline"
+      ],
+      "apps": [
+        "snap5",
+        "monitor"
+      ],
+      "covers": [
+        "automatic sync",
+        "scientific integrity"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-04",
+      "pathway": "B",
+      "title": "SNAP-5 to Monitor, clinician-connected",
+      "preconditions": [
+        "Approved clinician, care relationship"
+      ],
+      "steps": [
+        "Sync delivers screening",
+        "Clinician reviews staged item"
+      ],
+      "expected": [
+        "Staged, not confirmed, until clinician acts",
+        "Series only after confirm_imported_series_compatibility; baseline only via confirm_measurement_baseline"
+      ],
+      "apps": [
+        "snap5",
+        "monitor"
+      ],
+      "covers": [
+        "automatic sync is not clinical acceptance"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-05",
+      "pathway": "C",
+      "title": "Navigator to Monitor, selected items",
+      "preconditions": [
+        "Released Navigator assessment with SNAP-IV, observations, documents"
+      ],
+      "steps": [
+        "Parent invites Monitor choosing 'selected' and three items",
+        "Monitor user establishes"
+      ],
+      "expected": [
+        "Only the three items delivered",
+        "SNAP-IV historical, no score"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-5 selection"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-06",
+      "pathway": "All",
+      "title": "Invitation expiry, revoke, regenerate",
+      "preconditions": [
+        "Issued invitation"
+      ],
+      "steps": [
+        "Advance test clock 7 days + 1 minute and redeem",
+        "Revoke another and redeem",
+        "Regenerate a third and redeem old then new token"
+      ],
+      "expected": [
+        "410 for expired, revoked and superseded; new token works once"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-2"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-07",
+      "pathway": "All",
+      "title": "Concurrent redemption",
+      "preconditions": [
+        "Issued invitation"
+      ],
+      "steps": [
+        "Two receivers (or two tabs) redeem in parallel with different idempotency keys"
+      ],
+      "expected": [
+        "Exactly one connection; other gets 409; one audit claim"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "concurrent redemption"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-08",
+      "pathway": "All",
+      "title": "Interrupted establishment",
+      "preconditions": [
+        "Network cut after source claims"
+      ],
+      "steps": [
+        "Receiver retries with same idempotency key within the lease",
+        "Retry after lease expiry with a different key"
+      ],
+      "expected": [
+        "Same connection returned; after lease expiry the invitation is reclaimable only if never established"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "failure recovery"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-09",
+      "pathway": "C",
+      "title": "Automatic sync of a newly released version",
+      "preconditions": [
+        "Active automatic connection"
+      ],
+      "steps": [
+        "Parent releases a new Navigator assessment version"
+      ],
+      "expected": [
+        "Outbox entry written in the release transaction; delivered on next poll without user action; staged at Monitor"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "automatic synchronisation"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-10",
+      "pathway": "A+B",
+      "title": "New SNAP-5 screening to two connections",
+      "preconditions": [
+        "SNAP-5 child connected to Navigator and to Monitor"
+      ],
+      "steps": [
+        "Complete a new screening in SNAP-5"
+      ],
+      "expected": [
+        "Delivered to both independently; failure of one does not block the other"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "automatic synchronisation"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-11",
+      "pathway": "All",
+      "title": "Drafts and unreleased never eligible",
+      "preconditions": [
+        "Unreleased Navigator run; incomplete SNAP-5 screening"
+      ],
+      "steps": [
+        "Poll feeds"
+      ],
+      "expected": [
+        "No events; direct item fetch refused"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "eligibility"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-12",
+      "pathway": "All",
+      "title": "Approve-each mode",
+      "preconditions": [
+        "Connection in approve_each"
+      ],
+      "steps": [
+        "Release new evidence",
+        "Decline one entry, approve another"
+      ],
+      "expected": [
+        "Nothing delivered before approval; declined never delivered; approved delivered"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "optional per-transfer approval"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-13",
+      "pathway": "All",
+      "title": "Scope expansion and narrowing",
+      "preconditions": [
+        "Grant excludes documents"
+      ],
+      "steps": [
+        "Enable documents without re-authentication",
+        "Enable with re-authentication",
+        "Remove a category"
+      ],
+      "expected": [
+        "First refused; second creates grant v2 and documents flow after it only; narrowing immediate and cancels queued entries"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "explicit approval for expansion",
+        "permission enforcement"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-14",
+      "pathway": "All",
+      "title": "Selected mode does not auto-share new items",
+      "preconditions": [
+        "Grant selectionMode selected"
+      ],
+      "steps": [
+        "Release a new item"
+      ],
+      "expected": [
+        "Item appears in Pending approvals; not delivered until added"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-5"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-15",
+      "pathway": "All",
+      "title": "Receiver offline",
+      "preconditions": [
+        "Monitor poller disabled"
+      ],
+      "steps": [
+        "Release evidence; re-enable after 3 backoff periods"
+      ],
+      "expected": [
+        "Single delivery and import after recovery; activity shows retries"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "retries"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-16",
+      "pathway": "All",
+      "title": "Worker crash mid-processing",
+      "preconditions": [
+        "Inbox entry in processing"
+      ],
+      "steps": [
+        "Kill worker; lease expires; worker restarts"
+      ],
+      "expected": [
+        "Entry reclaimed and processed once; no duplicate item"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "durable queues"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-17",
+      "pathway": "All",
+      "title": "Persistent failure and dead letter",
+      "preconditions": [
+        "Receiver import raises a fixed error"
+      ],
+      "steps": [
+        "Exhaust backoff",
+        "Fix cause; manual retry"
+      ],
+      "expected": [
+        "Dead letter visible in both activity histories (metadata only); manual retry imports once"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "failure recovery"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-18",
+      "pathway": "All",
+      "title": "Replay and wrong credential",
+      "preconditions": [
+        "Captured signed feed request"
+      ],
+      "steps": [
+        "Replay after restart",
+        "Call with another pair's credential",
+        "Call with missing scope"
+      ],
+      "expected": [
+        "Replay refused by durable nonce; 403 for wrong pair and scope"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "security"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-19",
+      "pathway": "B+A+C",
+      "title": "Direct and indirect duplicate",
+      "preconditions": [
+        "SNAP-5 linked to Monitor directly and via Navigator"
+      ],
+      "steps": [
+        "Complete screening; let both routes deliver, in either order"
+      ],
+      "expected": [
+        "One Monitor item; second route recorded as provenance route with 'duplicate_prevented'"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "cross-pathway duplicate prevention"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-20",
+      "pathway": "All",
+      "title": "Redelivery of the same event",
+      "preconditions": [
+        "Imported event"
+      ],
+      "steps": [
+        "Source re-serves the event"
+      ],
+      "expected": [
+        "Idempotent; no new item"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "duplicates"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-21",
+      "pathway": "C",
+      "title": "Original document transfer",
+      "preconditions": [
+        "Released PDF and JPEG; grant includes documents"
+      ],
+      "steps": [
+        "Sync",
+        "Authorised clinician downloads; unauthorised user attempts"
+      ],
+      "expected": [
+        "Bytes match source SHA-256 and length; MIME verified; provenance shown; unauthorised refused"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-4",
+        "integrity"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-22",
+      "pathway": "C",
+      "title": "Corrupt or tampered document",
+      "preconditions": [
+        "Content endpoint fault injector flips bytes"
+      ],
+      "steps": [
+        "Sync"
+      ],
+      "expected": [
+        "Rejected before storage; one retry; then dead letter; nothing stored"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "integrity"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-23",
+      "pathway": "C",
+      "title": "Restricted document and content",
+      "preconditions": [
+        "Teacher raw content (clinician-only) and a document marked not for sharing; grant all_eligible"
+      ],
+      "steps": [
+        "Sync"
+      ],
+      "expected": [
+        "Neither appears in any feed, payload or content response"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "confidentiality"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-24",
+      "pathway": "C",
+      "title": "Unsupported or oversize document",
+      "preconditions": [
+        "21 MB file (synthetic), unknown MIME"
+      ],
+      "steps": [
+        "Sync"
+      ],
+      "expected": [
+        "Refused with reason in activity; other items unaffected"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "documents"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-25",
+      "pathway": "All",
+      "title": "Correction at source",
+      "preconditions": [
+        "Imported item v1; clinician baseline derived from it"
+      ],
+      "steps": [
+        "Correct item at source"
+      ],
+      "expected": [
+        "v2 delivered as current, v1 kept as superseded, provenance intact; baseline flagged for clinician review, not changed"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "corrections, versioning, provenance"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-26",
+      "pathway": "A+C",
+      "title": "Withdrawal propagated through relay",
+      "preconditions": [
+        "SNAP-5 item relayed SNAP-5 -> Navigator -> Monitor"
+      ],
+      "steps": [
+        "Withdraw at SNAP-5"
+      ],
+      "expected": [
+        "Withdrawn at Navigator and at Monitor via both routes; Goal C transfer control recorded"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "provenance",
+        "withdrawal"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-27",
+      "pathway": "All",
+      "title": "Disconnect at source",
+      "preconditions": [
+        "Active connection, queued entries"
+      ],
+      "steps": [
+        "Parent disconnects in source settings"
+      ],
+      "expected": [
+        "Feed 410 on next call; queued entries cancelled; nothing new delivered; withdrawal notices for prior items still served"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "immediate suspension"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-28",
+      "pathway": "All",
+      "title": "Disconnect at receiver",
+      "preconditions": [
+        "Active connection"
+      ],
+      "steps": [
+        "Monitor user disconnects; source revoke call fails twice then succeeds"
+      ],
+      "expected": [
+        "Receiver stops immediately; source marked disconnected after retry"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "immediate suspension"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-29",
+      "pathway": "All",
+      "title": "Authority withdrawn",
+      "preconditions": [
+        "Active connections"
+      ],
+      "steps": [
+        "Remove parent_authority in Navigator",
+        "End guardian relationship in Monitor",
+        "End clinician care relationship"
+      ],
+      "expected": [
+        "Connection suspended_authority before the next transfer; queued entries cancelled; no data served"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "withdrawal of authority"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-30",
+      "pathway": "All",
+      "title": "Permission change between enqueue and fetch",
+      "preconditions": [
+        "Entry ready"
+      ],
+      "steps": [
+        "Narrow grant, then receiver fetches"
+      ],
+      "expected": [
+        "Fetch refused for that item; ack recorded as cancelled"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "enforcement at every transfer"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-31",
+      "pathway": "All",
+      "title": "Material identity mismatch at establishment",
+      "preconditions": [
+        "Receiver record DOB differs"
+      ],
+      "steps": [
+        "Attempt to establish as family user"
+      ],
+      "expected": [
+        "Refused at the receiver; establishment call never made; nothing linked; guidance to correct and regenerate"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "safe refusal"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-32",
+      "pathway": "B,C",
+      "title": "Clinician resolution of mismatch",
+      "preconditions": [
+        "Monitor clinician-connected"
+      ],
+      "steps": [
+        "Clinician records verified resolution with reason; re-attempt"
+      ],
+      "expected": [
+        "Established; resolution audited; family users cannot do this"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "resolution"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-33",
+      "pathway": "All",
+      "title": "DOB changed at source after connection",
+      "preconditions": [
+        "Active connection"
+      ],
+      "steps": [
+        "Edit DOB at source"
+      ],
+      "expected": [
+        "subject.identity_changed; suspended_identity at both ends; no transfer until resolved"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "identity during sync"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-34",
+      "pathway": "All",
+      "title": "Link conflict and cross-route identity conflict",
+      "preconditions": [
+        "Source subject linked to patient X"
+      ],
+      "steps": [
+        "Link to patient Y",
+        "Relay an item whose originSubjectRef differs from the direct link"
+      ],
+      "expected": [
+        "Link refused; relayed item quarantined as identity conflict"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "identity"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-35",
+      "pathway": "All",
+      "title": "Instrument export permissions",
+      "preconditions": [
+        "Register: wording denied, responses allowed, scores allowed for test instrument"
+      ],
+      "steps": [
+        "Sync",
+        "Inject a payload carrying item wording"
+      ],
+      "expected": [
+        "No wording emitted by source; injected payload quarantined whole at receiver"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "export permissions"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-36",
+      "pathway": "B,C",
+      "title": "Instrument non-equivalence and unknown versions",
+      "preconditions": [
+        "Monitor SWAN series; incoming SNAP-5, SNAP-IV and unknown-version SWAN"
+      ],
+      "steps": [
+        "Sync and open trajectories"
+      ],
+      "expected": [
+        "No joined series; unknown version historical only"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "scientific integrity"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-37",
+      "pathway": "All",
+      "title": "Connected Products settings consistency",
+      "preconditions": [
+        "Connections in all three apps"
+      ],
+      "steps": [
+        "Open settings in each app"
+      ],
+      "expected": [
+        "Same sections, order, labels and actions (per connected-products-ux.md); direction shown correctly"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-8"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-38",
+      "pathway": "All",
+      "title": "Activity history",
+      "preconditions": [
+        "Run D3-AT-09, 12, 17, 27"
+      ],
+      "steps": [
+        "Open activity in source and receiver"
+      ],
+      "expected": [
+        "Every send, receipt, approval, failure, withdrawal and disconnection listed with time and actor; no clinical content in activity detail"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-8",
+        "observability"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-39",
+      "pathway": "All",
+      "title": "Cross-product isolation",
+      "preconditions": [
+        "Three apps, separate databases"
+      ],
+      "steps": [
+        "Use a source credential against receiver DB; a family token against a partner route; administrator opens received content",
+        "Attempt a Monitor -> Navigator or Navigator -> SNAP-5 sync"
+      ],
+      "expected": [
+        "All refused; no shared database or privileged credential; administrators see metadata only",
+        "No reverse direction exists; calls refused (PD-7)"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "isolation",
+        "PD-7"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-40",
+      "pathway": "All",
+      "title": "Full chain with existing accounts in all three",
+      "preconditions": [
+        "Accounts and connections everywhere"
+      ],
+      "steps": [
+        "Complete SNAP-5 screening; release Navigator evidence"
+      ],
+      "expected": [
+        "Monitor holds the SNAP-5 record once with full provenance and the Navigator evidence once"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "end-to-end"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-41",
+      "pathway": "B,C",
+      "title": "Family connects to Monitor without a clinician, then a clinician joins",
+      "preconditions": [
+        "Monitor family_independent"
+      ],
+      "steps": [
+        "Connect SNAP-5 and Navigator",
+        "Later transition to clinician_connected"
+      ],
+      "expected": [
+        "Both arrive as family-provided history",
+        "After transition, items show 'awaiting clinician review'; none confirmed automatically; review is audited"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-9"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-42",
+      "pathway": "B,C",
+      "title": "Clinician-initiated request",
+      "preconditions": [
+        "Clinician with care relationship in Monitor"
+      ],
+      "steps": [
+        "Clinician creates request suggesting categories",
+        "Family opens it in Navigator, narrows scope, approves with re-auth",
+        "Repeat in SNAP-5"
+      ],
+      "expected": [
+        "Connection established with the family's scope, not the suggestion",
+        "Nothing shared before family approval",
+        "Request expires after 7 days if unused"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-10"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-43",
+      "pathway": "All",
+      "title": "Clinician initiation cannot bypass authority or confidentiality",
+      "preconditions": [
+        "Clinician without care relationship; restricted teacher content"
+      ],
+      "steps": [
+        "Attempt a request",
+        "Approved request with all eligible"
+      ],
+      "expected": [
+        "Request refused; restricted content never shared; SNAP-5 clinician-created invitation (if supported) stays awaiting_family_authorisation"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-10"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-44",
+      "pathway": "B",
+      "title": "Compatible screening joins a series after confirmation",
+      "preconditions": [
+        "Monitor SWAN series; incoming compatible screening SWAN"
+      ],
+      "steps": [
+        "Clinician confirms compatibility",
+        "Check baseline"
+      ],
+      "expected": [
+        "Session joins series only after confirmation; no baseline until confirm_measurement_baseline is called separately"
+      ],
+      "apps": [
+        "snap5",
+        "monitor"
+      ],
+      "covers": [
+        "PD-11"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-45",
+      "pathway": "B",
+      "title": "Incompatible screening refused",
+      "preconditions": [
+        "Different definition hash or rater"
+      ],
+      "steps": [
+        "Clinician attempts confirmation"
+      ],
+      "expected": [
+        "RPC refuses with reason; session stays history"
+      ],
+      "apps": [
+        "snap5",
+        "monitor"
+      ],
+      "covers": [
+        "PD-11"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-46",
+      "pathway": "All",
+      "title": "Connections outside paid gates",
+      "preconditions": [
+        "Unpaid Navigator account; unpaid Monitor family"
+      ],
+      "steps": [
+        "Connect, manage, receive prior screening, share eligible items",
+        "Try paid features"
+      ],
+      "expected": [
+        "All connection actions work; tier unchanged; paid features still locked in every app"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "PD-12"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-47",
+      "pathway": "A",
+      "title": "Evidence Report includes SNAP-5 results",
+      "preconditions": [
+        "SNAP-5 grant with includeInEvidenceReport; register allows scores"
+      ],
+      "steps": [
+        "Release a new Navigator assessment",
+        "Open the professional Evidence Report"
+      ],
+      "expected": [
+        "Section 'Screening results reported by SNAP-5' with verbatim values, attribution, date, informant, version, not-a-diagnosis statement; no Navigator interpretation; manifest v3 seals it"
+      ],
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "covers": [
+        "PD-13",
+        "PD-1"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-48",
+      "pathway": "A",
+      "title": "Previously released reports unchanged",
+      "preconditions": [
+        "Release v1 sealed before D3 code"
+      ],
+      "steps": [
+        "Deploy D3 code locally; verify v1 seal; download v1 PDF"
+      ],
+      "expected": [
+        "Seal verifies; PDF bytes identical to before (hash equal); no SNAP-5 section added"
+      ],
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "covers": [
+        "PD-13 immutability"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-49",
+      "pathway": "A",
+      "title": "Report where results are not permitted",
+      "preconditions": [
+        "Register denies scores, or includeInEvidenceReport false"
+      ],
+      "steps": [
+        "Release and open report"
+      ],
+      "expected": [
+        "States a SNAP-5 screening was completed on <date> and results were not available to include (or omits when grant excludes the report); no values"
+      ],
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "covers": [
+        "PD-13"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-50",
+      "pathway": "A",
+      "title": "Correction after release",
+      "preconditions": [
+        "Released report containing SNAP-5 v1"
+      ],
+      "steps": [
+        "SNAP-5 corrects the result"
+      ],
+      "expected": [
+        "Released report unchanged with 'as reported on' date; app shows v2; next release includes v2"
+      ],
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "covers": [
+        "PD-13",
+        "corrections"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-51",
+      "pathway": "A+C",
+      "title": "Onward sharing not authorised",
+      "preconditions": [
+        "SNAP-5 grant to Navigator without onwardSharing"
+      ],
+      "steps": [
+        "Release Navigator evidence to Monitor",
+        "Inject a relayed item without onwardAuthorisation"
+      ],
+      "expected": [
+        "SNAP-5 items excluded from the Navigator package; injected item quarantined at Monitor"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "onward sharing"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-52",
+      "pathway": "A+C",
+      "title": "Onward sharing withdrawn",
+      "preconditions": [
+        "Relay active"
+      ],
+      "steps": [
+        "Remove onwardSharing at SNAP-5"
+      ],
+      "expected": [
+        "Queued relays cancelled; item.withdrawn sent to Monitor for relayed items; direct SNAP-5 route unaffected"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "onward sharing"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-53",
+      "pathway": "All",
+      "title": "Permission narrowed between fetch and commit",
+      "preconditions": [
+        "Item fetched into inbox"
+      ],
+      "steps": [
+        "Narrow the grant, then let the worker commit"
+      ],
+      "expected": [
+        "Status recheck shows not shareable; not committed; ack rejected: no_longer_shared"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "commit-time recheck"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-54",
+      "pathway": "All",
+      "title": "Source unreachable at commit",
+      "preconditions": [
+        "Item fetched"
+      ],
+      "steps": [
+        "Block source; worker attempts commit"
+      ],
+      "expected": [
+        "Not committed; retry_wait; committed only after a fresh assertion"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "commit-time recheck"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-55",
+      "pathway": "All",
+      "title": "Disconnect racing a commit",
+      "preconditions": [
+        "Item mid-commit"
+      ],
+      "steps": [
+        "Disconnect concurrently"
+      ],
+      "expected": [
+        "Either refused (disconnect first) or committed then shown as already shared; never committed after disconnect"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "commit-time recheck"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-56",
+      "pathway": "All",
+      "title": "45-day outage without loss",
+      "preconditions": [
+        "Receiver poller off for 45 days (test clock); 12 releases meanwhile"
+      ],
+      "steps": [
+        "Resume"
+      ],
+      "expected": [
+        "Warnings at 24 h and suspended_failure at 7 days; resume runs reconciliation; all 12 delivered once with original release dates; nothing purged at source"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "no silent loss"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-57",
+      "pathway": "All",
+      "title": "Sequence gap detection",
+      "preconditions": [
+        "Fault injector skips a seq"
+      ],
+      "steps": [
+        "Poll"
+      ],
+      "expected": [
+        "Gap detected; reconciliation fetches the missing item"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "no silent loss"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-58",
+      "pathway": "All",
+      "title": "Dead letter never expires silently",
+      "preconditions": [
+        "Dead-lettered entry"
+      ],
+      "steps": [
+        "Advance clock 90 days"
+      ],
+      "expected": [
+        "Still visible; abandoning needs an action with reason; source told"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "no silent loss"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-59",
+      "pathway": "C",
+      "title": "Real-document guard",
+      "preconditions": [
+        "Non-synthetic test record (flag off) in non-production"
+      ],
+      "steps": [
+        "Attempt document sync"
+      ],
+      "expected": [
+        "Bytes refused with 'real document transfer not approved'; metadata only; activity entry"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "document safety"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-60",
+      "pathway": "C",
+      "title": "Malware scan adapter",
+      "preconditions": [
+        "Test adapter returns infected for a marked synthetic file"
+      ],
+      "steps": [
+        "Sync"
+      ],
+      "expected": [
+        "Quarantined, never stored or shown; source told rejected: scan"
+      ],
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "document safety"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual applications only"
+    },
+    {
+      "id": "D3-AT-61",
+      "pathway": "All",
+      "title": "The Thread copy",
+      "preconditions": [
+        "All three apps"
+      ],
+      "steps": [
+        "Walk onboarding, invitation, request, settings, activity and attribution"
+      ],
+      "expected": [
+        "Begin, Enrich, Continue lines in the right product; 'Your Thread' settings; no copy implies a shared database, that every product sees everything, or absolute privacy; 'Share automatically' always paired with 'Stay in control'; sentence case, no em dashes"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "The Thread"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    },
+    {
+      "id": "D3-AT-62",
+      "pathway": "All",
+      "title": "Begin the Thread anywhere",
+      "preconditions": [
+        "New family"
+      ],
+      "steps": [
+        "Start in Monitor, then connect SNAP-5 and Navigator",
+        "Start in Navigator, then connect Monitor"
+      ],
+      "expected": [
+        "Both orders work; one link per product pair; provenance shows where each item began"
+      ],
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "covers": [
+        "The Thread"
+      ],
+      "data": "synthetic only",
+      "finalAcceptance": "actual SNAP-5 required; stub run is CI evidence only"
+    }
+  ],
+  "decisionCoverage": {
+    "PD-1": [
+      "D3-AT-02",
+      "D3-AT-47"
+    ],
+    "PD-2": [
+      "D3-AT-06",
+      "D3-AT-42"
+    ],
+    "PD-3": [
+      "harness.final",
+      "all snap5 scenarios"
+    ],
+    "PD-4": [
+      "D3-AT-21",
+      "D3-AT-22",
+      "D3-AT-24",
+      "D3-AT-59",
+      "D3-AT-60"
+    ],
+    "PD-5": [
+      "D3-AT-05",
+      "D3-AT-14",
+      "D3-AT-23"
+    ],
+    "PD-6": [
+      "D3-AT-09",
+      "D3-AT-10",
+      "D3-AT-12",
+      "D3-AT-15",
+      "D3-AT-56"
+    ],
+    "PD-7": [
+      "D3-AT-39 (no write-back)",
+      "D3-AT-40"
+    ],
+    "PD-8": [
+      "D3-AT-37",
+      "D3-AT-38"
+    ],
+    "PD-9": [
+      "D3-AT-03",
+      "D3-AT-41"
+    ],
+    "PD-10": [
+      "D3-AT-42",
+      "D3-AT-43"
+    ],
+    "PD-11": [
+      "D3-AT-04",
+      "D3-AT-44",
+      "D3-AT-45"
+    ],
+    "PD-12": [
+      "D3-AT-46"
+    ],
+    "PD-13": [
+      "D3-AT-47",
+      "D3-AT-48",
+      "D3-AT-49",
+      "D3-AT-50"
+    ],
+    "qualifications": {
+      "onward sharing": [
+        "D3-AT-51",
+        "D3-AT-52"
+      ],
+      "commit-time recheck": [
+        "D3-AT-53",
+        "D3-AT-54",
+        "D3-AT-55"
+      ],
+      "no silent loss": [
+        "D3-AT-56",
+        "D3-AT-57",
+        "D3-AT-58"
+      ],
+      "synthetic documents now, real gated": [
+        "D3-AT-21",
+        "D3-AT-59",
+        "D3-AT-60"
+      ],
+      "The Thread": [
+        "D3-AT-61",
+        "D3-AT-62"
+      ]
+    }
+  }
+}

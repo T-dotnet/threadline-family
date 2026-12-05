@@ -1,0 +1,50 @@
+/* DocumentsPage.tsx and FileItem.tsx presentation reference: Navigator 5.4a. */
+.family-doclocker-upload-panel { margin-bottom: var(--family-space-40px); }
+.family-doclocker [data-ui='family-surface'].family-doclocker-upload-panel {
+  background-image: linear-gradient(var(--family-workspace-translucent), var(--family-workspace-translucent)), url('/images/family/watercolor-bg-900.jpg');
+  background-position: center;
+  background-size: cover;
+}
+.family-doclocker-upload-content { background: var(--family-surface-default); }
+.family-doclocker-upload-content > .family-section-label, .family-doclocker-files > .family-section-label { margin-bottom: var(--family-space-10px); }
+.family-doclocker-upload-content > .family-section-description { margin-block: var(--family-space-18px) var(--family-space-24px); }
+.family-doclocker-confirm { padding: var(--family-space-24px); margin-top: var(--family-space-24px); background: var(--family-surface-muted); border-radius: var(--family-radius-feature-small); }
+.family-doclocker-filename { display: flex; align-items: flex-start; gap: var(--family-space-10px); margin-top: var(--family-space-20px); overflow-wrap: anywhere; font-size: var(--family-text-14px); }
+.family-doclocker-filename > svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: var(--family-space-2px); }
+.family-doclocker-category-label { display: grid; gap: var(--family-space-8px); max-width: 280px; margin-top: var(--family-space-20px); font-size: var(--family-text-13px); }
+.family-doclocker-checkbox { display: flex; align-items: flex-start; gap: var(--family-space-12px); padding-block: var(--family-space-12px); margin-top: var(--family-space-8px); font-size: var(--family-text-14px); line-height: var(--family-leading-24px); }
+.family-doclocker-checkbox > input { flex-shrink: 0; margin-top: var(--family-space-2px); }
+.family-doclocker-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--family-space-12px); margin-top: var(--family-space-16px); }
+.family-doclocker-error, .family-doclocker-notice { margin-block: var(--family-space-20px) var(--family-space-28px); font-size: var(--family-text-14px); line-height: var(--family-leading-1-7); }
+.family-doclocker-error { color: var(--color-error); }
+.family-doclocker-error button { margin-top: var(--family-space-12px); }
+.family-doclocker-notice { color: var(--color-heading); }
+.family-doclocker-search { position: relative; margin-block: var(--family-space-28px) var(--family-space-14px); }
+.family-doclocker-search > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--color-text-secondary); pointer-events: none; }
+.family-doclocker-search > input { padding-left: var(--family-space-42px); width: 100%; }
+.family-doclocker-filters { display: flex; flex-wrap: wrap; gap: var(--family-space-4px); }
+.family-workspace .family-doclocker-filters > button { min-height: 40px; padding: var(--family-space-8px) var(--family-space-14px); }
+.family-doclocker-count { margin-block: var(--family-space-22px) var(--family-space-18px); color: var(--color-text-secondary); font-size: var(--family-text-12px); }
+.family-doclocker-file-list { display: grid; gap: var(--family-space-12px); }
+.family-doclocker-file { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--family-space-16px); }
+.family-doclocker-file-icon { display: grid; place-items: center; flex-shrink: 0; width: var(--family-control-height); height: var(--family-control-height); border-radius: var(--family-radius-12px); background: var(--family-surface-accent); color: var(--color-primary); }
+.family-doclocker-file-icon > svg { width: 20px; height: 20px; stroke-width: 1.5; }
+.family-doclocker-file-copy { flex: 1; min-width: 160px; }
+.family-doclocker-file-copy > h3 { margin: 0; font-size: var(--family-text-17px); font-weight: var(--family-weight-regular); line-height: var(--family-leading-1-5); overflow-wrap: anywhere; }
+.family-doclocker-file-meta { display: flex; flex-wrap: wrap; gap: var(--family-space-4px) var(--family-space-12px); margin-top: var(--family-space-8px); font-size: var(--family-text-11px); line-height: var(--family-leading-1-7); color: var(--color-text-secondary); }
+.family-doclocker-file-meta > span:first-child { color: var(--color-link); text-transform: uppercase; letter-spacing: var(--family-tracking-0-08em); }
+.family-doclocker-file-storage { margin-top: var(--family-space-8px); font-size: var(--family-text-12px); line-height: var(--family-leading-1-7); color: var(--color-text-secondary); }
+.family-doclocker-file-actions { display: flex; flex-wrap: wrap; align-self: center; gap: var(--family-space-4px); }
+.family-doclocker-remove { flex-basis: 100%; border-top: 1px solid var(--color-divider); padding-top: var(--family-space-16px); font-size: var(--family-text-14px); line-height: var(--family-leading-1-7); }
+.family-doclocker-remove > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--family-space-8px); margin-top: var(--family-space-12px); }
+.family-doclocker-storage-note { margin-top: var(--family-space-28px); color: var(--color-text-secondary); font-size: var(--family-text-12px); line-height: var(--family-leading-1-8); }
+@media (max-width: 767px) {
+  .family-doclocker-confirm { padding: var(--family-space-20px) var(--family-space-16px); }
+  .family-doclocker-file { gap: var(--family-space-12px); }
+  .family-doclocker-file-copy { min-width: 0; flex-basis: calc(100% - 60px); }
+  .family-doclocker-file-actions { width: 100%; padding-left: var(--family-space-56px); }
+  .family-doclocker-file-actions > button { flex: 1; }
+}
+@media (max-width: 390px) {
+  .family-doclocker-file-actions { padding-left: 0; }
+}

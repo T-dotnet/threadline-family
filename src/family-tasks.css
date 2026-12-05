@@ -1,0 +1,15 @@
+.family-task-section { min-width: 0; }
+.family-task-section-heading > .family-section-label { margin: 0 0 var(--family-space-10px); }
+.family-task-section-intro { margin: var(--family-space-32px) 0 var(--family-space-30px); color: var(--color-text-secondary); font-size: var(--family-text-0-95rem); line-height: var(--family-leading-1-65); }
+.family-practical-task-list { border-top: 1px solid var(--color-divider); }
+.family-practical-task-list > [role='listitem'] { border-bottom: 1px solid var(--color-divider); }
+.family-workspace .family-task-section > .family-practical-task-list:has(+ .family-completed-tasks) > [role='listitem']:last-child { border-bottom: 0; }
+.family-completed-tasks { margin-top: var(--family-space-20px); }
+.family-completed-tasks > .family-practical-task-list { margin-top: var(--family-space-20px); }
+.family-task-notice { margin: 0 0 var(--family-space-20px); padding: var(--family-space-14px) var(--family-space-18px); border-radius: var(--family-radius-12px); background: var(--family-surface-accent); color: var(--color-heading); font-size: var(--family-text-0-875rem); line-height: var(--family-leading-1-5); }
+.family-task-error { margin: 0 0 var(--family-space-20px); color: var(--color-error); font-size: var(--family-text-0-875rem); line-height: var(--family-leading-1-5); }
+@media (max-width: 47.999rem) {
+    .family-task-section-intro { margin-top: var(--family-space-24px); }
+}
+
+.family-practical-task-complete [data-ui='record-row-leading'] { border: 1px solid var(--color-divider); background: transparent; }

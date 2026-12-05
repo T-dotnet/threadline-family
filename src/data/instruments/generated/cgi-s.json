@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "key": "cgi-s",
+  "version": "guy-1976",
+  "status": "interim",
+  "displayName": "Clinical Global Impressions - Severity of Illness",
+  "description": "global severity rating. Clinician-rated. Once at pretreatment and at least one post-treatment assessment. Must never be generated automatically by Monitor.",
+  "sourceCitation": "Guy W. ECDEU Assessment Manual for Psychopharmacology, Revised 1976. DHEW Publication No. (ADM) 76-338",
+  "rightsStatus": "approved",
+  "eligibleInformants": [
+    "clinician"
+  ],
+  "instructions": [
+    "Complete Item 1 -SEVERITY OF ILLNESS at the initial and subsequent assessments."
+  ],
+  "domains": [
+    {
+      "key": "severity",
+      "label": "SEVERITY OF ILLNESS"
+    }
+  ],
+  "items": [
+    {
+      "key": "cgi_s",
+      "domainKey": "severity",
+      "prompt": "Considering your total clinical experience with this particular population, how mentally ill is the patient at this time?",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Not assessed",
+          "value": "0"
+        },
+        {
+          "key": "1",
+          "label": "Normal, not at all ill",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Borderline mentally ill",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Mildly ill",
+          "value": 3
+        },
+        {
+          "key": "4",
+          "label": "Moderately ill",
+          "value": 4
+        },
+        {
+          "key": "5",
+          "label": "Markedly ill",
+          "value": 5
+        },
+        {
+          "key": "6",
+          "label": "Severely ill",
+          "value": 6
+        },
+        {
+          "key": "7",
+          "label": "Among the most extremely ill patients",
+          "value": 7
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "key": "cgi-s_direct_value",
+    "version": "Guy 1976",
+    "method": "configured_aggregates",
+    "decimals": 0,
+    "outputs": [
+      {
+        "key": "score",
+        "label": "Clinician rating",
+        "operation": "value",
+        "itemKeys": [
+          "cgi_s"
+        ],
+        "minimumAnswered": 0
+      }
+    ]
+  }
+}

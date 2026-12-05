@@ -1,0 +1,2314 @@
+{
+  "schemaVersion": "1.0",
+  "key": "wfirs-p",
+  "version": "2011-10",
+  "status": "interim",
+  "displayName": "Weiss Functional Impairment Rating Scale - Parent Report",
+  "description": "functional impairment, before and after treatment. Parent-completed",
+  "sourceCitation": "Weiss Functional Impairment Rating Scale - Parent Report (WFIRS-P) with Instructions",
+  "rightsStatus": "private_demo_authorised",
+  "eligibleInformants": [
+    "parent"
+  ],
+  "instructions": [
+    "Circle the number for the rating that best describes how your child's emotional or behavioural problems have affected each item in the last month."
+  ],
+  "completionText": [
+    "©University of British Columbia 2011. Any part of this document may be freely reproduced without obtaining the permission of the copyright owner, provided that no changes whatsoever are made to the text and provided that this copyright notice is included in its entirety in any and all copies of this document"
+  ],
+  "domains": [
+    {
+      "key": "family",
+      "label": "A FAMILY"
+    },
+    {
+      "key": "school_learning",
+      "label": "B SCHOOL - Learning"
+    },
+    {
+      "key": "school_behaviour",
+      "label": "B SCHOOL - Behaviour"
+    },
+    {
+      "key": "life_skills",
+      "label": "C LIFE SKILLS"
+    },
+    {
+      "key": "self_concept",
+      "label": "D CHILD'S SELF-CONCEPT"
+    },
+    {
+      "key": "social_activities",
+      "label": "E SOCIAL ACTIVITIES"
+    },
+    {
+      "key": "risky_activities",
+      "label": "F RISKY ACTIVITIES"
+    }
+  ],
+  "items": [
+    {
+      "key": "wfirsp_family_01",
+      "domainKey": "family",
+      "prompt": "Having problems with brothers & sisters",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_02",
+      "domainKey": "family",
+      "prompt": "Causing problems between parents",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_03",
+      "domainKey": "family",
+      "prompt": "Takes time away from family members’ work or activities",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_04",
+      "domainKey": "family",
+      "prompt": "Causing fighting in the family",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_05",
+      "domainKey": "family",
+      "prompt": "Isolating the family from friends and social activities",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_06",
+      "domainKey": "family",
+      "prompt": "Makes it hard for the family to have fun together",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_07",
+      "domainKey": "family",
+      "prompt": "Makes parenting difficult",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_08",
+      "domainKey": "family",
+      "prompt": "Makes it hard to give fair attention to all family members",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_09",
+      "domainKey": "family",
+      "prompt": "Provokes others to hit or scream at him/her",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_family_10",
+      "domainKey": "family",
+      "prompt": "Costs the family more money",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_learning_01",
+      "domainKey": "school_learning",
+      "prompt": "Makes it difficult to keep up with schoolwork",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_learning_02",
+      "domainKey": "school_learning",
+      "prompt": "Needs extra help at school",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_learning_03",
+      "domainKey": "school_learning",
+      "prompt": "Needs tutoring",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_learning_04",
+      "domainKey": "school_learning",
+      "prompt": "Receives grades that are not as good as his/her ability",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_behaviour_01",
+      "domainKey": "school_behaviour",
+      "prompt": "Causes problems for the teacher in the classroom",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_behaviour_02",
+      "domainKey": "school_behaviour",
+      "prompt": "Receives ”time-out” or removal from the classroom",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_behaviour_03",
+      "domainKey": "school_behaviour",
+      "prompt": "Having problems in the school yard",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_behaviour_04",
+      "domainKey": "school_behaviour",
+      "prompt": "Receives detentions (during or after school)",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_behaviour_05",
+      "domainKey": "school_behaviour",
+      "prompt": "Suspended or expelled from school",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_school_behaviour_06",
+      "domainKey": "school_behaviour",
+      "prompt": "Misses classes or is late for school",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_01",
+      "domainKey": "life_skills",
+      "prompt": "Excessive use of TV, computer, or video games",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_02",
+      "domainKey": "life_skills",
+      "prompt": "Keeping clean, brushing teeth, brushing hair, bathing, etc.",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_03",
+      "domainKey": "life_skills",
+      "prompt": "Problems getting ready for school",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_04",
+      "domainKey": "life_skills",
+      "prompt": "Problems getting ready for bed",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_05",
+      "domainKey": "life_skills",
+      "prompt": "Problems with eating (picky eater, junk food)",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_06",
+      "domainKey": "life_skills",
+      "prompt": "Problems with sleeping",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_07",
+      "domainKey": "life_skills",
+      "prompt": "Gets hurt or injured",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_08",
+      "domainKey": "life_skills",
+      "prompt": "Avoids exercise",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_09",
+      "domainKey": "life_skills",
+      "prompt": "Needs more medical care",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_life_skills_10",
+      "domainKey": "life_skills",
+      "prompt": "Has trouble taking medication, getting needles or visiting the doctor/dentist",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_self_concept_01",
+      "domainKey": "self_concept",
+      "prompt": "My child feels bad about himself/herself",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_self_concept_02",
+      "domainKey": "self_concept",
+      "prompt": "My child does not have enough fun",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_self_concept_03",
+      "domainKey": "self_concept",
+      "prompt": "My child is not happy with his/her life",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_01",
+      "domainKey": "social_activities",
+      "prompt": "Being teased or bullied by other children",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_02",
+      "domainKey": "social_activities",
+      "prompt": "Teases or bullies other children",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_03",
+      "domainKey": "social_activities",
+      "prompt": "Problems getting along with other children",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_04",
+      "domainKey": "social_activities",
+      "prompt": "Problems participating in after-school activities (sports, music, clubs)",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_05",
+      "domainKey": "social_activities",
+      "prompt": "Problems making new friends",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_06",
+      "domainKey": "social_activities",
+      "prompt": "Problems keeping friends",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_social_activities_07",
+      "domainKey": "social_activities",
+      "prompt": "Difficulty with parties (not invited, avoids them, misbehaves)",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_01",
+      "domainKey": "risky_activities",
+      "prompt": "Easily led by other children (peer pressure)",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_02",
+      "domainKey": "risky_activities",
+      "prompt": "Breaking or damaging things",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_03",
+      "domainKey": "risky_activities",
+      "prompt": "Doing things that are illegal",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_04",
+      "domainKey": "risky_activities",
+      "prompt": "Being involved with the police",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_05",
+      "domainKey": "risky_activities",
+      "prompt": "Smoking cigarettes",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_06",
+      "domainKey": "risky_activities",
+      "prompt": "Taking illegal drugs",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_07",
+      "domainKey": "risky_activities",
+      "prompt": "Doing dangerous things",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_08",
+      "domainKey": "risky_activities",
+      "prompt": "Causes injury to others",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_09",
+      "domainKey": "risky_activities",
+      "prompt": "Says mean or inappropriate things",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    },
+    {
+      "key": "wfirsp_risky_activities_10",
+      "domainKey": "risky_activities",
+      "prompt": "Sexually inappropriate behaviour",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Never or not at all",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Sometimes or somewhat",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Often or much",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Very often or very much",
+          "value": 3
+        },
+        {
+          "key": "na",
+          "label": "n/a",
+          "value": "na"
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "key": "wfirs_p_configured_aggregates",
+    "version": "2012-05-v1",
+    "method": "configured_aggregates",
+    "decimals": 2,
+    "outputs": [
+      {
+        "key": "family_mean",
+        "label": "Family mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_family_01",
+          "wfirsp_family_02",
+          "wfirsp_family_03",
+          "wfirsp_family_04",
+          "wfirsp_family_05",
+          "wfirsp_family_06",
+          "wfirsp_family_07",
+          "wfirsp_family_08",
+          "wfirsp_family_09",
+          "wfirsp_family_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "family_total",
+        "label": "Family total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_family_01",
+          "wfirsp_family_02",
+          "wfirsp_family_03",
+          "wfirsp_family_04",
+          "wfirsp_family_05",
+          "wfirsp_family_06",
+          "wfirsp_family_07",
+          "wfirsp_family_08",
+          "wfirsp_family_09",
+          "wfirsp_family_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "family_count_2_or_3",
+        "label": "Family items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_family_01",
+          "wfirsp_family_02",
+          "wfirsp_family_03",
+          "wfirsp_family_04",
+          "wfirsp_family_05",
+          "wfirsp_family_06",
+          "wfirsp_family_07",
+          "wfirsp_family_08",
+          "wfirsp_family_09",
+          "wfirsp_family_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_learning_mean",
+        "label": "School Learning mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_learning_total",
+        "label": "School Learning total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_learning_count_2_or_3",
+        "label": "School Learning items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_behaviour_mean",
+        "label": "School Behaviour mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_behaviour_total",
+        "label": "School Behaviour total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_behaviour_count_2_or_3",
+        "label": "School Behaviour items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "life_skills_mean",
+        "label": "Life Skills mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_life_skills_01",
+          "wfirsp_life_skills_02",
+          "wfirsp_life_skills_03",
+          "wfirsp_life_skills_04",
+          "wfirsp_life_skills_05",
+          "wfirsp_life_skills_06",
+          "wfirsp_life_skills_07",
+          "wfirsp_life_skills_08",
+          "wfirsp_life_skills_09",
+          "wfirsp_life_skills_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "life_skills_total",
+        "label": "Life Skills total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_life_skills_01",
+          "wfirsp_life_skills_02",
+          "wfirsp_life_skills_03",
+          "wfirsp_life_skills_04",
+          "wfirsp_life_skills_05",
+          "wfirsp_life_skills_06",
+          "wfirsp_life_skills_07",
+          "wfirsp_life_skills_08",
+          "wfirsp_life_skills_09",
+          "wfirsp_life_skills_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "life_skills_count_2_or_3",
+        "label": "Life Skills items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_life_skills_01",
+          "wfirsp_life_skills_02",
+          "wfirsp_life_skills_03",
+          "wfirsp_life_skills_04",
+          "wfirsp_life_skills_05",
+          "wfirsp_life_skills_06",
+          "wfirsp_life_skills_07",
+          "wfirsp_life_skills_08",
+          "wfirsp_life_skills_09",
+          "wfirsp_life_skills_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "self_concept_mean",
+        "label": "Self Concept mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_self_concept_01",
+          "wfirsp_self_concept_02",
+          "wfirsp_self_concept_03"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "self_concept_total",
+        "label": "Self Concept total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_self_concept_01",
+          "wfirsp_self_concept_02",
+          "wfirsp_self_concept_03"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "self_concept_count_2_or_3",
+        "label": "Self Concept items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_self_concept_01",
+          "wfirsp_self_concept_02",
+          "wfirsp_self_concept_03"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "social_activities_mean",
+        "label": "Social Activities mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_social_activities_01",
+          "wfirsp_social_activities_02",
+          "wfirsp_social_activities_03",
+          "wfirsp_social_activities_04",
+          "wfirsp_social_activities_05",
+          "wfirsp_social_activities_06",
+          "wfirsp_social_activities_07"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "social_activities_total",
+        "label": "Social Activities total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_social_activities_01",
+          "wfirsp_social_activities_02",
+          "wfirsp_social_activities_03",
+          "wfirsp_social_activities_04",
+          "wfirsp_social_activities_05",
+          "wfirsp_social_activities_06",
+          "wfirsp_social_activities_07"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "social_activities_count_2_or_3",
+        "label": "Social Activities items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_social_activities_01",
+          "wfirsp_social_activities_02",
+          "wfirsp_social_activities_03",
+          "wfirsp_social_activities_04",
+          "wfirsp_social_activities_05",
+          "wfirsp_social_activities_06",
+          "wfirsp_social_activities_07"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "risky_activities_mean",
+        "label": "Risky Activities mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_risky_activities_01",
+          "wfirsp_risky_activities_02",
+          "wfirsp_risky_activities_03",
+          "wfirsp_risky_activities_04",
+          "wfirsp_risky_activities_05",
+          "wfirsp_risky_activities_06",
+          "wfirsp_risky_activities_07",
+          "wfirsp_risky_activities_08",
+          "wfirsp_risky_activities_09",
+          "wfirsp_risky_activities_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "risky_activities_total",
+        "label": "Risky Activities total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_risky_activities_01",
+          "wfirsp_risky_activities_02",
+          "wfirsp_risky_activities_03",
+          "wfirsp_risky_activities_04",
+          "wfirsp_risky_activities_05",
+          "wfirsp_risky_activities_06",
+          "wfirsp_risky_activities_07",
+          "wfirsp_risky_activities_08",
+          "wfirsp_risky_activities_09",
+          "wfirsp_risky_activities_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "risky_activities_count_2_or_3",
+        "label": "Risky Activities items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_risky_activities_01",
+          "wfirsp_risky_activities_02",
+          "wfirsp_risky_activities_03",
+          "wfirsp_risky_activities_04",
+          "wfirsp_risky_activities_05",
+          "wfirsp_risky_activities_06",
+          "wfirsp_risky_activities_07",
+          "wfirsp_risky_activities_08",
+          "wfirsp_risky_activities_09",
+          "wfirsp_risky_activities_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_combined_mean",
+        "label": "School combined mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04",
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_combined_total",
+        "label": "School combined total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04",
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "school_combined_count_2_or_3",
+        "label": "School combined items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04",
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "overall_mean",
+        "label": "Overall mean",
+        "operation": "mean",
+        "itemKeys": [
+          "wfirsp_family_01",
+          "wfirsp_family_02",
+          "wfirsp_family_03",
+          "wfirsp_family_04",
+          "wfirsp_family_05",
+          "wfirsp_family_06",
+          "wfirsp_family_07",
+          "wfirsp_family_08",
+          "wfirsp_family_09",
+          "wfirsp_family_10",
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04",
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06",
+          "wfirsp_life_skills_01",
+          "wfirsp_life_skills_02",
+          "wfirsp_life_skills_03",
+          "wfirsp_life_skills_04",
+          "wfirsp_life_skills_05",
+          "wfirsp_life_skills_06",
+          "wfirsp_life_skills_07",
+          "wfirsp_life_skills_08",
+          "wfirsp_life_skills_09",
+          "wfirsp_life_skills_10",
+          "wfirsp_self_concept_01",
+          "wfirsp_self_concept_02",
+          "wfirsp_self_concept_03",
+          "wfirsp_social_activities_01",
+          "wfirsp_social_activities_02",
+          "wfirsp_social_activities_03",
+          "wfirsp_social_activities_04",
+          "wfirsp_social_activities_05",
+          "wfirsp_social_activities_06",
+          "wfirsp_social_activities_07",
+          "wfirsp_risky_activities_01",
+          "wfirsp_risky_activities_02",
+          "wfirsp_risky_activities_03",
+          "wfirsp_risky_activities_04",
+          "wfirsp_risky_activities_05",
+          "wfirsp_risky_activities_06",
+          "wfirsp_risky_activities_07",
+          "wfirsp_risky_activities_08",
+          "wfirsp_risky_activities_09",
+          "wfirsp_risky_activities_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "overall_total",
+        "label": "Overall total",
+        "operation": "sum",
+        "itemKeys": [
+          "wfirsp_family_01",
+          "wfirsp_family_02",
+          "wfirsp_family_03",
+          "wfirsp_family_04",
+          "wfirsp_family_05",
+          "wfirsp_family_06",
+          "wfirsp_family_07",
+          "wfirsp_family_08",
+          "wfirsp_family_09",
+          "wfirsp_family_10",
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04",
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06",
+          "wfirsp_life_skills_01",
+          "wfirsp_life_skills_02",
+          "wfirsp_life_skills_03",
+          "wfirsp_life_skills_04",
+          "wfirsp_life_skills_05",
+          "wfirsp_life_skills_06",
+          "wfirsp_life_skills_07",
+          "wfirsp_life_skills_08",
+          "wfirsp_life_skills_09",
+          "wfirsp_life_skills_10",
+          "wfirsp_self_concept_01",
+          "wfirsp_self_concept_02",
+          "wfirsp_self_concept_03",
+          "wfirsp_social_activities_01",
+          "wfirsp_social_activities_02",
+          "wfirsp_social_activities_03",
+          "wfirsp_social_activities_04",
+          "wfirsp_social_activities_05",
+          "wfirsp_social_activities_06",
+          "wfirsp_social_activities_07",
+          "wfirsp_risky_activities_01",
+          "wfirsp_risky_activities_02",
+          "wfirsp_risky_activities_03",
+          "wfirsp_risky_activities_04",
+          "wfirsp_risky_activities_05",
+          "wfirsp_risky_activities_06",
+          "wfirsp_risky_activities_07",
+          "wfirsp_risky_activities_08",
+          "wfirsp_risky_activities_09",
+          "wfirsp_risky_activities_10"
+        ],
+        "minimumAnswered": 0
+      },
+      {
+        "key": "overall_count_2_or_3",
+        "label": "Overall items rated 2 or 3",
+        "operation": "count_gte",
+        "threshold": 2,
+        "itemKeys": [
+          "wfirsp_family_01",
+          "wfirsp_family_02",
+          "wfirsp_family_03",
+          "wfirsp_family_04",
+          "wfirsp_family_05",
+          "wfirsp_family_06",
+          "wfirsp_family_07",
+          "wfirsp_family_08",
+          "wfirsp_family_09",
+          "wfirsp_family_10",
+          "wfirsp_school_learning_01",
+          "wfirsp_school_learning_02",
+          "wfirsp_school_learning_03",
+          "wfirsp_school_learning_04",
+          "wfirsp_school_behaviour_01",
+          "wfirsp_school_behaviour_02",
+          "wfirsp_school_behaviour_03",
+          "wfirsp_school_behaviour_04",
+          "wfirsp_school_behaviour_05",
+          "wfirsp_school_behaviour_06",
+          "wfirsp_life_skills_01",
+          "wfirsp_life_skills_02",
+          "wfirsp_life_skills_03",
+          "wfirsp_life_skills_04",
+          "wfirsp_life_skills_05",
+          "wfirsp_life_skills_06",
+          "wfirsp_life_skills_07",
+          "wfirsp_life_skills_08",
+          "wfirsp_life_skills_09",
+          "wfirsp_life_skills_10",
+          "wfirsp_self_concept_01",
+          "wfirsp_self_concept_02",
+          "wfirsp_self_concept_03",
+          "wfirsp_social_activities_01",
+          "wfirsp_social_activities_02",
+          "wfirsp_social_activities_03",
+          "wfirsp_social_activities_04",
+          "wfirsp_social_activities_05",
+          "wfirsp_social_activities_06",
+          "wfirsp_social_activities_07",
+          "wfirsp_risky_activities_01",
+          "wfirsp_risky_activities_02",
+          "wfirsp_risky_activities_03",
+          "wfirsp_risky_activities_04",
+          "wfirsp_risky_activities_05",
+          "wfirsp_risky_activities_06",
+          "wfirsp_risky_activities_07",
+          "wfirsp_risky_activities_08",
+          "wfirsp_risky_activities_09",
+          "wfirsp_risky_activities_10"
+        ],
+        "minimumAnswered": 0
+      }
+    ]
+  }
+}

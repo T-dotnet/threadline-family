@@ -1,0 +1,20 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AdminHome } from "../app/AdminHome";
+import { InstrumentLibrary } from "../app/InstrumentLibrary";
+import { EvidenceLibrary } from "../app/EvidenceLibrary";
+import { CommunicationsAdmin } from "../app/CommunicationsAdmin";
+import { PlatformOperationsPanel } from "../app/PlatformOperationsPanel";
+import { LegalCentre } from "../app/LegalCentre";
+import { IntegrationReadinessPanel } from "../app/IntegrationReadinessPanel";
+import { PageFrame } from "./page-preview";
+
+const meta = { title: "Pages/Administration", parameters: { layout: "fullscreen", role: "admin" } } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Accounts: Story = { render: () => <AdminHome /> };
+export const Instruments: Story = { render: () => <PageFrame><InstrumentLibrary /></PageFrame> };
+export const Evidence: Story = { render: () => <PageFrame><EvidenceLibrary embedded /></PageFrame> };
+export const Communications: Story = { render: () => <PageFrame><CommunicationsAdmin /></PageFrame> };
+export const Operations: Story = { render: () => <PageFrame><PlatformOperationsPanel /></PageFrame> };
+export const Governance: Story = { render: () => <PageFrame><LegalCentre onOpenDocument={() => undefined} /></PageFrame> };
+export const IntegrationReadiness: Story = { render: () => <PageFrame><IntegrationReadinessPanel /></PageFrame> };

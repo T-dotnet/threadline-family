@@ -1,0 +1,26 @@
+{
+  "note": "Read-only copies so the generators run anywhere. Replace only by re-exporting from the stated source, then rerun and re-verify.",
+  "inputs": {
+    "FEATURE_RECONCILIATION.csv": {
+      "source": "threadline-monitor docs/strategy/FEATURE_RECONCILIATION.csv",
+      "commit": "d426b666",
+      "use": "269-row benchmark, Goal D2.1 classification",
+      "sha256": "8d8e990ac3fcc1c6bd32f640371118ad48045ea81e37bfe0ae7fddfac45137dc",
+      "bytes": 1166670
+    },
+    "GOAL_D2_SUPPLEMENTARY_REQUIREMENTS.csv": {
+      "source": "threadline-monitor docs/product/GOAL_D2_SUPPLEMENTARY_REQUIREMENTS.csv",
+      "commit": "d426b666",
+      "use": "22 supplementary requirements",
+      "sha256": "0d555dec92991940904555ba8cecf13f0589c0f82c73b32d9650625cea97ce31",
+      "bytes": 5789
+    },
+    "d3-acceptance-scenarios-v1.2.json": {
+      "source": "Goal D3 Connected Ecosystem Implementation Pack v1.2",
+      "commit": "n/a (pack file)",
+      "use": "62 canonical D3 scenarios",
+      "sha256": "d92a2dcec9d5aa2d3486a3b2830c528645c1078eb1bb1cec374f27f595887603",
+      "bytes": 42157
+    }
+  }
+}

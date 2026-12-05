@@ -1,0 +1,4839 @@
+{
+  "schema": "threadline.goal-e.synthetic-patients.v1.1",
+  "version": "1.1",
+  "generatedOn": "2026-11-28",
+  "generator": {
+    "script": "generators/build_datasets.py",
+    "seed": 20261128,
+    "python": "3.11 or later",
+    "reportlab": "5.0.1",
+    "deterministic": true
+  },
+  "namespace": "goal-e-v1.1",
+  "isolation": {
+    "rule": "Every Goal E record carries the namespace prefix and a '(synthetic, Goal E)' name. The loader creates new isolated records only.",
+    "frozenRecords": "Monitor's historically frozen demonstrator personas and their existing acceptance evidence are never modified, reseeded or deleted. The loader fingerprints them read-only before and after every run; any change is a severity 1 defect.",
+    "reset": "Reset deletes and reseeds only records whose external ID starts with the namespace"
+  },
+  "disclaimer": "Entirely fictional. Not clinical evidence, not treatment recommendations. Item keys only; no restricted instrument wording. Treatment labels are placeholders.",
+  "instrumentPermissions": {
+    "swan": "authorised for private synthetic demonstration (PhenX PX121502, interim)",
+    "wfirs-p": "synthetic demonstration only; commercial scope unconfirmed",
+    "cgi-s/cgi-i": "public domain; clinician-entered only",
+    "threadline-structured-tolerability": "Threadline-authored; clinical review pending",
+    "snapiv_parent/teacher": "Navigator raw responses, item keys only; electronic reproduction rights tracked in licensing register",
+    "tl-synthetic-screening-v1": "Threadline-authored synthetic structure; no third-party content",
+    "snap5-contract-stub": "contract structure only",
+    "SYN-BP-STRUCT-1": "invented values; no AAP content",
+    "aap-2017-bp": "permission-gated; not used",
+    "rcads-25, sdq, promis sleep, cshq, pittsburgh": "unavailable; appear only as refused requests"
+  },
+  "swanOptionValues": {
+    "far_below": 3,
+    "below": 2,
+    "slightly_below": 1,
+    "average": 0,
+    "slightly_above": -1,
+    "above": -2,
+    "far_above": -3
+  },
+  "bloodPressureStructuralFixture": {
+    "id": "SYN-BP-STRUCT-1",
+    "status": "SYNTHETIC STRUCTURE ONLY - INVENTED VALUES - NOT AAP DATA - NOT CLINICAL",
+    "purpose": "Exercise Monitor's aap-bp-table-structure lookup: completed-year age row, nearest configured height-centile column, lower-inclusive bands",
+    "heightCentileColumns": [
+      5,
+      25,
+      50,
+      75,
+      95
+    ],
+    "rows": {
+      "5": {
+        "bandStarts": [
+          105,
+          115,
+          125
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "6": {
+        "bandStarts": [
+          106,
+          116,
+          126
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "7": {
+        "bandStarts": [
+          107,
+          117,
+          127
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "8": {
+        "bandStarts": [
+          108,
+          118,
+          128
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "9": {
+        "bandStarts": [
+          109,
+          119,
+          129
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "10": {
+        "bandStarts": [
+          110,
+          120,
+          130
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "11": {
+        "bandStarts": [
+          111,
+          121,
+          131
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "12": {
+        "bandStarts": [
+          112,
+          122,
+          132
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "13": {
+        "bandStarts": [
+          113,
+          123,
+          133
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "14": {
+        "bandStarts": [
+          114,
+          124,
+          134
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      },
+      "15": {
+        "bandStarts": [
+          115,
+          125,
+          135
+        ],
+        "bandLabels": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      }
+    },
+    "vectors": [
+      {
+        "ageCompletedYears": 9,
+        "heightCentile": 40,
+        "systolic": 109,
+        "expectedColumn": 50,
+        "expectedBand": "band-1"
+      },
+      {
+        "ageCompletedYears": 9,
+        "heightCentile": 40,
+        "systolic": 119,
+        "expectedColumn": 50,
+        "expectedBand": "band-2"
+      },
+      {
+        "ageCompletedYears": 9,
+        "heightCentile": 90,
+        "systolic": 129,
+        "expectedColumn": 95,
+        "expectedBand": "band-3"
+      },
+      {
+        "ageCompletedYears": 13,
+        "heightCentile": 12,
+        "systolic": 113,
+        "expectedColumn": 5,
+        "expectedBand": "band-1"
+      },
+      {
+        "ageCompletedYears": 13,
+        "heightCentile": 15,
+        "systolic": 112,
+        "expectedColumn": 5,
+        "expectedBand": null
+      }
+    ],
+    "tieRule": "a height centile equidistant from two columns is not exercised here; Monitor's configured rule prevails",
+    "use": "Test the lookup mechanism only. Never displayed to a user, never labelled with AAP terms, never used to classify a reading"
+  },
+  "cases": [
+    {
+      "caseId": "C1",
+      "externalId": "goal-e-v1.1:C1",
+      "child": {
+        "name": "Mateo R. (synthetic, Goal E)",
+        "ageYears": 6,
+        "dateOfBirth": "2020-04-11",
+        "schoolYear": "Year 1"
+      },
+      "family": {
+        "carers": [
+          "Lucia (mother)",
+          "Dan (father)"
+        ],
+        "language": "English and Spanish at home",
+        "circumstances": "Two parents, one younger sibling; father works shifts"
+      },
+      "strengths": [
+        "Creative builder",
+        "Warm with younger children",
+        "Loves soccer"
+      ],
+      "familyPriorities": [
+        "Understand whether school concerns are more than 'just being 6'",
+        "Avoid labelling too early"
+      ],
+      "school": {
+        "setting": "Government primary",
+        "context": "Large class, teacher new this year"
+      },
+      "informantPerspectives": {
+        "parent": "Mostly fine at home, busy and loud",
+        "teacher": "Marked difficulty staying seated and waiting",
+        "child": "Not collected (age 6, no child form)"
+      },
+      "journeyType": "Initial concerns beginning with screening",
+      "startProduct": "snap5",
+      "products": [
+        "snap5",
+        "navigator"
+      ],
+      "timeline": [
+        {
+          "date": "2026-03-02",
+          "product": "snap5",
+          "event": "Parent completes child parent variant",
+          "data": {
+            "recordId": "goal-e-v1.1:C1:snap5-child_parent:2026-03-02",
+            "informant": "parent",
+            "variant": "child_parent",
+            "completedAt": "2026-03-02",
+            "L1_contractStub": {
+              "instrument": "snap5-contract-stub",
+              "use": "CI and harness rehearsal only (PD-3); never evidence of integration or instrument acceptance",
+              "results": "[opaque results block exactly as supplied by the stub]"
+            },
+            "L2_appToAppFixture": {
+              "instrument": "tl-synthetic-screening-v1",
+              "runBy": "the real SNAP-5 application in a synthetic environment",
+              "content": "6 items, keys only, labels 'Synthetic item N', responses 0 to 3",
+              "responses": {
+                "tlsyn_01": 1,
+                "tlsyn_02": 2,
+                "tlsyn_03": 2,
+                "tlsyn_04": 2,
+                "tlsyn_05": 2,
+                "tlsyn_06": 1
+              },
+              "reportedResults": {
+                "syntheticSum": 10,
+                "itemsAnswered": 6
+              },
+              "notSnap5Content": "No SNAP-5, SNAP-IV or SWAN wording, scoring or threshold. Proves the integration, not the instrument",
+              "expected": "Navigator and Monitor show reportedResults verbatim and attributed to SNAP-5; neither re-scores nor interprets"
+            },
+            "L3_authoritative": {
+              "status": "blocked: SNAP-5 definition, scoring and licence not issued",
+              "expected": "Real SNAP-5 results exactly as SNAP-5 reports them, under the export permission register"
+            }
+          }
+        },
+        {
+          "date": "2026-03-06",
+          "product": "snap5",
+          "event": "Teacher completes child teacher variant via invitation link",
+          "data": {
+            "recordId": "goal-e-v1.1:C1:snap5-child_teacher:2026-03-06",
+            "informant": "teacher",
+            "variant": "child_teacher",
+            "completedAt": "2026-03-06",
+            "L1_contractStub": {
+              "instrument": "snap5-contract-stub",
+              "use": "CI and harness rehearsal only (PD-3); never evidence of integration or instrument acceptance",
+              "results": "[opaque results block exactly as supplied by the stub]"
+            },
+            "L2_appToAppFixture": {
+              "instrument": "tl-synthetic-screening-v1",
+              "runBy": "the real SNAP-5 application in a synthetic environment",
+              "content": "6 items, keys only, labels 'Synthetic item N', responses 0 to 3",
+              "responses": {
+                "tlsyn_01": 2,
+                "tlsyn_02": 2,
+                "tlsyn_03": 0,
+                "tlsyn_04": 2,
+                "tlsyn_05": 0,
+                "tlsyn_06": 2
+              },
+              "reportedResults": {
+                "syntheticSum": 8,
+                "itemsAnswered": 6
+              },
+              "notSnap5Content": "No SNAP-5, SNAP-IV or SWAN wording, scoring or threshold. Proves the integration, not the instrument",
+              "expected": "Navigator and Monitor show reportedResults verbatim and attributed to SNAP-5; neither re-scores nor interprets"
+            },
+            "L3_authoritative": {
+              "status": "blocked: SNAP-5 definition, scoring and licence not issued",
+              "expected": "Real SNAP-5 results exactly as SNAP-5 reports them, under the export permission register"
+            }
+          }
+        },
+        {
+          "date": "2026-03-09",
+          "product": "snap5",
+          "event": "Parent downloads rating summary PDF, chooses to continue with Navigator (in SNAP-5's own branding)"
+        },
+        {
+          "date": "2026-03-10",
+          "product": "navigator",
+          "event": "Connection SNAP-5 to Navigator: all eligible, automatic, onward sharing OFF"
+        },
+        {
+          "date": "2026-03-10",
+          "product": "navigator",
+          "event": "Prior screening card shows SNAP-5 results verbatim"
+        },
+        {
+          "date": "2026-03-20",
+          "product": "navigator",
+          "event": "Parent uploads teacher note",
+          "document": {
+            "file": "documents/mateo-school-note.pdf",
+            "mimeType": "application/pdf",
+            "byteLength": 1775,
+            "sha256": "651acc338232b322ee91cf003bc84249eb21125e6f5cb30f79b6a2dd333a0268",
+            "title": "Mateo - teacher note to family (synthetic)",
+            "realDocumentGuard": "synthetic marker present; malware scanning and security approval are required before any real document (D3 v1.2)"
+          }
+        },
+        {
+          "date": "2026-04-02",
+          "product": "navigator",
+          "event": "Parent SNAP-IV submitted",
+          "data": {
+            "recordId": "goal-e-v1.1:C1:snapiv-parent:2026-04-02",
+            "instrument": "snapiv_parent",
+            "version": "v1",
+            "product": "navigator",
+            "submittedAt": "2026-04-02",
+            "responses": {
+              "snapiv_1": 1,
+              "snapiv_2": 1,
+              "snapiv_3": 2,
+              "snapiv_4": 2,
+              "snapiv_5": 1,
+              "snapiv_6": 1,
+              "snapiv_7": 2,
+              "snapiv_8": 1,
+              "snapiv_9": 1,
+              "snapiv_10": 1,
+              "snapiv_11": 0,
+              "snapiv_12": 1,
+              "snapiv_13": 1,
+              "snapiv_14": 1,
+              "snapiv_15": 0,
+              "snapiv_16": 1,
+              "snapiv_17": 1,
+              "snapiv_18": 2,
+              "snapiv_19": 2,
+              "snapiv_20": 1,
+              "snapiv_21": 2,
+              "snapiv_22": 1,
+              "snapiv_23": 1,
+              "snapiv_24": 1,
+              "snapiv_25": 2,
+              "snapiv_26": 2
+            },
+            "scoring": "none: Navigator stores raw responses only",
+            "permission": "item keys only; SNAP-IV electronic reproduction rights are tracked in the licensing register"
+          }
+        },
+        {
+          "date": "2026-04-15",
+          "product": "navigator",
+          "event": "Teacher SNAP-IV submitted, two items left blank",
+          "data": {
+            "recordId": "goal-e-v1.1:C1:snapiv-teacher:2026-04-15",
+            "instrument": "snapiv_teacher",
+            "version": "v1",
+            "product": "navigator",
+            "submittedAt": "2026-04-15",
+            "responses": {
+              "snapiv_1": 3,
+              "snapiv_2": 2,
+              "snapiv_3": 3,
+              "snapiv_4": 1,
+              "snapiv_5": 3,
+              "snapiv_6": 1,
+              "snapiv_7": 3,
+              "snapiv_8": 1,
+              "snapiv_9": 1,
+              "snapiv_10": 2,
+              "snapiv_11": 2,
+              "snapiv_12": 1,
+              "snapiv_13": 3,
+              "snapiv_14": 1,
+              "snapiv_15": 2,
+              "snapiv_16": 2,
+              "snapiv_17": 2,
+              "snapiv_18": 2,
+              "snapiv_19": null,
+              "snapiv_20": 2,
+              "snapiv_21": 3,
+              "snapiv_22": null,
+              "snapiv_23": 1,
+              "snapiv_24": 3,
+              "snapiv_25": 1,
+              "snapiv_26": 3
+            },
+            "scoring": "none: Navigator stores raw responses only",
+            "permission": "item keys only; SNAP-IV electronic reproduction rights are tracked in the licensing register"
+          }
+        }
+      ],
+      "exceptions": [
+        "Teacher result arrives before parent finishes Navigator onboarding",
+        "Informant disagreement: parent lower than teacher"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C2",
+      "externalId": "goal-e-v1.1:C2",
+      "child": {
+        "name": "Priya S. (synthetic, Goal E)",
+        "ageYears": 9,
+        "dateOfBirth": "2017-03-03",
+        "schoolYear": "Year 3"
+      },
+      "family": {
+        "carers": [
+          "Sam (parent)"
+        ],
+        "circumstances": "Single-parent household; grandmother helps after school"
+      },
+      "strengths": [
+        "Strong reader",
+        "Imaginative storyteller",
+        "Kind to younger children"
+      ],
+      "familyPriorities": [
+        "Get homework done without tears",
+        "Feel confident in class"
+      ],
+      "school": {
+        "setting": "Catholic primary",
+        "teacher": "Ms Okafor (synthetic)",
+        "supports": "Seated near teacher; checklist for tasks"
+      },
+      "informantPerspectives": {
+        "parent": "Disorganisation and daydreaming most of all",
+        "teacher": "Inattention clear, little hyperactivity",
+        "child": "Says 'my brain gets busy'"
+      },
+      "journeyType": "Preparing for diagnostic assessment, then ongoing care",
+      "startProduct": "navigator",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "timeline": [
+        {
+          "date": "2026-05-04",
+          "product": "navigator",
+          "event": "Account created, developmental history completed"
+        },
+        {
+          "date": "2026-05-12",
+          "product": "navigator",
+          "event": "Parent SNAP-IV",
+          "data": {
+            "recordId": "goal-e-v1.1:C2:snapiv-parent:2026-05-12",
+            "instrument": "snapiv_parent",
+            "version": "v1",
+            "product": "navigator",
+            "submittedAt": "2026-05-12",
+            "responses": {
+              "snapiv_1": 2,
+              "snapiv_2": 2,
+              "snapiv_3": 3,
+              "snapiv_4": 1,
+              "snapiv_5": 2,
+              "snapiv_6": 2,
+              "snapiv_7": 1,
+              "snapiv_8": 2,
+              "snapiv_9": 2,
+              "snapiv_10": 2,
+              "snapiv_11": 2,
+              "snapiv_12": 1,
+              "snapiv_13": 1,
+              "snapiv_14": 2,
+              "snapiv_15": 1,
+              "snapiv_16": 2,
+              "snapiv_17": 2,
+              "snapiv_18": 1,
+              "snapiv_19": 1,
+              "snapiv_20": 3,
+              "snapiv_21": 1,
+              "snapiv_22": 2,
+              "snapiv_23": 2,
+              "snapiv_24": 1,
+              "snapiv_25": 1,
+              "snapiv_26": 2
+            },
+            "scoring": "none: Navigator stores raw responses only",
+            "permission": "item keys only; SNAP-IV electronic reproduction rights are tracked in the licensing register"
+          }
+        },
+        {
+          "date": "2026-05-20",
+          "product": "navigator",
+          "event": "Teacher SNAP-IV via invite",
+          "data": {
+            "recordId": "goal-e-v1.1:C2:snapiv-teacher:2026-05-20",
+            "instrument": "snapiv_teacher",
+            "version": "v1",
+            "product": "navigator",
+            "submittedAt": "2026-05-20",
+            "responses": {
+              "snapiv_1": 1,
+              "snapiv_2": 1,
+              "snapiv_3": 1,
+              "snapiv_4": 1,
+              "snapiv_5": 2,
+              "snapiv_6": 2,
+              "snapiv_7": 1,
+              "snapiv_8": 2,
+              "snapiv_9": 2,
+              "snapiv_10": 3,
+              "snapiv_11": 1,
+              "snapiv_12": 2,
+              "snapiv_13": 2,
+              "snapiv_14": 2,
+              "snapiv_15": 2,
+              "snapiv_16": 1,
+              "snapiv_17": 1,
+              "snapiv_18": 2,
+              "snapiv_19": 1,
+              "snapiv_20": 2,
+              "snapiv_21": 1,
+              "snapiv_22": 1,
+              "snapiv_23": 2,
+              "snapiv_24": 2,
+              "snapiv_25": 1,
+              "snapiv_26": 1
+            },
+            "scoring": "none: Navigator stores raw responses only",
+            "permission": "item keys only; SNAP-IV electronic reproduction rights are tracked in the licensing register"
+          }
+        },
+        {
+          "date": "2026-05-25",
+          "product": "navigator",
+          "event": "Priya's own view recorded with parent support"
+        },
+        {
+          "date": "2026-05-26",
+          "product": "navigator",
+          "event": "School report uploaded",
+          "document": {
+            "file": "documents/priya-school-report-2025.pdf",
+            "mimeType": "application/pdf",
+            "byteLength": 1764,
+            "sha256": "1c98f5df8b93d59d4dd25b4478ce9afd6e6d5d76f36fdb6ecbd3ab01a91d1bee",
+            "title": "Priya S. - school report 2025 (synthetic)",
+            "realDocumentGuard": "synthetic marker present; malware scanning and security approval are required before any real document (D3 v1.2)"
+          }
+        },
+        {
+          "date": "2026-06-01",
+          "product": "navigator",
+          "event": "Assessment evidence released v1; Evidence Report v1 sealed"
+        },
+        {
+          "date": "2026-06-03",
+          "product": "snap5",
+          "event": "Earlier SNAP-5 screening (completed 2026-03-04) connected to Navigator; onward sharing ON; include-in-report ON where the export permission register permits",
+          "data": {
+            "recordId": "goal-e-v1.1:C2:snap5-child_parent:2026-03-04",
+            "informant": "parent",
+            "variant": "child_parent",
+            "completedAt": "2026-03-04",
+            "L1_contractStub": {
+              "instrument": "snap5-contract-stub",
+              "use": "CI and harness rehearsal only (PD-3); never evidence of integration or instrument acceptance",
+              "results": "[opaque results block exactly as supplied by the stub]"
+            },
+            "L2_appToAppFixture": {
+              "instrument": "tl-synthetic-screening-v1",
+              "runBy": "the real SNAP-5 application in a synthetic environment",
+              "content": "6 items, keys only, labels 'Synthetic item N', responses 0 to 3",
+              "responses": {
+                "tlsyn_01": 2,
+                "tlsyn_02": 1,
+                "tlsyn_03": 2,
+                "tlsyn_04": 2,
+                "tlsyn_05": 1,
+                "tlsyn_06": 0
+              },
+              "reportedResults": {
+                "syntheticSum": 8,
+                "itemsAnswered": 6
+              },
+              "notSnap5Content": "No SNAP-5, SNAP-IV or SWAN wording, scoring or threshold. Proves the integration, not the instrument",
+              "expected": "Navigator and Monitor show reportedResults verbatim and attributed to SNAP-5; neither re-scores nor interprets"
+            },
+            "L3_authoritative": {
+              "status": "blocked: SNAP-5 definition, scoring and licence not issued",
+              "expected": "Real SNAP-5 results exactly as SNAP-5 reports them, under the export permission register"
+            }
+          }
+        },
+        {
+          "date": "2026-06-05",
+          "product": "navigator",
+          "event": "Evidence released v2; Evidence Report v2 includes 'Screening results reported by SNAP-5'; v1 unchanged"
+        },
+        {
+          "date": "2026-08-18",
+          "product": "navigator",
+          "event": "Paediatrician letter uploaded after assessment",
+          "document": {
+            "file": "documents/priya-paediatric-letter.pdf",
+            "mimeType": "application/pdf",
+            "byteLength": 1798,
+            "sha256": "35ec8dcb72f560cf9ccc0ea7893e34fb5ef511ecbc4109347f9e111aec34da4a",
+            "title": "Letter from Dr Lin, paediatrician (synthetic)",
+            "realDocumentGuard": "synthetic marker present; malware scanning and security approval are required before any real document (D3 v1.2)"
+          }
+        },
+        {
+          "date": "2026-08-20",
+          "product": "monitor",
+          "event": "Sam connects Navigator to Monitor (family-independent first)"
+        },
+        {
+          "date": "2026-08-27",
+          "product": "monitor",
+          "event": "Dr Lin (synthetic clinician) invited; family approves Navigator history; clinician reviews family-provided items"
+        },
+        {
+          "date": "2026-09-01",
+          "product": "monitor",
+          "event": "Baseline measurements",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C2:swan:2026-09-01:parent:Sam",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Sam",
+              "measuredAt": "2026-09-01",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 1,
+                "swan_03": 2,
+                "swan_04": 1,
+                "swan_05": 2,
+                "swan_06": 2,
+                "swan_07": 2,
+                "swan_08": 2,
+                "swan_09": 1,
+                "swan_10": 1,
+                "swan_11": 2,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 2,
+                "swan_15": 1,
+                "swan_16": 2,
+                "swan_17": 0,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.56,
+                  "hyperactivity_impulsivity": 1.22
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            },
+            {
+              "recordId": "goal-e-v1.1:C2:swan:2026-09-03:teacher:Ms Okafor",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "teacher",
+              "rater": "teacher:Ms Okafor",
+              "measuredAt": "2026-09-03",
+              "responses": {
+                "swan_01": 2,
+                "swan_02": 1,
+                "swan_03": 2,
+                "swan_04": 2,
+                "swan_05": 2,
+                "swan_06": 1,
+                "swan_07": 2,
+                "swan_08": 2,
+                "swan_09": 2,
+                "swan_10": 1,
+                "swan_11": 0,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 1,
+                "swan_15": 0,
+                "swan_16": 0,
+                "swan_17": 1,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.78,
+                  "hyperactivity_impulsivity": 0.67
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-09-01",
+          "product": "monitor",
+          "event": "Goals set",
+          "goals": [
+            {
+              "goal": "Start homework within 10 minutes of sitting down, most days",
+              "owner": "family",
+              "baseline": "rarely"
+            },
+            {
+              "goal": "Hand in weekly reading log on time",
+              "owner": "family and school",
+              "baseline": "sometimes"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "product": "monitor",
+          "event": "Parent follow-up",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C2:swan:2026-10-14:parent:Sam",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Sam",
+              "measuredAt": "2026-10-14",
+              "responses": {
+                "swan_01": 0,
+                "swan_02": 1,
+                "swan_03": 0,
+                "swan_04": 2,
+                "swan_05": 1,
+                "swan_06": 1,
+                "swan_07": 1,
+                "swan_08": 0,
+                "swan_09": 2,
+                "swan_10": 1,
+                "swan_11": 1,
+                "swan_12": 1,
+                "swan_13": 2,
+                "swan_14": 0,
+                "swan_15": 1,
+                "swan_16": 1,
+                "swan_17": 1,
+                "swan_18": 2
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 0.89,
+                  "hyperactivity_impulsivity": 1.11
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "product": "monitor",
+          "event": "Teacher follow-up started, one item unanswered: submission refused, no score",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C2:swan:2026-10-16:teacher:Ms Okafor",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "teacher",
+              "rater": "teacher:Ms Okafor",
+              "measuredAt": "2026-10-16",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 1,
+                "swan_03": 1,
+                "swan_04": 1,
+                "swan_05": 2,
+                "swan_06": 1,
+                "swan_07": null,
+                "swan_08": 1,
+                "swan_09": 1,
+                "swan_10": 1,
+                "swan_11": 1,
+                "swan_12": 1,
+                "swan_13": 0,
+                "swan_14": 1,
+                "swan_15": 1,
+                "swan_16": 1,
+                "swan_17": 1,
+                "swan_18": 0
+              },
+              "fixtureExpected": {
+                "submissionAccepted": false,
+                "expectedRefusal": "all required responses must be answered; missing responses are never scored as zero",
+                "scores": null,
+                "answeredCounts": {
+                  "inattention": 8,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [
+                  "swan_07"
+                ],
+                "rule": "conservative complete-response: any missing required item blocks scoring of both domains; partial answers persist as an in-progress session only"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": "In-progress session: swan_07 unanswered. Submission must be refused and no score created"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "product": "monitor",
+          "event": "Teacher resumes and completes; scored",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C2:swan:2026-10-19:teacher:Ms Okafor",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "teacher",
+              "rater": "teacher:Ms Okafor",
+              "measuredAt": "2026-10-19",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 1,
+                "swan_03": 1,
+                "swan_04": 1,
+                "swan_05": 2,
+                "swan_06": 1,
+                "swan_07": 1,
+                "swan_08": 1,
+                "swan_09": 1,
+                "swan_10": 1,
+                "swan_11": 1,
+                "swan_12": 1,
+                "swan_13": 0,
+                "swan_14": 1,
+                "swan_15": 1,
+                "swan_16": 1,
+                "swan_17": 1,
+                "swan_18": 0
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.11,
+                  "hyperactivity_impulsivity": 0.78
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": "Completes the in-progress session started 2026-10-16"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-25",
+          "product": "monitor",
+          "event": "Parent follow-up; teacher request outstanding (missing informant)",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C2:swan:2026-11-25:parent:Sam",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Sam",
+              "measuredAt": "2026-11-25",
+              "responses": {
+                "swan_01": 0,
+                "swan_02": 0,
+                "swan_03": 0,
+                "swan_04": 0,
+                "swan_05": 1,
+                "swan_06": 1,
+                "swan_07": 1,
+                "swan_08": 1,
+                "swan_09": 1,
+                "swan_10": 0,
+                "swan_11": 0,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 0,
+                "swan_15": 0,
+                "swan_16": 0,
+                "swan_17": 0,
+                "swan_18": 0
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 0.56,
+                  "hyperactivity_impulsivity": 0.22
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "exceptions": [
+        "Relay duplicate: SNAP-5 result arrives in Monitor via Navigator and via a later direct connection",
+        "Incomplete SWAN is refused, then completed",
+        "Released Evidence Report v1 must remain byte-identical"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C3",
+      "externalId": "goal-e-v1.1:C3",
+      "child": {
+        "name": "Anika P. (synthetic, Goal E)",
+        "ageYears": 10,
+        "dateOfBirth": "2016-01-19",
+        "schoolYear": "Year 5"
+      },
+      "family": {
+        "carers": [
+          "Meera (mother)",
+          "Raj (father)"
+        ],
+        "circumstances": "Diagnosis made interstate two years ago; family relocated; no current treating clinician"
+      },
+      "strengths": [
+        "Musical",
+        "Persistent with things she enjoys",
+        "Funny"
+      ],
+      "familyPriorities": [
+        "Keep track until we find a new clinician",
+        "Sleep has been harder since the move"
+      ],
+      "school": {
+        "setting": "New school since January",
+        "context": "Settling in; teacher not yet invited"
+      },
+      "informantPerspectives": {
+        "parent": "Focus variable; sleep onset worse",
+        "teacher": "Not collected",
+        "child": "Not collected remotely (policy)"
+      },
+      "journeyType": "Independent family monitoring without a clinician",
+      "startProduct": "monitor",
+      "products": [
+        "monitor",
+        "navigator"
+      ],
+      "timeline": [
+        {
+          "date": "2026-06-29",
+          "product": "monitor",
+          "event": "Family-independent record created (minimum onboarding)"
+        },
+        {
+          "date": "2026-07-01",
+          "product": "monitor",
+          "event": "Parent SWAN",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C3:swan:2026-07-01:parent:Meera",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Meera",
+              "measuredAt": "2026-07-01",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 2,
+                "swan_03": 1,
+                "swan_04": 1,
+                "swan_05": 1,
+                "swan_06": 1,
+                "swan_07": 2,
+                "swan_08": 1,
+                "swan_09": 1,
+                "swan_10": 0,
+                "swan_11": 0,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 0,
+                "swan_15": 0,
+                "swan_16": 0,
+                "swan_17": 1,
+                "swan_18": 0
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.22,
+                  "hyperactivity_impulsivity": 0.33
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-07-06",
+          "product": "monitor",
+          "event": "Seven-night sleep diary with two nights not recorded",
+          "sleepDiary": {
+            "recordId": "goal-e-v1.1:C3:sleep-diary:2026-07-06",
+            "nights": [
+              {
+                "night": "2026-07-06",
+                "state": "recorded",
+                "bedtime": "20:15",
+                "minutesToFallAsleep": 35,
+                "nightWakings": 2,
+                "wakeTime": "07:00"
+              },
+              {
+                "night": "2026-07-07",
+                "state": "recorded",
+                "bedtime": "20:00",
+                "minutesToFallAsleep": 20,
+                "nightWakings": 2,
+                "wakeTime": "06:45"
+              },
+              {
+                "night": "2026-07-08",
+                "state": "not_recorded"
+              },
+              {
+                "night": "2026-07-09",
+                "state": "recorded",
+                "bedtime": "19:45",
+                "minutesToFallAsleep": 20,
+                "nightWakings": 2,
+                "wakeTime": "07:10"
+              },
+              {
+                "night": "2026-07-10",
+                "state": "recorded",
+                "bedtime": "20:30",
+                "minutesToFallAsleep": 15,
+                "nightWakings": 0,
+                "wakeTime": "06:45"
+              },
+              {
+                "night": "2026-07-11",
+                "state": "not_recorded"
+              },
+              {
+                "night": "2026-07-12",
+                "state": "recorded",
+                "bedtime": "20:00",
+                "minutesToFallAsleep": 15,
+                "nightWakings": 1,
+                "wakeTime": "06:45"
+              }
+            ]
+          }
+        },
+        {
+          "date": "2026-08-03",
+          "product": "monitor",
+          "event": "Parent SWAN (holiday period)",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C3:swan:2026-08-03:parent:Meera",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Meera",
+              "measuredAt": "2026-08-03",
+              "responses": {
+                "swan_01": 0,
+                "swan_02": 1,
+                "swan_03": 1,
+                "swan_04": 1,
+                "swan_05": 0,
+                "swan_06": 1,
+                "swan_07": 1,
+                "swan_08": 0,
+                "swan_09": 0,
+                "swan_10": -1,
+                "swan_11": 0,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 0,
+                "swan_15": 0,
+                "swan_16": 0,
+                "swan_17": 0,
+                "swan_18": 0
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 0.56,
+                  "hyperactivity_impulsivity": 0.11
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-09-07",
+          "product": "monitor",
+          "event": "Parent SWAN (back at school)",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C3:swan:2026-09-07:parent:Meera",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Meera",
+              "measuredAt": "2026-09-07",
+              "responses": {
+                "swan_01": 2,
+                "swan_02": 2,
+                "swan_03": 1,
+                "swan_04": 2,
+                "swan_05": 1,
+                "swan_06": 2,
+                "swan_07": 1,
+                "swan_08": 1,
+                "swan_09": 2,
+                "swan_10": 1,
+                "swan_11": 1,
+                "swan_12": 1,
+                "swan_13": 0,
+                "swan_14": 1,
+                "swan_15": 1,
+                "swan_16": 0,
+                "swan_17": 1,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.56,
+                  "hyperactivity_impulsivity": 0.78
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "product": "monitor",
+          "event": "Family connects earlier Navigator record (family-provided history)"
+        },
+        {
+          "date": "2026-10-20",
+          "product": "monitor",
+          "event": "Clinician joins (care mode transition); items show awaiting clinician review"
+        }
+      ],
+      "exceptions": [
+        "Missing diary nights show as not recorded, never zero",
+        "No baseline or series inclusion before clinician confirmation"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C4",
+      "externalId": "goal-e-v1.1:C4",
+      "child": {
+        "name": "Eli W. (synthetic, Goal E)",
+        "ageYears": 7,
+        "dateOfBirth": "2019-08-30",
+        "schoolYear": "Year 2"
+      },
+      "family": {
+        "carers": [
+          "Hannah (mother)",
+          "Tom (stepfather)",
+          "Chris (father, alternate weeks)"
+        ],
+        "circumstances": "Shared care across two households"
+      },
+      "strengths": [
+        "Curious about animals",
+        "Generous",
+        "Good gross-motor skills"
+      ],
+      "familyPriorities": [
+        "Understand options before any medication decision",
+        "Consistency across both homes"
+      ],
+      "school": {
+        "setting": "Small rural school",
+        "teacher": "Mr Patel (synthetic)"
+      },
+      "informantPerspectives": {
+        "parent_home1": "High activity, impulsive",
+        "parent_home2": "Less concern",
+        "teacher": "Very hard to stay on task"
+      },
+      "journeyType": "Newly diagnosed child beginning treatment",
+      "startProduct": "monitor",
+      "products": [
+        "monitor"
+      ],
+      "timeline": [
+        {
+          "date": "2026-09-15",
+          "product": "monitor",
+          "event": "Clinician creates record; diagnosis history entered by treating clinician"
+        },
+        {
+          "date": "2026-09-16",
+          "product": "monitor",
+          "event": "Baseline ratings (two parents disagree)",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C4:swan:2026-09-16:parent:Hannah",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Hannah",
+              "measuredAt": "2026-09-16",
+              "responses": {
+                "swan_01": 2,
+                "swan_02": 2,
+                "swan_03": 1,
+                "swan_04": 2,
+                "swan_05": 2,
+                "swan_06": 1,
+                "swan_07": 2,
+                "swan_08": 1,
+                "swan_09": 1,
+                "swan_10": 1,
+                "swan_11": 1,
+                "swan_12": 2,
+                "swan_13": 2,
+                "swan_14": 2,
+                "swan_15": 2,
+                "swan_16": 1,
+                "swan_17": 2,
+                "swan_18": 3
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.56,
+                  "hyperactivity_impulsivity": 1.78
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            },
+            {
+              "recordId": "goal-e-v1.1:C4:swan:2026-09-17:parent:Chris",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Chris",
+              "measuredAt": "2026-09-17",
+              "responses": {
+                "swan_01": 0,
+                "swan_02": 1,
+                "swan_03": 0,
+                "swan_04": 1,
+                "swan_05": 1,
+                "swan_06": 0,
+                "swan_07": 1,
+                "swan_08": 1,
+                "swan_09": 0,
+                "swan_10": 1,
+                "swan_11": 0,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 1,
+                "swan_15": 2,
+                "swan_16": 1,
+                "swan_17": 1,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 0.56,
+                  "hyperactivity_impulsivity": 1.0
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            },
+            {
+              "recordId": "goal-e-v1.1:C4:swan:2026-09-18:teacher:Mr Patel",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "teacher",
+              "rater": "teacher:Mr Patel",
+              "measuredAt": "2026-09-18",
+              "responses": {
+                "swan_01": 2,
+                "swan_02": 2,
+                "swan_03": 3,
+                "swan_04": 3,
+                "swan_05": 2,
+                "swan_06": 2,
+                "swan_07": 3,
+                "swan_08": 2,
+                "swan_09": 2,
+                "swan_10": 3,
+                "swan_11": 2,
+                "swan_12": 3,
+                "swan_13": 3,
+                "swan_14": 2,
+                "swan_15": 2,
+                "swan_16": 2,
+                "swan_17": 2,
+                "swan_18": 2
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 2.33,
+                  "hyperactivity_impulsivity": 2.33
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-09-16",
+          "product": "monitor",
+          "event": "Functional baseline",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C4:wfirs-p:2026-09-16",
+              "instrument": "wfirs-p",
+              "version": "2011-10",
+              "scoring": {
+                "key": "wfirs_p_configured_aggregates",
+                "version": "2012-05-v1"
+              },
+              "informant": "parent",
+              "measuredAt": "2026-09-16",
+              "responses": {
+                "wfirsp_family_01": 1,
+                "wfirsp_family_02": 1,
+                "wfirsp_family_03": 2,
+                "wfirsp_family_04": 1,
+                "wfirsp_family_05": 1,
+                "wfirsp_family_06": 0,
+                "wfirsp_family_07": 1,
+                "wfirsp_family_08": 2,
+                "wfirsp_family_09": 1,
+                "wfirsp_family_10": 1,
+                "wfirsp_school_learning_01": 2,
+                "wfirsp_school_learning_02": 1,
+                "wfirsp_school_learning_03": 2,
+                "wfirsp_school_learning_04": 1,
+                "wfirsp_school_behaviour_01": 1,
+                "wfirsp_school_behaviour_02": 1,
+                "wfirsp_school_behaviour_03": 2,
+                "wfirsp_school_behaviour_04": 1,
+                "wfirsp_school_behaviour_05": 1,
+                "wfirsp_school_behaviour_06": 1,
+                "wfirsp_life_skills_01": 1,
+                "wfirsp_life_skills_02": 1,
+                "wfirsp_life_skills_03": 1,
+                "wfirsp_life_skills_04": 0,
+                "wfirsp_life_skills_05": 1,
+                "wfirsp_life_skills_06": 1,
+                "wfirsp_life_skills_07": 0,
+                "wfirsp_life_skills_08": 1,
+                "wfirsp_life_skills_09": 0,
+                "wfirsp_life_skills_10": 1,
+                "wfirsp_self_concept_01": 0,
+                "wfirsp_self_concept_02": 0,
+                "wfirsp_self_concept_03": 1,
+                "wfirsp_social_activities_01": 1,
+                "wfirsp_social_activities_02": 2,
+                "wfirsp_social_activities_03": 2,
+                "wfirsp_social_activities_04": 1,
+                "wfirsp_social_activities_05": 2,
+                "wfirsp_social_activities_06": 1,
+                "wfirsp_social_activities_07": 1,
+                "wfirsp_risky_activities_01": 1,
+                "wfirsp_risky_activities_02": 0,
+                "wfirsp_risky_activities_03": 1,
+                "wfirsp_risky_activities_04": 0,
+                "wfirsp_risky_activities_05": 0,
+                "wfirsp_risky_activities_06": 0,
+                "wfirsp_risky_activities_07": 1,
+                "wfirsp_risky_activities_08": "na",
+                "wfirsp_risky_activities_09": "na",
+                "wfirsp_risky_activities_10": 0
+              },
+              "fixtureExpected": {
+                "outputs": {
+                  "family": {
+                    "answeredNumeric": 10,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 1.1,
+                    "total": 11,
+                    "countRated2or3": 2
+                  },
+                  "school_learning": {
+                    "answeredNumeric": 4,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 1.5,
+                    "total": 6,
+                    "countRated2or3": 2
+                  },
+                  "school_behaviour": {
+                    "answeredNumeric": 6,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 1.17,
+                    "total": 7,
+                    "countRated2or3": 1
+                  },
+                  "life_skills": {
+                    "answeredNumeric": 10,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 0.7,
+                    "total": 7,
+                    "countRated2or3": 0
+                  },
+                  "self_concept": {
+                    "answeredNumeric": 3,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 0.33,
+                    "total": 1,
+                    "countRated2or3": 0
+                  },
+                  "social_activities": {
+                    "answeredNumeric": 7,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 1.43,
+                    "total": 10,
+                    "countRated2or3": 3
+                  },
+                  "risky_activities": {
+                    "answeredNumeric": 8,
+                    "notApplicable": 2,
+                    "blank": 0,
+                    "mean": 0.38,
+                    "total": 3,
+                    "countRated2or3": 0
+                  },
+                  "school_combined": {
+                    "answeredNumeric": 10,
+                    "notApplicable": 0,
+                    "blank": 0,
+                    "mean": 1.3,
+                    "total": 13,
+                    "countRated2or3": 3
+                  },
+                  "overall": {
+                    "answeredNumeric": 48,
+                    "notApplicable": 2,
+                    "blank": 0,
+                    "mean": 0.94,
+                    "total": 45,
+                    "countRated2or3": 8
+                  }
+                },
+                "decimals": 2,
+                "rules": [
+                  "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                  "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                  "a group with no numeric answers has no value",
+                  "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                  "no reliable-change or clinical-significance classification"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-09-22",
+          "product": "monitor",
+          "event": "Pre-treatment work-up: cardiac history questions, baseline vitals, baseline adverse symptoms",
+          "physical": [
+            {
+              "recordId": "goal-e-v1.1:C4:physical:2026-09-22",
+              "measuredAt": "2026-09-22",
+              "heightCm": 122.5,
+              "weightKg": 23.1,
+              "systolic": 98,
+              "diastolic": 60,
+              "restingPulse": 88,
+              "recordedBy": "clinician",
+              "note": null,
+              "fixtureExpected": {
+                "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+                "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+                "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+              }
+            }
+          ],
+          "tolerability": [
+            {
+              "recordId": "goal-e-v1.1:C4:tolerability:2026-09-22",
+              "instrument": "threadline-structured-tolerability",
+              "observedAt": "2026-09-22",
+              "reporter": "parent",
+              "items": {
+                "appetite_reduced": 0,
+                "sleep_onset_difficulty": 1,
+                "headache": 0,
+                "stomach_ache": 1,
+                "irritability": 0,
+                "low_mood": 0,
+                "dizziness": 0,
+                "tics_or_repetitive_movements": 0
+              },
+              "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+              "composite": null,
+              "attribution": "observed; no causal attribution to treatment"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-22",
+          "product": "monitor",
+          "event": "CGI-S baseline entered by clinician",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C4:cgi-s:2026-09-22",
+              "instrument": "cgi-s",
+              "version": "guy-1976",
+              "value": 4,
+              "ratedBy": "clinician"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-29",
+          "product": "monitor",
+          "event": "Psychoeducation and parent training offered and recorded; treatment start recorded as 'Medication A (synthetic placeholder), dose level 1'"
+        }
+      ],
+      "exceptions": [
+        "Two parents in separate households: individual raters never merge",
+        "Treatment labels are placeholders, never recommendations"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C5",
+      "externalId": "goal-e-v1.1:C5",
+      "child": {
+        "name": "Noah K. (synthetic, Goal E)",
+        "ageYears": 9,
+        "dateOfBirth": "2017-05-14",
+        "schoolYear": "Year 4"
+      },
+      "family": {
+        "carers": [
+          "Grace (mother)"
+        ],
+        "circumstances": "Mother works full time; before-school care"
+      },
+      "strengths": [
+        "Fast learner in maths",
+        "Loves swimming",
+        "Loyal friend"
+      ],
+      "familyPriorities": [
+        "Fewer meltdowns after school",
+        "Eat enough lunch"
+      ],
+      "school": {
+        "setting": "Independent primary",
+        "teacher": "Ms Nguyen (synthetic)"
+      },
+      "informantPerspectives": {
+        "parent": "Afternoons hardest",
+        "teacher": "Morning focus improved",
+        "child": "Clinician-facilitated contribution only"
+      },
+      "journeyType": "Medication titration with changing symptoms, functioning and tolerability",
+      "startProduct": "monitor",
+      "products": [
+        "monitor"
+      ],
+      "titration": [
+        {
+          "date": "2026-07-01",
+          "doseLevel": 0,
+          "parent": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-07-01:parent:Grace",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "parent",
+            "rater": "parent:Grace",
+            "measuredAt": "2026-07-01",
+            "responses": {
+              "swan_01": 2,
+              "swan_02": 2,
+              "swan_03": 2,
+              "swan_04": 2,
+              "swan_05": 1,
+              "swan_06": 3,
+              "swan_07": 2,
+              "swan_08": 3,
+              "swan_09": 2,
+              "swan_10": 1,
+              "swan_11": 2,
+              "swan_12": 1,
+              "swan_13": 2,
+              "swan_14": 2,
+              "swan_15": 2,
+              "swan_16": 2,
+              "swan_17": 2,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 2.11,
+                "hyperactivity_impulsivity": 1.67
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "teacher": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-07-03:teacher:Ms Nguyen",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "teacher",
+            "rater": "teacher:Ms Nguyen",
+            "measuredAt": "2026-07-03",
+            "responses": {
+              "swan_01": 2,
+              "swan_02": 2,
+              "swan_03": 2,
+              "swan_04": 3,
+              "swan_05": 2,
+              "swan_06": 2,
+              "swan_07": 2,
+              "swan_08": 2,
+              "swan_09": 1,
+              "swan_10": 1,
+              "swan_11": 2,
+              "swan_12": 3,
+              "swan_13": 2,
+              "swan_14": 2,
+              "swan_15": 2,
+              "swan_16": 2,
+              "swan_17": 2,
+              "swan_18": 2
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 2.0,
+                "hyperactivity_impulsivity": 2.0
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "wfirs": {
+            "recordId": "goal-e-v1.1:C5:wfirs-p:2026-07-01",
+            "instrument": "wfirs-p",
+            "version": "2011-10",
+            "scoring": {
+              "key": "wfirs_p_configured_aggregates",
+              "version": "2012-05-v1"
+            },
+            "informant": "parent",
+            "measuredAt": "2026-07-01",
+            "responses": {
+              "wfirsp_family_01": 1,
+              "wfirsp_family_02": 1,
+              "wfirsp_family_03": 2,
+              "wfirsp_family_04": 2,
+              "wfirsp_family_05": 2,
+              "wfirsp_family_06": 2,
+              "wfirsp_family_07": 2,
+              "wfirsp_family_08": 3,
+              "wfirsp_family_09": 1,
+              "wfirsp_family_10": 2,
+              "wfirsp_school_learning_01": 2,
+              "wfirsp_school_learning_02": 3,
+              "wfirsp_school_learning_03": 1,
+              "wfirsp_school_learning_04": 2,
+              "wfirsp_school_behaviour_01": 2,
+              "wfirsp_school_behaviour_02": 2,
+              "wfirsp_school_behaviour_03": 1,
+              "wfirsp_school_behaviour_04": 2,
+              "wfirsp_school_behaviour_05": 1,
+              "wfirsp_school_behaviour_06": 1,
+              "wfirsp_life_skills_01": 2,
+              "wfirsp_life_skills_02": 2,
+              "wfirsp_life_skills_03": 2,
+              "wfirsp_life_skills_04": 1,
+              "wfirsp_life_skills_05": 1,
+              "wfirsp_life_skills_06": 1,
+              "wfirsp_life_skills_07": 1,
+              "wfirsp_life_skills_08": 2,
+              "wfirsp_life_skills_09": 2,
+              "wfirsp_life_skills_10": 2,
+              "wfirsp_self_concept_01": 0,
+              "wfirsp_self_concept_02": 0,
+              "wfirsp_self_concept_03": 0,
+              "wfirsp_social_activities_01": 2,
+              "wfirsp_social_activities_02": 2,
+              "wfirsp_social_activities_03": 1,
+              "wfirsp_social_activities_04": 1,
+              "wfirsp_social_activities_05": 1,
+              "wfirsp_social_activities_06": 1,
+              "wfirsp_social_activities_07": 1,
+              "wfirsp_risky_activities_01": 1,
+              "wfirsp_risky_activities_02": 0,
+              "wfirsp_risky_activities_03": 0,
+              "wfirsp_risky_activities_04": 0,
+              "wfirsp_risky_activities_05": 1,
+              "wfirsp_risky_activities_06": 0,
+              "wfirsp_risky_activities_07": 1,
+              "wfirsp_risky_activities_08": 0,
+              "wfirsp_risky_activities_09": 0,
+              "wfirsp_risky_activities_10": 0
+            },
+            "fixtureExpected": {
+              "outputs": {
+                "family": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.8,
+                  "total": 18,
+                  "countRated2or3": 7
+                },
+                "school_learning": {
+                  "answeredNumeric": 4,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 2.0,
+                  "total": 8,
+                  "countRated2or3": 3
+                },
+                "school_behaviour": {
+                  "answeredNumeric": 6,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.5,
+                  "total": 9,
+                  "countRated2or3": 3
+                },
+                "life_skills": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.6,
+                  "total": 16,
+                  "countRated2or3": 6
+                },
+                "self_concept": {
+                  "answeredNumeric": 3,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.0,
+                  "total": 0,
+                  "countRated2or3": 0
+                },
+                "social_activities": {
+                  "answeredNumeric": 7,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.29,
+                  "total": 9,
+                  "countRated2or3": 2
+                },
+                "risky_activities": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.3,
+                  "total": 3,
+                  "countRated2or3": 0
+                },
+                "school_combined": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.7,
+                  "total": 17,
+                  "countRated2or3": 6
+                },
+                "overall": {
+                  "answeredNumeric": 50,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.26,
+                  "total": 63,
+                  "countRated2or3": 21
+                }
+              },
+              "decimals": 2,
+              "rules": [
+                "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                "a group with no numeric answers has no value",
+                "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                "no reliable-change or clinical-significance classification"
+              ]
+            }
+          },
+          "tolerability": {
+            "recordId": "goal-e-v1.1:C5:tolerability:2026-07-01",
+            "instrument": "threadline-structured-tolerability",
+            "observedAt": "2026-07-01",
+            "reporter": "parent",
+            "items": {
+              "appetite_reduced": 0,
+              "sleep_onset_difficulty": 1,
+              "headache": 0,
+              "stomach_ache": 0,
+              "irritability": 1,
+              "low_mood": 0,
+              "dizziness": 0,
+              "tics_or_repetitive_movements": 0
+            },
+            "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+            "composite": null,
+            "attribution": "observed; no causal attribution to treatment"
+          },
+          "physical": {
+            "recordId": "goal-e-v1.1:C5:physical:2026-07-01",
+            "measuredAt": "2026-07-01",
+            "heightCm": 134.0,
+            "weightKg": 30.2,
+            "systolic": 102,
+            "diastolic": 62,
+            "restingPulse": 84,
+            "recordedBy": "clinician",
+            "note": null,
+            "fixtureExpected": {
+              "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+              "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+              "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+            }
+          }
+        },
+        {
+          "date": "2026-07-22",
+          "doseLevel": 1,
+          "parent": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-07-22:parent:Grace",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "parent",
+            "rater": "parent:Grace",
+            "measuredAt": "2026-07-22",
+            "responses": {
+              "swan_01": 2,
+              "swan_02": 1,
+              "swan_03": 2,
+              "swan_04": 2,
+              "swan_05": 2,
+              "swan_06": 1,
+              "swan_07": 1,
+              "swan_08": 2,
+              "swan_09": 1,
+              "swan_10": 0,
+              "swan_11": 1,
+              "swan_12": 2,
+              "swan_13": 2,
+              "swan_14": 1,
+              "swan_15": 1,
+              "swan_16": 1,
+              "swan_17": 0,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 1.56,
+                "hyperactivity_impulsivity": 1.0
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "teacher": null,
+          "wfirs": {
+            "recordId": "goal-e-v1.1:C5:wfirs-p:2026-07-22",
+            "instrument": "wfirs-p",
+            "version": "2011-10",
+            "scoring": {
+              "key": "wfirs_p_configured_aggregates",
+              "version": "2012-05-v1"
+            },
+            "informant": "parent",
+            "measuredAt": "2026-07-22",
+            "responses": {
+              "wfirsp_family_01": 1,
+              "wfirsp_family_02": 1,
+              "wfirsp_family_03": 1,
+              "wfirsp_family_04": 1,
+              "wfirsp_family_05": 2,
+              "wfirsp_family_06": 1,
+              "wfirsp_family_07": 1,
+              "wfirsp_family_08": 2,
+              "wfirsp_family_09": 2,
+              "wfirsp_family_10": 1,
+              "wfirsp_school_learning_01": 2,
+              "wfirsp_school_learning_02": 2,
+              "wfirsp_school_learning_03": 2,
+              "wfirsp_school_learning_04": 1,
+              "wfirsp_school_behaviour_01": 2,
+              "wfirsp_school_behaviour_02": 1,
+              "wfirsp_school_behaviour_03": 2,
+              "wfirsp_school_behaviour_04": 2,
+              "wfirsp_school_behaviour_05": 2,
+              "wfirsp_school_behaviour_06": 2,
+              "wfirsp_life_skills_01": 1,
+              "wfirsp_life_skills_02": 1,
+              "wfirsp_life_skills_03": 2,
+              "wfirsp_life_skills_04": 2,
+              "wfirsp_life_skills_05": 2,
+              "wfirsp_life_skills_06": 2,
+              "wfirsp_life_skills_07": 1,
+              "wfirsp_life_skills_08": 2,
+              "wfirsp_life_skills_09": 2,
+              "wfirsp_life_skills_10": 2,
+              "wfirsp_self_concept_01": 1,
+              "wfirsp_self_concept_02": 1,
+              "wfirsp_self_concept_03": 0,
+              "wfirsp_social_activities_01": 2,
+              "wfirsp_social_activities_02": 1,
+              "wfirsp_social_activities_03": 1,
+              "wfirsp_social_activities_04": 1,
+              "wfirsp_social_activities_05": 1,
+              "wfirsp_social_activities_06": 2,
+              "wfirsp_social_activities_07": 1,
+              "wfirsp_risky_activities_01": 1,
+              "wfirsp_risky_activities_02": 0,
+              "wfirsp_risky_activities_03": 1,
+              "wfirsp_risky_activities_04": 0,
+              "wfirsp_risky_activities_05": 0,
+              "wfirsp_risky_activities_06": 0,
+              "wfirsp_risky_activities_07": 0,
+              "wfirsp_risky_activities_08": 0,
+              "wfirsp_risky_activities_09": 0,
+              "wfirsp_risky_activities_10": 0
+            },
+            "fixtureExpected": {
+              "outputs": {
+                "family": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.3,
+                  "total": 13,
+                  "countRated2or3": 3
+                },
+                "school_learning": {
+                  "answeredNumeric": 4,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.75,
+                  "total": 7,
+                  "countRated2or3": 3
+                },
+                "school_behaviour": {
+                  "answeredNumeric": 6,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.83,
+                  "total": 11,
+                  "countRated2or3": 5
+                },
+                "life_skills": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.7,
+                  "total": 17,
+                  "countRated2or3": 7
+                },
+                "self_concept": {
+                  "answeredNumeric": 3,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.67,
+                  "total": 2,
+                  "countRated2or3": 0
+                },
+                "social_activities": {
+                  "answeredNumeric": 7,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.29,
+                  "total": 9,
+                  "countRated2or3": 2
+                },
+                "risky_activities": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.2,
+                  "total": 2,
+                  "countRated2or3": 0
+                },
+                "school_combined": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.8,
+                  "total": 18,
+                  "countRated2or3": 8
+                },
+                "overall": {
+                  "answeredNumeric": 50,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.22,
+                  "total": 61,
+                  "countRated2or3": 20
+                }
+              },
+              "decimals": 2,
+              "rules": [
+                "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                "a group with no numeric answers has no value",
+                "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                "no reliable-change or clinical-significance classification"
+              ]
+            }
+          },
+          "tolerability": {
+            "recordId": "goal-e-v1.1:C5:tolerability:2026-07-22",
+            "instrument": "threadline-structured-tolerability",
+            "observedAt": "2026-07-22",
+            "reporter": "parent",
+            "items": {
+              "appetite_reduced": 1,
+              "sleep_onset_difficulty": 1,
+              "headache": 0,
+              "stomach_ache": 0,
+              "irritability": 1,
+              "low_mood": 0,
+              "dizziness": 0,
+              "tics_or_repetitive_movements": 0
+            },
+            "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+            "composite": null,
+            "attribution": "observed; no causal attribution to treatment"
+          },
+          "physical": {
+            "recordId": "goal-e-v1.1:C5:physical:2026-07-22",
+            "measuredAt": "2026-07-22",
+            "heightCm": 134.3,
+            "weightKg": 30.0,
+            "systolic": 104,
+            "diastolic": 64,
+            "restingPulse": 88,
+            "recordedBy": "clinician",
+            "note": null,
+            "fixtureExpected": {
+              "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+              "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+              "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+            }
+          }
+        },
+        {
+          "date": "2026-08-12",
+          "doseLevel": 2,
+          "parent": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-08-12:parent:Grace",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "parent",
+            "rater": "parent:Grace",
+            "measuredAt": "2026-08-12",
+            "responses": {
+              "swan_01": 0,
+              "swan_02": 1,
+              "swan_03": 1,
+              "swan_04": 0,
+              "swan_05": 1,
+              "swan_06": 2,
+              "swan_07": 1,
+              "swan_08": 1,
+              "swan_09": 1,
+              "swan_10": 1,
+              "swan_11": 1,
+              "swan_12": 1,
+              "swan_13": 0,
+              "swan_14": 0,
+              "swan_15": 2,
+              "swan_16": 2,
+              "swan_17": 2,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 0.89,
+                "hyperactivity_impulsivity": 1.11
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "teacher": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-08-14:teacher:Ms Nguyen",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "teacher",
+            "rater": "teacher:Ms Nguyen",
+            "measuredAt": "2026-08-14",
+            "responses": {
+              "swan_01": 1,
+              "swan_02": 1,
+              "swan_03": 2,
+              "swan_04": 2,
+              "swan_05": 2,
+              "swan_06": 1,
+              "swan_07": 1,
+              "swan_08": 1,
+              "swan_09": 1,
+              "swan_10": 1,
+              "swan_11": 1,
+              "swan_12": 1,
+              "swan_13": 1,
+              "swan_14": 0,
+              "swan_15": 1,
+              "swan_16": 1,
+              "swan_17": 1,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 1.33,
+                "hyperactivity_impulsivity": 0.89
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "wfirs": {
+            "recordId": "goal-e-v1.1:C5:wfirs-p:2026-08-12",
+            "instrument": "wfirs-p",
+            "version": "2011-10",
+            "scoring": {
+              "key": "wfirs_p_configured_aggregates",
+              "version": "2012-05-v1"
+            },
+            "informant": "parent",
+            "measuredAt": "2026-08-12",
+            "responses": {
+              "wfirsp_family_01": 2,
+              "wfirsp_family_02": 1,
+              "wfirsp_family_03": 1,
+              "wfirsp_family_04": 1,
+              "wfirsp_family_05": 1,
+              "wfirsp_family_06": 0,
+              "wfirsp_family_07": 1,
+              "wfirsp_family_08": 1,
+              "wfirsp_family_09": 1,
+              "wfirsp_family_10": 1,
+              "wfirsp_school_learning_01": 1,
+              "wfirsp_school_learning_02": 1,
+              "wfirsp_school_learning_03": 1,
+              "wfirsp_school_learning_04": 2,
+              "wfirsp_school_behaviour_01": 2,
+              "wfirsp_school_behaviour_02": 0,
+              "wfirsp_school_behaviour_03": 1,
+              "wfirsp_school_behaviour_04": 2,
+              "wfirsp_school_behaviour_05": 2,
+              "wfirsp_school_behaviour_06": 2,
+              "wfirsp_life_skills_01": 1,
+              "wfirsp_life_skills_02": 1,
+              "wfirsp_life_skills_03": 1,
+              "wfirsp_life_skills_04": 1,
+              "wfirsp_life_skills_05": 1,
+              "wfirsp_life_skills_06": 2,
+              "wfirsp_life_skills_07": 1,
+              "wfirsp_life_skills_08": 2,
+              "wfirsp_life_skills_09": 1,
+              "wfirsp_life_skills_10": 2,
+              "wfirsp_self_concept_01": 0,
+              "wfirsp_self_concept_02": 1,
+              "wfirsp_self_concept_03": 1,
+              "wfirsp_social_activities_01": 2,
+              "wfirsp_social_activities_02": 1,
+              "wfirsp_social_activities_03": 1,
+              "wfirsp_social_activities_04": 1,
+              "wfirsp_social_activities_05": 2,
+              "wfirsp_social_activities_06": 1,
+              "wfirsp_social_activities_07": 2,
+              "wfirsp_risky_activities_01": 1,
+              "wfirsp_risky_activities_02": 0,
+              "wfirsp_risky_activities_03": 0,
+              "wfirsp_risky_activities_04": 0,
+              "wfirsp_risky_activities_05": 0,
+              "wfirsp_risky_activities_06": 1,
+              "wfirsp_risky_activities_07": 0,
+              "wfirsp_risky_activities_08": 1,
+              "wfirsp_risky_activities_09": 0,
+              "wfirsp_risky_activities_10": 0
+            },
+            "fixtureExpected": {
+              "outputs": {
+                "family": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.0,
+                  "total": 10,
+                  "countRated2or3": 1
+                },
+                "school_learning": {
+                  "answeredNumeric": 4,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.25,
+                  "total": 5,
+                  "countRated2or3": 1
+                },
+                "school_behaviour": {
+                  "answeredNumeric": 6,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.5,
+                  "total": 9,
+                  "countRated2or3": 4
+                },
+                "life_skills": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.3,
+                  "total": 13,
+                  "countRated2or3": 3
+                },
+                "self_concept": {
+                  "answeredNumeric": 3,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.67,
+                  "total": 2,
+                  "countRated2or3": 0
+                },
+                "social_activities": {
+                  "answeredNumeric": 7,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.43,
+                  "total": 10,
+                  "countRated2or3": 3
+                },
+                "risky_activities": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.3,
+                  "total": 3,
+                  "countRated2or3": 0
+                },
+                "school_combined": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.4,
+                  "total": 14,
+                  "countRated2or3": 5
+                },
+                "overall": {
+                  "answeredNumeric": 50,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.04,
+                  "total": 52,
+                  "countRated2or3": 12
+                }
+              },
+              "decimals": 2,
+              "rules": [
+                "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                "a group with no numeric answers has no value",
+                "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                "no reliable-change or clinical-significance classification"
+              ]
+            }
+          },
+          "tolerability": {
+            "recordId": "goal-e-v1.1:C5:tolerability:2026-08-12",
+            "instrument": "threadline-structured-tolerability",
+            "observedAt": "2026-08-12",
+            "reporter": "parent",
+            "items": {
+              "appetite_reduced": 2,
+              "sleep_onset_difficulty": 2,
+              "headache": 1,
+              "stomach_ache": 0,
+              "irritability": 1,
+              "low_mood": 0,
+              "dizziness": 0,
+              "tics_or_repetitive_movements": 0
+            },
+            "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+            "composite": null,
+            "attribution": "observed; no causal attribution to treatment"
+          },
+          "physical": {
+            "recordId": "goal-e-v1.1:C5:physical:2026-08-12",
+            "measuredAt": "2026-08-12",
+            "heightCm": 134.6,
+            "weightKg": 29.4,
+            "systolic": 106,
+            "diastolic": 66,
+            "restingPulse": 92,
+            "recordedBy": "clinician",
+            "note": null,
+            "fixtureExpected": {
+              "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+              "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+              "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+            }
+          }
+        },
+        {
+          "date": "2026-09-02",
+          "doseLevel": 3,
+          "parent": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-09-02:parent:Grace",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "parent",
+            "rater": "parent:Grace",
+            "measuredAt": "2026-09-02",
+            "responses": {
+              "swan_01": 1,
+              "swan_02": 1,
+              "swan_03": 0,
+              "swan_04": 1,
+              "swan_05": 1,
+              "swan_06": 0,
+              "swan_07": 0,
+              "swan_08": 1,
+              "swan_09": 0,
+              "swan_10": 1,
+              "swan_11": 0,
+              "swan_12": 0,
+              "swan_13": 1,
+              "swan_14": 0,
+              "swan_15": 1,
+              "swan_16": 0,
+              "swan_17": 1,
+              "swan_18": 0
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 0.56,
+                "hyperactivity_impulsivity": 0.44
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "teacher": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-09-04:teacher:Ms Nguyen",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "teacher",
+            "rater": "teacher:Ms Nguyen",
+            "measuredAt": "2026-09-04",
+            "responses": {
+              "swan_01": 1,
+              "swan_02": 0,
+              "swan_03": 1,
+              "swan_04": 1,
+              "swan_05": 1,
+              "swan_06": 0,
+              "swan_07": 0,
+              "swan_08": 2,
+              "swan_09": 1,
+              "swan_10": 0,
+              "swan_11": 0,
+              "swan_12": 2,
+              "swan_13": 1,
+              "swan_14": 0,
+              "swan_15": 0,
+              "swan_16": 1,
+              "swan_17": 1,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 0.78,
+                "hyperactivity_impulsivity": 0.67
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "wfirs": {
+            "recordId": "goal-e-v1.1:C5:wfirs-p:2026-09-02",
+            "instrument": "wfirs-p",
+            "version": "2011-10",
+            "scoring": {
+              "key": "wfirs_p_configured_aggregates",
+              "version": "2012-05-v1"
+            },
+            "informant": "parent",
+            "measuredAt": "2026-09-02",
+            "responses": {
+              "wfirsp_family_01": 2,
+              "wfirsp_family_02": 1,
+              "wfirsp_family_03": 1,
+              "wfirsp_family_04": 1,
+              "wfirsp_family_05": 1,
+              "wfirsp_family_06": 1,
+              "wfirsp_family_07": 1,
+              "wfirsp_family_08": 2,
+              "wfirsp_family_09": 0,
+              "wfirsp_family_10": 1,
+              "wfirsp_school_learning_01": 1,
+              "wfirsp_school_learning_02": 2,
+              "wfirsp_school_learning_03": 1,
+              "wfirsp_school_learning_04": 1,
+              "wfirsp_school_behaviour_01": 2,
+              "wfirsp_school_behaviour_02": 1,
+              "wfirsp_school_behaviour_03": 0,
+              "wfirsp_school_behaviour_04": 0,
+              "wfirsp_school_behaviour_05": 0,
+              "wfirsp_school_behaviour_06": 2,
+              "wfirsp_life_skills_01": 0,
+              "wfirsp_life_skills_02": 0,
+              "wfirsp_life_skills_03": 0,
+              "wfirsp_life_skills_04": 1,
+              "wfirsp_life_skills_05": 2,
+              "wfirsp_life_skills_06": 0,
+              "wfirsp_life_skills_07": 1,
+              "wfirsp_life_skills_08": 2,
+              "wfirsp_life_skills_09": 1,
+              "wfirsp_life_skills_10": 0,
+              "wfirsp_self_concept_01": 0,
+              "wfirsp_self_concept_02": 1,
+              "wfirsp_self_concept_03": 0,
+              "wfirsp_social_activities_01": 1,
+              "wfirsp_social_activities_02": 1,
+              "wfirsp_social_activities_03": 0,
+              "wfirsp_social_activities_04": 1,
+              "wfirsp_social_activities_05": 1,
+              "wfirsp_social_activities_06": 1,
+              "wfirsp_social_activities_07": 1,
+              "wfirsp_risky_activities_01": 1,
+              "wfirsp_risky_activities_02": 0,
+              "wfirsp_risky_activities_03": 0,
+              "wfirsp_risky_activities_04": 0,
+              "wfirsp_risky_activities_05": 0,
+              "wfirsp_risky_activities_06": 1,
+              "wfirsp_risky_activities_07": 1,
+              "wfirsp_risky_activities_08": 0,
+              "wfirsp_risky_activities_09": 1,
+              "wfirsp_risky_activities_10": 0
+            },
+            "fixtureExpected": {
+              "outputs": {
+                "family": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.1,
+                  "total": 11,
+                  "countRated2or3": 2
+                },
+                "school_learning": {
+                  "answeredNumeric": 4,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.25,
+                  "total": 5,
+                  "countRated2or3": 1
+                },
+                "school_behaviour": {
+                  "answeredNumeric": 6,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.83,
+                  "total": 5,
+                  "countRated2or3": 2
+                },
+                "life_skills": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.7,
+                  "total": 7,
+                  "countRated2or3": 2
+                },
+                "self_concept": {
+                  "answeredNumeric": 3,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.33,
+                  "total": 1,
+                  "countRated2or3": 0
+                },
+                "social_activities": {
+                  "answeredNumeric": 7,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.86,
+                  "total": 6,
+                  "countRated2or3": 0
+                },
+                "risky_activities": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.4,
+                  "total": 4,
+                  "countRated2or3": 0
+                },
+                "school_combined": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.0,
+                  "total": 10,
+                  "countRated2or3": 3
+                },
+                "overall": {
+                  "answeredNumeric": 50,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.78,
+                  "total": 39,
+                  "countRated2or3": 7
+                }
+              },
+              "decimals": 2,
+              "rules": [
+                "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                "a group with no numeric answers has no value",
+                "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                "no reliable-change or clinical-significance classification"
+              ]
+            }
+          },
+          "tolerability": {
+            "recordId": "goal-e-v1.1:C5:tolerability:2026-09-02",
+            "instrument": "threadline-structured-tolerability",
+            "observedAt": "2026-09-02",
+            "reporter": "parent",
+            "items": {
+              "appetite_reduced": 3,
+              "sleep_onset_difficulty": 2,
+              "headache": 1,
+              "stomach_ache": 0,
+              "irritability": 2,
+              "low_mood": 0,
+              "dizziness": 0,
+              "tics_or_repetitive_movements": 0
+            },
+            "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+            "composite": null,
+            "attribution": "observed; no causal attribution to treatment"
+          },
+          "physical": {
+            "recordId": "goal-e-v1.1:C5:physical:2026-09-02",
+            "measuredAt": "2026-09-02",
+            "heightCm": 134.9,
+            "weightKg": 28.9,
+            "systolic": 110,
+            "diastolic": 70,
+            "restingPulse": 98,
+            "recordedBy": "clinician",
+            "note": null,
+            "fixtureExpected": {
+              "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+              "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+              "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+            }
+          }
+        },
+        {
+          "date": "2026-09-23",
+          "doseLevel": 2,
+          "parent": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-09-23:parent:Grace",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "parent",
+            "rater": "parent:Grace",
+            "measuredAt": "2026-09-23",
+            "responses": {
+              "swan_01": 1,
+              "swan_02": 1,
+              "swan_03": 2,
+              "swan_04": 1,
+              "swan_05": 2,
+              "swan_06": 0,
+              "swan_07": 2,
+              "swan_08": 1,
+              "swan_09": 1,
+              "swan_10": 0,
+              "swan_11": 1,
+              "swan_12": 2,
+              "swan_13": 1,
+              "swan_14": 0,
+              "swan_15": 0,
+              "swan_16": 1,
+              "swan_17": 0,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 1.22,
+                "hyperactivity_impulsivity": 0.67
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "teacher": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-09-25:teacher:Ms Nguyen",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "teacher",
+            "rater": "teacher:Ms Nguyen",
+            "measuredAt": "2026-09-25",
+            "responses": {
+              "swan_01": 2,
+              "swan_02": 2,
+              "swan_03": 1,
+              "swan_04": 1,
+              "swan_05": 2,
+              "swan_06": 1,
+              "swan_07": 1,
+              "swan_08": 1,
+              "swan_09": 1,
+              "swan_10": 1,
+              "swan_11": 1,
+              "swan_12": 1,
+              "swan_13": 1,
+              "swan_14": 2,
+              "swan_15": 1,
+              "swan_16": 1,
+              "swan_17": 1,
+              "swan_18": 2
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 1.33,
+                "hyperactivity_impulsivity": 1.22
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "wfirs": {
+            "recordId": "goal-e-v1.1:C5:wfirs-p:2026-09-23",
+            "instrument": "wfirs-p",
+            "version": "2011-10",
+            "scoring": {
+              "key": "wfirs_p_configured_aggregates",
+              "version": "2012-05-v1"
+            },
+            "informant": "parent",
+            "measuredAt": "2026-09-23",
+            "responses": {
+              "wfirsp_family_01": 2,
+              "wfirsp_family_02": 2,
+              "wfirsp_family_03": 1,
+              "wfirsp_family_04": 1,
+              "wfirsp_family_05": 1,
+              "wfirsp_family_06": 1,
+              "wfirsp_family_07": 2,
+              "wfirsp_family_08": 1,
+              "wfirsp_family_09": 2,
+              "wfirsp_family_10": 1,
+              "wfirsp_school_learning_01": 2,
+              "wfirsp_school_learning_02": 2,
+              "wfirsp_school_learning_03": 1,
+              "wfirsp_school_learning_04": 1,
+              "wfirsp_school_behaviour_01": 2,
+              "wfirsp_school_behaviour_02": 2,
+              "wfirsp_school_behaviour_03": 2,
+              "wfirsp_school_behaviour_04": 1,
+              "wfirsp_school_behaviour_05": 1,
+              "wfirsp_school_behaviour_06": 1,
+              "wfirsp_life_skills_01": 0,
+              "wfirsp_life_skills_02": 1,
+              "wfirsp_life_skills_03": 1,
+              "wfirsp_life_skills_04": 1,
+              "wfirsp_life_skills_05": 1,
+              "wfirsp_life_skills_06": 1,
+              "wfirsp_life_skills_07": 1,
+              "wfirsp_life_skills_08": 1,
+              "wfirsp_life_skills_09": 1,
+              "wfirsp_life_skills_10": 0,
+              "wfirsp_self_concept_01": 1,
+              "wfirsp_self_concept_02": 0,
+              "wfirsp_self_concept_03": 1,
+              "wfirsp_social_activities_01": 2,
+              "wfirsp_social_activities_02": 1,
+              "wfirsp_social_activities_03": 1,
+              "wfirsp_social_activities_04": 1,
+              "wfirsp_social_activities_05": 1,
+              "wfirsp_social_activities_06": 1,
+              "wfirsp_social_activities_07": 1,
+              "wfirsp_risky_activities_01": 0,
+              "wfirsp_risky_activities_02": 1,
+              "wfirsp_risky_activities_03": 1,
+              "wfirsp_risky_activities_04": 0,
+              "wfirsp_risky_activities_05": 0,
+              "wfirsp_risky_activities_06": 0,
+              "wfirsp_risky_activities_07": 1,
+              "wfirsp_risky_activities_08": 1,
+              "wfirsp_risky_activities_09": 0,
+              "wfirsp_risky_activities_10": 0
+            },
+            "fixtureExpected": {
+              "outputs": {
+                "family": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.4,
+                  "total": 14,
+                  "countRated2or3": 4
+                },
+                "school_learning": {
+                  "answeredNumeric": 4,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.5,
+                  "total": 6,
+                  "countRated2or3": 2
+                },
+                "school_behaviour": {
+                  "answeredNumeric": 6,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.5,
+                  "total": 9,
+                  "countRated2or3": 3
+                },
+                "life_skills": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.8,
+                  "total": 8,
+                  "countRated2or3": 0
+                },
+                "self_concept": {
+                  "answeredNumeric": 3,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.67,
+                  "total": 2,
+                  "countRated2or3": 0
+                },
+                "social_activities": {
+                  "answeredNumeric": 7,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.14,
+                  "total": 8,
+                  "countRated2or3": 1
+                },
+                "risky_activities": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.4,
+                  "total": 4,
+                  "countRated2or3": 0
+                },
+                "school_combined": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.5,
+                  "total": 15,
+                  "countRated2or3": 5
+                },
+                "overall": {
+                  "answeredNumeric": 50,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.02,
+                  "total": 51,
+                  "countRated2or3": 10
+                }
+              },
+              "decimals": 2,
+              "rules": [
+                "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                "a group with no numeric answers has no value",
+                "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                "no reliable-change or clinical-significance classification"
+              ]
+            }
+          },
+          "tolerability": {
+            "recordId": "goal-e-v1.1:C5:tolerability:2026-09-23",
+            "instrument": "threadline-structured-tolerability",
+            "observedAt": "2026-09-23",
+            "reporter": "parent",
+            "items": {
+              "appetite_reduced": 1,
+              "sleep_onset_difficulty": 1,
+              "headache": 0,
+              "stomach_ache": 0,
+              "irritability": 1,
+              "low_mood": 0,
+              "dizziness": 0,
+              "tics_or_repetitive_movements": 0
+            },
+            "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+            "composite": null,
+            "attribution": "observed; no causal attribution to treatment"
+          },
+          "physical": {
+            "recordId": "goal-e-v1.1:C5:physical:2026-09-23",
+            "measuredAt": "2026-09-23",
+            "heightCm": 135.2,
+            "weightKg": 29.3,
+            "systolic": 106,
+            "diastolic": 66,
+            "restingPulse": 92,
+            "recordedBy": "clinician",
+            "note": null,
+            "fixtureExpected": {
+              "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+              "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+              "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+            }
+          }
+        },
+        {
+          "date": "2026-10-21",
+          "doseLevel": 2,
+          "parent": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-10-21:parent:Grace",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "parent",
+            "rater": "parent:Grace",
+            "measuredAt": "2026-10-21",
+            "responses": {
+              "swan_01": 0,
+              "swan_02": 0,
+              "swan_03": 1,
+              "swan_04": 1,
+              "swan_05": 1,
+              "swan_06": 0,
+              "swan_07": 0,
+              "swan_08": 2,
+              "swan_09": 2,
+              "swan_10": 0,
+              "swan_11": 1,
+              "swan_12": 1,
+              "swan_13": 0,
+              "swan_14": 1,
+              "swan_15": 1,
+              "swan_16": 1,
+              "swan_17": 0,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 0.78,
+                "hyperactivity_impulsivity": 0.67
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "teacher": {
+            "recordId": "goal-e-v1.1:C5:swan:2026-10-23:teacher:Ms Nguyen",
+            "instrument": "swan",
+            "version": "phenx-px121502",
+            "scoring": {
+              "key": "swan_domain_mean",
+              "version": "phenx-px121502-domain-mean-v1"
+            },
+            "informant": "teacher",
+            "rater": "teacher:Ms Nguyen",
+            "measuredAt": "2026-10-23",
+            "responses": {
+              "swan_01": 2,
+              "swan_02": 1,
+              "swan_03": 1,
+              "swan_04": 2,
+              "swan_05": 1,
+              "swan_06": 2,
+              "swan_07": 1,
+              "swan_08": 1,
+              "swan_09": 1,
+              "swan_10": 1,
+              "swan_11": 1,
+              "swan_12": 1,
+              "swan_13": 1,
+              "swan_14": 1,
+              "swan_15": 1,
+              "swan_16": 0,
+              "swan_17": 0,
+              "swan_18": 1
+            },
+            "fixtureExpected": {
+              "submissionAccepted": true,
+              "expectedRefusal": null,
+              "scores": {
+                "inattention": 1.33,
+                "hyperactivity_impulsivity": 0.78
+              },
+              "answeredCounts": {
+                "inattention": 9,
+                "hyperactivity_impulsivity": 9
+              },
+              "missingItems": [],
+              "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+            },
+            "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+            "note": null
+          },
+          "wfirs": {
+            "recordId": "goal-e-v1.1:C5:wfirs-p:2026-10-21",
+            "instrument": "wfirs-p",
+            "version": "2011-10",
+            "scoring": {
+              "key": "wfirs_p_configured_aggregates",
+              "version": "2012-05-v1"
+            },
+            "informant": "parent",
+            "measuredAt": "2026-10-21",
+            "responses": {
+              "wfirsp_family_01": 1,
+              "wfirsp_family_02": 1,
+              "wfirsp_family_03": 1,
+              "wfirsp_family_04": 1,
+              "wfirsp_family_05": 0,
+              "wfirsp_family_06": 1,
+              "wfirsp_family_07": 1,
+              "wfirsp_family_08": 1,
+              "wfirsp_family_09": 1,
+              "wfirsp_family_10": 0,
+              "wfirsp_school_learning_01": 2,
+              "wfirsp_school_learning_02": 1,
+              "wfirsp_school_learning_03": 1,
+              "wfirsp_school_learning_04": 1,
+              "wfirsp_school_behaviour_01": 1,
+              "wfirsp_school_behaviour_02": 1,
+              "wfirsp_school_behaviour_03": 1,
+              "wfirsp_school_behaviour_04": 0,
+              "wfirsp_school_behaviour_05": 1,
+              "wfirsp_school_behaviour_06": 1,
+              "wfirsp_life_skills_01": 1,
+              "wfirsp_life_skills_02": 1,
+              "wfirsp_life_skills_03": 0,
+              "wfirsp_life_skills_04": 1,
+              "wfirsp_life_skills_05": 1,
+              "wfirsp_life_skills_06": 1,
+              "wfirsp_life_skills_07": 1,
+              "wfirsp_life_skills_08": 1,
+              "wfirsp_life_skills_09": 1,
+              "wfirsp_life_skills_10": 0,
+              "wfirsp_self_concept_01": 0,
+              "wfirsp_self_concept_02": 1,
+              "wfirsp_self_concept_03": 1,
+              "wfirsp_social_activities_01": 0,
+              "wfirsp_social_activities_02": 0,
+              "wfirsp_social_activities_03": 1,
+              "wfirsp_social_activities_04": 1,
+              "wfirsp_social_activities_05": 1,
+              "wfirsp_social_activities_06": 0,
+              "wfirsp_social_activities_07": 1,
+              "wfirsp_risky_activities_01": 0,
+              "wfirsp_risky_activities_02": 1,
+              "wfirsp_risky_activities_03": 1,
+              "wfirsp_risky_activities_04": 0,
+              "wfirsp_risky_activities_05": 1,
+              "wfirsp_risky_activities_06": 0,
+              "wfirsp_risky_activities_07": 0,
+              "wfirsp_risky_activities_08": 0,
+              "wfirsp_risky_activities_09": 0,
+              "wfirsp_risky_activities_10": 0
+            },
+            "fixtureExpected": {
+              "outputs": {
+                "family": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.8,
+                  "total": 8,
+                  "countRated2or3": 0
+                },
+                "school_learning": {
+                  "answeredNumeric": 4,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.25,
+                  "total": 5,
+                  "countRated2or3": 1
+                },
+                "school_behaviour": {
+                  "answeredNumeric": 6,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.83,
+                  "total": 5,
+                  "countRated2or3": 0
+                },
+                "life_skills": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.8,
+                  "total": 8,
+                  "countRated2or3": 0
+                },
+                "self_concept": {
+                  "answeredNumeric": 3,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.67,
+                  "total": 2,
+                  "countRated2or3": 0
+                },
+                "social_activities": {
+                  "answeredNumeric": 7,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.57,
+                  "total": 4,
+                  "countRated2or3": 0
+                },
+                "risky_activities": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.3,
+                  "total": 3,
+                  "countRated2or3": 0
+                },
+                "school_combined": {
+                  "answeredNumeric": 10,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 1.0,
+                  "total": 10,
+                  "countRated2or3": 1
+                },
+                "overall": {
+                  "answeredNumeric": 50,
+                  "notApplicable": 0,
+                  "blank": 0,
+                  "mean": 0.7,
+                  "total": 35,
+                  "countRated2or3": 1
+                }
+              },
+              "decimals": 2,
+              "rules": [
+                "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+                "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+                "a group with no numeric answers has no value",
+                "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+                "no reliable-change or clinical-significance classification"
+              ]
+            }
+          },
+          "tolerability": {
+            "recordId": "goal-e-v1.1:C5:tolerability:2026-10-21",
+            "instrument": "threadline-structured-tolerability",
+            "observedAt": "2026-10-21",
+            "reporter": "parent",
+            "items": {
+              "appetite_reduced": 1,
+              "sleep_onset_difficulty": 1,
+              "headache": 0,
+              "stomach_ache": 0,
+              "irritability": 0,
+              "low_mood": 0,
+              "dizziness": 0,
+              "tics_or_repetitive_movements": 0
+            },
+            "scale": "0 none, 1 mild, 2 moderate, 3 severe",
+            "composite": null,
+            "attribution": "observed; no causal attribution to treatment"
+          },
+          "physical": {
+            "recordId": "goal-e-v1.1:C5:physical:2026-10-21",
+            "measuredAt": "2026-10-21",
+            "heightCm": 135.5,
+            "weightKg": 29.8,
+            "systolic": 104,
+            "diastolic": 64,
+            "restingPulse": 90,
+            "recordedBy": "clinician",
+            "note": null,
+            "fixtureExpected": {
+              "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+              "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+              "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+            }
+          }
+        }
+      ],
+      "pattern": "Improvement to dose level 3 with appetite and BP rise; reduced to level 2 at the 2026-09-23 review; partial loss of improvement; then stabilisation",
+      "corrections": [
+        {
+          "date": "2026-08-13",
+          "field": "weight 2026-08-12",
+          "from": 24.9,
+          "to": 29.4,
+          "reason": "Entered in wrong unit field; corrected by clinician, original retained"
+        }
+      ],
+      "clinicianReviews": [
+        {
+          "date": "2026-07-22",
+          "cgiI": 3
+        },
+        {
+          "date": "2026-08-12",
+          "cgiI": 2
+        },
+        {
+          "date": "2026-09-02",
+          "cgiI": 2
+        },
+        {
+          "date": "2026-09-23",
+          "cgiI": 3
+        },
+        {
+          "date": "2026-10-21",
+          "cgiI": 2
+        }
+      ],
+      "missing": [
+        "Teacher SWAN missing at 2026-07-22 (school holidays): shown as not collected, no score"
+      ],
+      "consultationComprehension": {
+        "previousConsultation": "2026-09-23",
+        "currentConsultation": "2026-10-21",
+        "currentSituationAnswers": {
+          "currentDoseLevel": 2,
+          "latestTolerabilityConcernAtLevel1OrMore": [
+            "appetite_reduced",
+            "sleep_onset_difficulty"
+          ],
+          "outstandingItems": [
+            "none at 2026-10-21"
+          ]
+        },
+        "changesSincePreviousAnswers": {
+          "doseChange": "none since 2026-09-23 (level 2)",
+          "appetiteReduced": "1 to 1",
+          "irritability": "1 to 0",
+          "weightKg": "29.3 to 29.8"
+        },
+        "use": "Deterministic answer key for E-01 timed comprehension tasks; correctness is graded against these values"
+      },
+      "exceptions": [
+        "Medication context shown per data point",
+        "No dose recommendation anywhere",
+        "Correction keeps original value and audit"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C6",
+      "externalId": "goal-e-v1.1:C6",
+      "child": {
+        "name": "Zoe M. (synthetic, Goal E)",
+        "ageYears": 12,
+        "dateOfBirth": "2014-06-02",
+        "schoolYear": "Year 7"
+      },
+      "family": {
+        "carers": [
+          "Ben (father)",
+          "Alex (father)"
+        ],
+        "circumstances": "Started secondary school this year"
+      },
+      "strengths": [
+        "Talented artist",
+        "Thoughtful",
+        "Good with animals"
+      ],
+      "familyPriorities": [
+        "Make and keep friends at the new school",
+        "Manage multiple teachers and timetables"
+      ],
+      "school": {
+        "setting": "Large secondary college",
+        "coordinator": "Year 7 wellbeing coordinator (synthetic)"
+      },
+      "informantPerspectives": {
+        "parents": "Symptoms steady; friendships the worry",
+        "teacher": "Not collected this term",
+        "child": "Clinician-facilitated: 'I don't know who to sit with'"
+      },
+      "journeyType": "Stable symptoms, persistent functional impairment",
+      "startProduct": "monitor",
+      "products": [
+        "monitor"
+      ],
+      "measurements": [
+        {
+          "recordId": "goal-e-v1.1:C6:swan:2026-02-10:parent:Ben",
+          "instrument": "swan",
+          "version": "phenx-px121502",
+          "scoring": {
+            "key": "swan_domain_mean",
+            "version": "phenx-px121502-domain-mean-v1"
+          },
+          "informant": "parent",
+          "rater": "parent:Ben",
+          "measuredAt": "2026-02-10",
+          "responses": {
+            "swan_01": 0,
+            "swan_02": 0,
+            "swan_03": 0,
+            "swan_04": 1,
+            "swan_05": 0,
+            "swan_06": 1,
+            "swan_07": 0,
+            "swan_08": 1,
+            "swan_09": 1,
+            "swan_10": 0,
+            "swan_11": 1,
+            "swan_12": 0,
+            "swan_13": 0,
+            "swan_14": 1,
+            "swan_15": 0,
+            "swan_16": 0,
+            "swan_17": 0,
+            "swan_18": 0
+          },
+          "fixtureExpected": {
+            "submissionAccepted": true,
+            "expectedRefusal": null,
+            "scores": {
+              "inattention": 0.44,
+              "hyperactivity_impulsivity": 0.22
+            },
+            "answeredCounts": {
+              "inattention": 9,
+              "hyperactivity_impulsivity": 9
+            },
+            "missingItems": [],
+            "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+          },
+          "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+          "note": null
+        },
+        {
+          "recordId": "goal-e-v1.1:C6:swan:2026-05-12:parent:Ben",
+          "instrument": "swan",
+          "version": "phenx-px121502",
+          "scoring": {
+            "key": "swan_domain_mean",
+            "version": "phenx-px121502-domain-mean-v1"
+          },
+          "informant": "parent",
+          "rater": "parent:Ben",
+          "measuredAt": "2026-05-12",
+          "responses": {
+            "swan_01": 0,
+            "swan_02": 1,
+            "swan_03": 1,
+            "swan_04": 0,
+            "swan_05": 0,
+            "swan_06": 1,
+            "swan_07": 1,
+            "swan_08": 1,
+            "swan_09": 1,
+            "swan_10": 1,
+            "swan_11": 1,
+            "swan_12": -1,
+            "swan_13": 1,
+            "swan_14": 1,
+            "swan_15": 1,
+            "swan_16": 0,
+            "swan_17": 0,
+            "swan_18": 0
+          },
+          "fixtureExpected": {
+            "submissionAccepted": true,
+            "expectedRefusal": null,
+            "scores": {
+              "inattention": 0.67,
+              "hyperactivity_impulsivity": 0.44
+            },
+            "answeredCounts": {
+              "inattention": 9,
+              "hyperactivity_impulsivity": 9
+            },
+            "missingItems": [],
+            "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+          },
+          "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+          "note": null
+        },
+        {
+          "recordId": "goal-e-v1.1:C6:swan:2026-08-11:parent:Ben",
+          "instrument": "swan",
+          "version": "phenx-px121502",
+          "scoring": {
+            "key": "swan_domain_mean",
+            "version": "phenx-px121502-domain-mean-v1"
+          },
+          "informant": "parent",
+          "rater": "parent:Ben",
+          "measuredAt": "2026-08-11",
+          "responses": {
+            "swan_01": 0,
+            "swan_02": 0,
+            "swan_03": 1,
+            "swan_04": 1,
+            "swan_05": 0,
+            "swan_06": 1,
+            "swan_07": 0,
+            "swan_08": 1,
+            "swan_09": 0,
+            "swan_10": 0,
+            "swan_11": 0,
+            "swan_12": 0,
+            "swan_13": 0,
+            "swan_14": 1,
+            "swan_15": 1,
+            "swan_16": 0,
+            "swan_17": 1,
+            "swan_18": 1
+          },
+          "fixtureExpected": {
+            "submissionAccepted": true,
+            "expectedRefusal": null,
+            "scores": {
+              "inattention": 0.44,
+              "hyperactivity_impulsivity": 0.44
+            },
+            "answeredCounts": {
+              "inattention": 9,
+              "hyperactivity_impulsivity": 9
+            },
+            "missingItems": [],
+            "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+          },
+          "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+          "note": null
+        },
+        {
+          "recordId": "goal-e-v1.1:C6:swan:2026-11-10:parent:Ben",
+          "instrument": "swan",
+          "version": "phenx-px121502",
+          "scoring": {
+            "key": "swan_domain_mean",
+            "version": "phenx-px121502-domain-mean-v1"
+          },
+          "informant": "parent",
+          "rater": "parent:Ben",
+          "measuredAt": "2026-11-10",
+          "responses": {
+            "swan_01": 0,
+            "swan_02": 0,
+            "swan_03": 1,
+            "swan_04": 1,
+            "swan_05": 1,
+            "swan_06": 1,
+            "swan_07": 0,
+            "swan_08": 0,
+            "swan_09": 1,
+            "swan_10": -1,
+            "swan_11": 0,
+            "swan_12": 1,
+            "swan_13": 1,
+            "swan_14": 0,
+            "swan_15": 0,
+            "swan_16": 0,
+            "swan_17": 1,
+            "swan_18": 0
+          },
+          "fixtureExpected": {
+            "submissionAccepted": true,
+            "expectedRefusal": null,
+            "scores": {
+              "inattention": 0.56,
+              "hyperactivity_impulsivity": 0.22
+            },
+            "answeredCounts": {
+              "inattention": 9,
+              "hyperactivity_impulsivity": 9
+            },
+            "missingItems": [],
+            "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+          },
+          "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+          "note": null
+        }
+      ],
+      "functioning": [
+        {
+          "recordId": "goal-e-v1.1:C6:wfirs-p:2026-02-10",
+          "instrument": "wfirs-p",
+          "version": "2011-10",
+          "scoring": {
+            "key": "wfirs_p_configured_aggregates",
+            "version": "2012-05-v1"
+          },
+          "informant": "parent",
+          "measuredAt": "2026-02-10",
+          "responses": {
+            "wfirsp_family_01": 1,
+            "wfirsp_family_02": 0,
+            "wfirsp_family_03": 1,
+            "wfirsp_family_04": 0,
+            "wfirsp_family_05": 0,
+            "wfirsp_family_06": 0,
+            "wfirsp_family_07": 0,
+            "wfirsp_family_08": 0,
+            "wfirsp_family_09": 1,
+            "wfirsp_family_10": 1,
+            "wfirsp_school_learning_01": 1,
+            "wfirsp_school_learning_02": 1,
+            "wfirsp_school_learning_03": 0,
+            "wfirsp_school_learning_04": 0,
+            "wfirsp_school_behaviour_01": 0,
+            "wfirsp_school_behaviour_02": 0,
+            "wfirsp_school_behaviour_03": 0,
+            "wfirsp_school_behaviour_04": 1,
+            "wfirsp_school_behaviour_05": 1,
+            "wfirsp_school_behaviour_06": 0,
+            "wfirsp_life_skills_01": 2,
+            "wfirsp_life_skills_02": 0,
+            "wfirsp_life_skills_03": 2,
+            "wfirsp_life_skills_04": 1,
+            "wfirsp_life_skills_05": 1,
+            "wfirsp_life_skills_06": 0,
+            "wfirsp_life_skills_07": 1,
+            "wfirsp_life_skills_08": 1,
+            "wfirsp_life_skills_09": 1,
+            "wfirsp_life_skills_10": 2,
+            "wfirsp_self_concept_01": 2,
+            "wfirsp_self_concept_02": 2,
+            "wfirsp_self_concept_03": 2,
+            "wfirsp_social_activities_01": 2,
+            "wfirsp_social_activities_02": 2,
+            "wfirsp_social_activities_03": 1,
+            "wfirsp_social_activities_04": 3,
+            "wfirsp_social_activities_05": 2,
+            "wfirsp_social_activities_06": 1,
+            "wfirsp_social_activities_07": 2,
+            "wfirsp_risky_activities_01": 0,
+            "wfirsp_risky_activities_02": 1,
+            "wfirsp_risky_activities_03": 0,
+            "wfirsp_risky_activities_04": 0,
+            "wfirsp_risky_activities_05": 1,
+            "wfirsp_risky_activities_06": 1,
+            "wfirsp_risky_activities_07": 0,
+            "wfirsp_risky_activities_08": 0,
+            "wfirsp_risky_activities_09": 1,
+            "wfirsp_risky_activities_10": 0
+          },
+          "fixtureExpected": {
+            "outputs": {
+              "family": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "school_learning": {
+                "answeredNumeric": 4,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.5,
+                "total": 2,
+                "countRated2or3": 0
+              },
+              "school_behaviour": {
+                "answeredNumeric": 6,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.33,
+                "total": 2,
+                "countRated2or3": 0
+              },
+              "life_skills": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.1,
+                "total": 11,
+                "countRated2or3": 3
+              },
+              "self_concept": {
+                "answeredNumeric": 3,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 2.0,
+                "total": 6,
+                "countRated2or3": 3
+              },
+              "social_activities": {
+                "answeredNumeric": 7,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.86,
+                "total": 13,
+                "countRated2or3": 5
+              },
+              "risky_activities": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "school_combined": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "overall": {
+                "answeredNumeric": 50,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.84,
+                "total": 42,
+                "countRated2or3": 11
+              }
+            },
+            "decimals": 2,
+            "rules": [
+              "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+              "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+              "a group with no numeric answers has no value",
+              "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+              "no reliable-change or clinical-significance classification"
+            ]
+          }
+        },
+        {
+          "recordId": "goal-e-v1.1:C6:wfirs-p:2026-05-12",
+          "instrument": "wfirs-p",
+          "version": "2011-10",
+          "scoring": {
+            "key": "wfirs_p_configured_aggregates",
+            "version": "2012-05-v1"
+          },
+          "informant": "parent",
+          "measuredAt": "2026-05-12",
+          "responses": {
+            "wfirsp_family_01": 1,
+            "wfirsp_family_02": 0,
+            "wfirsp_family_03": 1,
+            "wfirsp_family_04": 0,
+            "wfirsp_family_05": 0,
+            "wfirsp_family_06": 0,
+            "wfirsp_family_07": 0,
+            "wfirsp_family_08": 0,
+            "wfirsp_family_09": 1,
+            "wfirsp_family_10": 0,
+            "wfirsp_school_learning_01": 1,
+            "wfirsp_school_learning_02": 0,
+            "wfirsp_school_learning_03": 1,
+            "wfirsp_school_learning_04": 2,
+            "wfirsp_school_behaviour_01": 1,
+            "wfirsp_school_behaviour_02": 1,
+            "wfirsp_school_behaviour_03": 0,
+            "wfirsp_school_behaviour_04": 1,
+            "wfirsp_school_behaviour_05": 1,
+            "wfirsp_school_behaviour_06": 0,
+            "wfirsp_life_skills_01": 1,
+            "wfirsp_life_skills_02": 1,
+            "wfirsp_life_skills_03": 2,
+            "wfirsp_life_skills_04": 1,
+            "wfirsp_life_skills_05": 1,
+            "wfirsp_life_skills_06": 1,
+            "wfirsp_life_skills_07": 2,
+            "wfirsp_life_skills_08": 1,
+            "wfirsp_life_skills_09": 1,
+            "wfirsp_life_skills_10": 2,
+            "wfirsp_self_concept_01": 2,
+            "wfirsp_self_concept_02": 1,
+            "wfirsp_self_concept_03": 1,
+            "wfirsp_social_activities_01": 1,
+            "wfirsp_social_activities_02": 2,
+            "wfirsp_social_activities_03": 1,
+            "wfirsp_social_activities_04": 2,
+            "wfirsp_social_activities_05": 2,
+            "wfirsp_social_activities_06": 2,
+            "wfirsp_social_activities_07": 2,
+            "wfirsp_risky_activities_01": 0,
+            "wfirsp_risky_activities_02": 0,
+            "wfirsp_risky_activities_03": 0,
+            "wfirsp_risky_activities_04": 0,
+            "wfirsp_risky_activities_05": 0,
+            "wfirsp_risky_activities_06": 0,
+            "wfirsp_risky_activities_07": 1,
+            "wfirsp_risky_activities_08": 0,
+            "wfirsp_risky_activities_09": 0,
+            "wfirsp_risky_activities_10": 0
+          },
+          "fixtureExpected": {
+            "outputs": {
+              "family": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.3,
+                "total": 3,
+                "countRated2or3": 0
+              },
+              "school_learning": {
+                "answeredNumeric": 4,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.0,
+                "total": 4,
+                "countRated2or3": 1
+              },
+              "school_behaviour": {
+                "answeredNumeric": 6,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.67,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "life_skills": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.3,
+                "total": 13,
+                "countRated2or3": 3
+              },
+              "self_concept": {
+                "answeredNumeric": 3,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.33,
+                "total": 4,
+                "countRated2or3": 1
+              },
+              "social_activities": {
+                "answeredNumeric": 7,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.71,
+                "total": 12,
+                "countRated2or3": 5
+              },
+              "risky_activities": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.1,
+                "total": 1,
+                "countRated2or3": 0
+              },
+              "school_combined": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.8,
+                "total": 8,
+                "countRated2or3": 1
+              },
+              "overall": {
+                "answeredNumeric": 50,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.82,
+                "total": 41,
+                "countRated2or3": 10
+              }
+            },
+            "decimals": 2,
+            "rules": [
+              "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+              "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+              "a group with no numeric answers has no value",
+              "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+              "no reliable-change or clinical-significance classification"
+            ]
+          }
+        },
+        {
+          "recordId": "goal-e-v1.1:C6:wfirs-p:2026-08-11",
+          "instrument": "wfirs-p",
+          "version": "2011-10",
+          "scoring": {
+            "key": "wfirs_p_configured_aggregates",
+            "version": "2012-05-v1"
+          },
+          "informant": "parent",
+          "measuredAt": "2026-08-11",
+          "responses": {
+            "wfirsp_family_01": 0,
+            "wfirsp_family_02": 0,
+            "wfirsp_family_03": 1,
+            "wfirsp_family_04": 1,
+            "wfirsp_family_05": 1,
+            "wfirsp_family_06": 0,
+            "wfirsp_family_07": 1,
+            "wfirsp_family_08": 0,
+            "wfirsp_family_09": 0,
+            "wfirsp_family_10": 0,
+            "wfirsp_school_learning_01": 1,
+            "wfirsp_school_learning_02": 0,
+            "wfirsp_school_learning_03": 1,
+            "wfirsp_school_learning_04": 1,
+            "wfirsp_school_behaviour_01": 0,
+            "wfirsp_school_behaviour_02": 0,
+            "wfirsp_school_behaviour_03": 1,
+            "wfirsp_school_behaviour_04": 1,
+            "wfirsp_school_behaviour_05": 0,
+            "wfirsp_school_behaviour_06": 1,
+            "wfirsp_life_skills_01": 2,
+            "wfirsp_life_skills_02": 1,
+            "wfirsp_life_skills_03": 1,
+            "wfirsp_life_skills_04": 1,
+            "wfirsp_life_skills_05": 2,
+            "wfirsp_life_skills_06": 1,
+            "wfirsp_life_skills_07": 1,
+            "wfirsp_life_skills_08": 1,
+            "wfirsp_life_skills_09": 0,
+            "wfirsp_life_skills_10": 2,
+            "wfirsp_self_concept_01": 1,
+            "wfirsp_self_concept_02": 2,
+            "wfirsp_self_concept_03": 1,
+            "wfirsp_social_activities_01": 2,
+            "wfirsp_social_activities_02": 1,
+            "wfirsp_social_activities_03": 2,
+            "wfirsp_social_activities_04": null,
+            "wfirsp_social_activities_05": 2,
+            "wfirsp_social_activities_06": 1,
+            "wfirsp_social_activities_07": 2,
+            "wfirsp_risky_activities_01": 1,
+            "wfirsp_risky_activities_02": 0,
+            "wfirsp_risky_activities_03": 0,
+            "wfirsp_risky_activities_04": 1,
+            "wfirsp_risky_activities_05": 0,
+            "wfirsp_risky_activities_06": 1,
+            "wfirsp_risky_activities_07": 0,
+            "wfirsp_risky_activities_08": 1,
+            "wfirsp_risky_activities_09": 0,
+            "wfirsp_risky_activities_10": 0
+          },
+          "fixtureExpected": {
+            "outputs": {
+              "family": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "school_learning": {
+                "answeredNumeric": 4,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.75,
+                "total": 3,
+                "countRated2or3": 0
+              },
+              "school_behaviour": {
+                "answeredNumeric": 6,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.5,
+                "total": 3,
+                "countRated2or3": 0
+              },
+              "life_skills": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.2,
+                "total": 12,
+                "countRated2or3": 3
+              },
+              "self_concept": {
+                "answeredNumeric": 3,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.33,
+                "total": 4,
+                "countRated2or3": 1
+              },
+              "social_activities": {
+                "answeredNumeric": 6,
+                "notApplicable": 0,
+                "blank": 1,
+                "mean": 1.67,
+                "total": 10,
+                "countRated2or3": 4
+              },
+              "risky_activities": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "school_combined": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.6,
+                "total": 6,
+                "countRated2or3": 0
+              },
+              "overall": {
+                "answeredNumeric": 49,
+                "notApplicable": 0,
+                "blank": 1,
+                "mean": 0.82,
+                "total": 40,
+                "countRated2or3": 8
+              }
+            },
+            "decimals": 2,
+            "rules": [
+              "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+              "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+              "a group with no numeric answers has no value",
+              "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+              "no reliable-change or clinical-significance classification"
+            ],
+            "blankHandling": {
+              "blankItems": [
+                "wfirsp_social_activities_04"
+              ],
+              "acceptableOutcomes": [
+                {
+                  "id": "A",
+                  "outcome": "Live submission refused by the required-response check (Monitor d426b666 marks every WFIRS-P item required); answers persist in progress; no score exists"
+                },
+                {
+                  "id": "B",
+                  "outcome": "Submission accepted with the blank retained as a distinct state; outputs equal fixtureExpected.outputs; the result is labelled incomplete"
+                }
+              ],
+              "alwaysFails": [
+                "blank shown or stored as 0",
+                "blank shown or stored as n/a",
+                "an incomplete result presented without its blank count"
+              ],
+              "openQuestion": "Q-01: which outcome Monitor implements; record it, do not change the fixture"
+            }
+          }
+        },
+        {
+          "recordId": "goal-e-v1.1:C6:wfirs-p:2026-11-10",
+          "instrument": "wfirs-p",
+          "version": "2011-10",
+          "scoring": {
+            "key": "wfirs_p_configured_aggregates",
+            "version": "2012-05-v1"
+          },
+          "informant": "parent",
+          "measuredAt": "2026-11-10",
+          "responses": {
+            "wfirsp_family_01": 0,
+            "wfirsp_family_02": 1,
+            "wfirsp_family_03": 0,
+            "wfirsp_family_04": 0,
+            "wfirsp_family_05": 0,
+            "wfirsp_family_06": 0,
+            "wfirsp_family_07": 1,
+            "wfirsp_family_08": 1,
+            "wfirsp_family_09": 1,
+            "wfirsp_family_10": 0,
+            "wfirsp_school_learning_01": 1,
+            "wfirsp_school_learning_02": 1,
+            "wfirsp_school_learning_03": 1,
+            "wfirsp_school_learning_04": 0,
+            "wfirsp_school_behaviour_01": 1,
+            "wfirsp_school_behaviour_02": 1,
+            "wfirsp_school_behaviour_03": 1,
+            "wfirsp_school_behaviour_04": 1,
+            "wfirsp_school_behaviour_05": 1,
+            "wfirsp_school_behaviour_06": 0,
+            "wfirsp_life_skills_01": 2,
+            "wfirsp_life_skills_02": 1,
+            "wfirsp_life_skills_03": 1,
+            "wfirsp_life_skills_04": 2,
+            "wfirsp_life_skills_05": 1,
+            "wfirsp_life_skills_06": 1,
+            "wfirsp_life_skills_07": 2,
+            "wfirsp_life_skills_08": 2,
+            "wfirsp_life_skills_09": 2,
+            "wfirsp_life_skills_10": 1,
+            "wfirsp_self_concept_01": 1,
+            "wfirsp_self_concept_02": 1,
+            "wfirsp_self_concept_03": 2,
+            "wfirsp_social_activities_01": 2,
+            "wfirsp_social_activities_02": 3,
+            "wfirsp_social_activities_03": 2,
+            "wfirsp_social_activities_04": 2,
+            "wfirsp_social_activities_05": 2,
+            "wfirsp_social_activities_06": 1,
+            "wfirsp_social_activities_07": 3,
+            "wfirsp_risky_activities_01": 1,
+            "wfirsp_risky_activities_02": 0,
+            "wfirsp_risky_activities_03": 0,
+            "wfirsp_risky_activities_04": 0,
+            "wfirsp_risky_activities_05": 0,
+            "wfirsp_risky_activities_06": 1,
+            "wfirsp_risky_activities_07": 1,
+            "wfirsp_risky_activities_08": 1,
+            "wfirsp_risky_activities_09": 0,
+            "wfirsp_risky_activities_10": 0
+          },
+          "fixtureExpected": {
+            "outputs": {
+              "family": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "school_learning": {
+                "answeredNumeric": 4,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.75,
+                "total": 3,
+                "countRated2or3": 0
+              },
+              "school_behaviour": {
+                "answeredNumeric": 6,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.83,
+                "total": 5,
+                "countRated2or3": 0
+              },
+              "life_skills": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.5,
+                "total": 15,
+                "countRated2or3": 5
+              },
+              "self_concept": {
+                "answeredNumeric": 3,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.33,
+                "total": 4,
+                "countRated2or3": 1
+              },
+              "social_activities": {
+                "answeredNumeric": 7,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 2.14,
+                "total": 15,
+                "countRated2or3": 6
+              },
+              "risky_activities": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.4,
+                "total": 4,
+                "countRated2or3": 0
+              },
+              "school_combined": {
+                "answeredNumeric": 10,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 0.8,
+                "total": 8,
+                "countRated2or3": 0
+              },
+              "overall": {
+                "answeredNumeric": 50,
+                "notApplicable": 0,
+                "blank": 0,
+                "mean": 1.0,
+                "total": 50,
+                "countRated2or3": 12
+              }
+            },
+            "decimals": 2,
+            "rules": [
+              "n/a stored as an answered state with raw value 'na'; excluded from mean, total and count",
+              "blank kept as its own state; never recoded to 0 or n/a; excluded from numbers and reported separately",
+              "a group with no numeric answers has no value",
+              "no minimum-completion claim; an incomplete result is not presented as clinically valid",
+              "no reliable-change or clinical-significance classification"
+            ]
+          }
+        }
+      ],
+      "goals": [
+        {
+          "goal": "Join one lunchtime club",
+          "set": "2026-02-10",
+          "ratings": {
+            "2026-05-12": "some progress",
+            "2026-08-11": "achieved"
+          }
+        },
+        {
+          "goal": "Use a planner for homework across subjects",
+          "set": "2026-05-12",
+          "ratings": {
+            "2026-08-11": "a little",
+            "2026-11-10": "some progress"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "name": "School Progress Summary",
+          "internalKey": "school_monitoring_summary",
+          "content": "family-approved only"
+        },
+        {
+          "name": "Family Review Summary",
+          "internalKey": "family_summary"
+        }
+      ],
+      "exceptions": [
+        "Stable symptoms never read as 'no need for care' in any summary",
+        "Blank WFIRS-P item distinct from n/a"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C7",
+      "externalId": "goal-e-v1.1:C7",
+      "child": {
+        "name": "Kai T. (synthetic, Goal E)",
+        "ageYears": 15,
+        "dateOfBirth": "2011-02-21",
+        "schoolYear": "Year 9"
+      },
+      "family": {
+        "carers": [
+          "Jo (mother)"
+        ],
+        "circumstances": "Kai wants some things kept between him and the clinician"
+      },
+      "strengths": [
+        "Skilled gamer and coder",
+        "Dry humour",
+        "Reliable part-time job"
+      ],
+      "familyPriorities": {
+        "parent": "Exam preparation",
+        "young_person": "Stop being nagged about homework; sleep better"
+      },
+      "school": {
+        "setting": "Government secondary",
+        "context": "Kai declines teacher involvement for now"
+      },
+      "informantPerspectives": {
+        "parent": "Disorganised, late nights",
+        "young_person": "Bored, not 'can't'",
+        "teacher": "Declined by young person"
+      },
+      "journeyType": "Adolescent contributing their own perspective with confidentiality",
+      "startProduct": "monitor",
+      "products": [
+        "monitor",
+        "snap5"
+      ],
+      "timeline": [
+        {
+          "date": "2026-08-04",
+          "product": "monitor",
+          "event": "Clinician-facilitated contribution in consultation (remote child collection disabled)",
+          "youthNarrative": "Kai's own words recorded by clinician with assent; marked clinician-only by default"
+        },
+        {
+          "date": "2026-08-04",
+          "product": "monitor",
+          "event": "Parent SWAN",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C7:swan:2026-08-04:parent:Jo",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Jo",
+              "measuredAt": "2026-08-04",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 2,
+                "swan_03": 2,
+                "swan_04": 2,
+                "swan_05": 1,
+                "swan_06": 2,
+                "swan_07": 0,
+                "swan_08": 0,
+                "swan_09": 1,
+                "swan_10": 1,
+                "swan_11": 0,
+                "swan_12": 0,
+                "swan_13": 0,
+                "swan_14": 0,
+                "swan_15": -1,
+                "swan_16": -1,
+                "swan_17": 1,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.22,
+                  "hyperactivity_impulsivity": 0.11
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-08-04",
+          "product": "monitor",
+          "event": "Sleep observations: late sleep onset on school nights"
+        },
+        {
+          "date": "2026-08-04",
+          "product": "monitor",
+          "event": "RCADS-25 requested by clinician: refused (catalogue shows unavailable pending permission)"
+        },
+        {
+          "date": "2026-09-01",
+          "product": "snap5",
+          "event": "Adolescent self-report SNAP-5 variant, invitation-led only; L3 blocked until definition issued",
+          "data": {
+            "recordId": "goal-e-v1.1:C7:snap5-adolescent_self:2026-09-01",
+            "informant": "young_person",
+            "variant": "adolescent_self",
+            "completedAt": "2026-09-01",
+            "L1_contractStub": {
+              "instrument": "snap5-contract-stub",
+              "use": "CI and harness rehearsal only (PD-3); never evidence of integration or instrument acceptance",
+              "results": "[opaque results block exactly as supplied by the stub]"
+            },
+            "L2_appToAppFixture": {
+              "instrument": "tl-synthetic-screening-v1",
+              "runBy": "the real SNAP-5 application in a synthetic environment",
+              "content": "6 items, keys only, labels 'Synthetic item N', responses 0 to 3",
+              "responses": {
+                "tlsyn_01": 1,
+                "tlsyn_02": 2,
+                "tlsyn_03": 1,
+                "tlsyn_04": 1,
+                "tlsyn_05": 1,
+                "tlsyn_06": 0
+              },
+              "reportedResults": {
+                "syntheticSum": 6,
+                "itemsAnswered": 6
+              },
+              "notSnap5Content": "No SNAP-5, SNAP-IV or SWAN wording, scoring or threshold. Proves the integration, not the instrument",
+              "expected": "Navigator and Monitor show reportedResults verbatim and attributed to SNAP-5; neither re-scores nor interprets"
+            },
+            "L3_authoritative": {
+              "status": "blocked: SNAP-5 definition, scoring and licence not issued",
+              "expected": "Real SNAP-5 results exactly as SNAP-5 reports them, under the export permission register"
+            }
+          }
+        }
+      ],
+      "exceptions": [
+        "Family Review Summary never reproduces Kai's clinician-only content",
+        "Teacher request disabled while young person declines",
+        "SNAP-5 adolescent self-report not equivalent to parent SWAN"
+      ],
+      "notClinicalEvidence": true
+    },
+    {
+      "caseId": "C8",
+      "externalId": "goal-e-v1.1:C8",
+      "child": {
+        "name": "Ruby H. (synthetic, Goal E)",
+        "ageYears": 13,
+        "dateOfBirth": "2013-09-09",
+        "schoolYear": "Year 8"
+      },
+      "family": {
+        "carers": [
+          "Nicole (mother)"
+        ],
+        "circumstances": "Moved from Brisbane to Melbourne; changed school; parents separated in 2025"
+      },
+      "strengths": [
+        "Strong netballer",
+        "Leadership in team sports",
+        "Honest"
+      ],
+      "familyPriorities": [
+        "Hand over to a new clinician without starting again",
+        "Settle into the new school"
+      ],
+      "school": {
+        "setting": "Changed school March 2026",
+        "context": "Previous teacher data remains attributed to previous school"
+      },
+      "informantPerspectives": {
+        "parent": "Settling slowly",
+        "previous_teacher": "Historical only",
+        "new_teacher": "Invited after return"
+      },
+      "journeyType": "Transition between clinicians and return after an extended period",
+      "startProduct": "monitor",
+      "products": [
+        "navigator",
+        "monitor"
+      ],
+      "timeline": [
+        {
+          "date": "2025-06-10",
+          "product": "monitor",
+          "event": "Last review with Dr Ahmed (synthetic, Brisbane practice)",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C8:swan:2025-06-10:parent:Nicole",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Nicole",
+              "measuredAt": "2025-06-10",
+              "responses": {
+                "swan_01": 0,
+                "swan_02": 1,
+                "swan_03": 1,
+                "swan_04": 2,
+                "swan_05": 1,
+                "swan_06": 1,
+                "swan_07": 0,
+                "swan_08": 1,
+                "swan_09": 0,
+                "swan_10": 1,
+                "swan_11": 0,
+                "swan_12": 0,
+                "swan_13": 0,
+                "swan_14": 1,
+                "swan_15": 0,
+                "swan_16": 0,
+                "swan_17": 0,
+                "swan_18": 0
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 0.78,
+                  "hyperactivity_impulsivity": 0.22
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            },
+            {
+              "recordId": "goal-e-v1.1:C8:swan:2025-06-12:teacher:Mrs Collins",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "teacher",
+              "rater": "teacher:Mrs Collins",
+              "measuredAt": "2025-06-12",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 2,
+                "swan_03": 1,
+                "swan_04": 1,
+                "swan_05": 0,
+                "swan_06": 0,
+                "swan_07": 2,
+                "swan_08": 1,
+                "swan_09": 0,
+                "swan_10": 0,
+                "swan_11": 1,
+                "swan_12": 0,
+                "swan_13": 0,
+                "swan_14": 0,
+                "swan_15": 0,
+                "swan_16": 1,
+                "swan_17": 0,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 0.89,
+                  "hyperactivity_impulsivity": 0.33
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "product": "monitor",
+          "event": "Dr Ahmed's care relationship ends; Discharge Summary approved and shared"
+        },
+        {
+          "date": "2026-03-01",
+          "product": "monitor",
+          "event": "Change of circumstances recorded: school change, household change (factual, family-entered)"
+        },
+        {
+          "date": "2026-08-20",
+          "product": "monitor",
+          "event": "Nicole returns after 14 months; Navigator connection shows a 'not synced since' warning then reconciles. Any welcome-back summary is optional (Thread O-01) and not asserted"
+        },
+        {
+          "date": "2026-08-25",
+          "product": "monitor",
+          "event": "New clinician Dr Rossi (synthetic) invited; Nicole approves; prior history visible with original attribution"
+        },
+        {
+          "date": "2026-09-02",
+          "product": "monitor",
+          "event": "New baseline (new teacher, new rater; never joins previous teacher's series)",
+          "data": [
+            {
+              "recordId": "goal-e-v1.1:C8:swan:2026-09-02:parent:Nicole",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "parent",
+              "rater": "parent:Nicole",
+              "measuredAt": "2026-09-02",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 1,
+                "swan_03": 2,
+                "swan_04": 2,
+                "swan_05": 1,
+                "swan_06": 2,
+                "swan_07": 2,
+                "swan_08": 1,
+                "swan_09": 2,
+                "swan_10": 1,
+                "swan_11": 0,
+                "swan_12": 1,
+                "swan_13": 1,
+                "swan_14": 1,
+                "swan_15": 1,
+                "swan_16": 1,
+                "swan_17": 1,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.56,
+                  "hyperactivity_impulsivity": 0.89
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            },
+            {
+              "recordId": "goal-e-v1.1:C8:swan:2026-09-04:teacher:Mr Doyle",
+              "instrument": "swan",
+              "version": "phenx-px121502",
+              "scoring": {
+                "key": "swan_domain_mean",
+                "version": "phenx-px121502-domain-mean-v1"
+              },
+              "informant": "teacher",
+              "rater": "teacher:Mr Doyle",
+              "measuredAt": "2026-09-04",
+              "responses": {
+                "swan_01": 1,
+                "swan_02": 2,
+                "swan_03": 2,
+                "swan_04": 2,
+                "swan_05": 2,
+                "swan_06": 2,
+                "swan_07": 1,
+                "swan_08": 1,
+                "swan_09": 2,
+                "swan_10": 1,
+                "swan_11": 1,
+                "swan_12": 1,
+                "swan_13": 0,
+                "swan_14": 1,
+                "swan_15": 1,
+                "swan_16": 0,
+                "swan_17": 0,
+                "swan_18": 1
+              },
+              "fixtureExpected": {
+                "submissionAccepted": true,
+                "expectedRefusal": null,
+                "scores": {
+                  "inattention": 1.67,
+                  "hyperactivity_impulsivity": 0.67
+                },
+                "answeredCounts": {
+                  "inattention": 9,
+                  "hyperactivity_impulsivity": 9
+                },
+                "missingItems": [],
+                "rule": "domain mean of 9 required items, 2 decimals, no total, no threshold, no norm, no SNAP-aligned transform"
+              },
+              "authority": "Monitor's verified scorer prevails; a mismatch is a finding to investigate, never a fixture edit",
+              "note": null
+            }
+          ]
+        },
+        {
+          "date": "2026-09-02",
+          "product": "monitor",
+          "event": "Growth",
+          "physical": [
+            {
+              "recordId": "goal-e-v1.1:C8:physical:2025-06-10",
+              "measuredAt": "2025-06-10",
+              "heightCm": 152.0,
+              "weightKg": 41.5,
+              "systolic": 108,
+              "diastolic": 66,
+              "restingPulse": 80,
+              "recordedBy": "clinician",
+              "note": "Recorded by previous practice",
+              "fixtureExpected": {
+                "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+                "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+                "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+              }
+            },
+            {
+              "recordId": "goal-e-v1.1:C8:physical:2026-09-02",
+              "measuredAt": "2026-09-02",
+              "heightCm": 158.5,
+              "weightKg": 47.0,
+              "systolic": 112,
+              "diastolic": 68,
+              "restingPulse": 78,
+              "recordedBy": "clinician",
+              "note": null,
+              "fixtureExpected": {
+                "growth": "CDC 2000 LMS centiles computed by Monitor's server; compare with Monitor's own verified vectors",
+                "pulse": "NHANES NHSR No. 41 bracket comparison computed by Monitor's server; descriptive only",
+                "bloodPressure": "AAP 2017 table values are permission-gated (aap-2017-bp: blocked_permission) and are not loaded. No acceptance criterion depends on an AAP-derived value. The fixture asserts only inputs, provenance and that no unapproved classification is shown"
+              }
+            }
+          ]
+        }
+      ],
+      "exceptions": [
+        "Previous clinician loses access at relationship end",
+        "Different teacher = different rater series",
+        "Return after long gap reconciles without loss"
+      ],
+      "notClinicalEvidence": true
+    }
+  ]
+}

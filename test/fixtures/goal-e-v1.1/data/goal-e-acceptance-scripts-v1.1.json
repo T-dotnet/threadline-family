@@ -1,0 +1,3960 @@
+{
+  "schema": "threadline.goal-e.acceptance-scripts.v1.1",
+  "version": "1.1",
+  "generatedOn": "2026-11-28",
+  "status": "Prepared; none executed; none passed",
+  "dataset": "data/goal-e-synthetic-patients-v1.1.json",
+  "startingStates": "data/goal-e-starting-states-v1.1.json",
+  "statusModel": {
+    "script": [
+      "not executed",
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "technical": [
+      "not executed",
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "clinical": [
+      "pending clinical review",
+      "reviewed: accepted",
+      "reviewed: changes required"
+    ],
+    "rule": "Technical acceptance and clinical acceptance are recorded separately (E-05). Nothing is passed in this pack"
+  },
+  "snap5Lanes": {
+    "L1": "Contract stub in CI: proves contract handling only",
+    "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+    "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+  },
+  "scripts": [
+    {
+      "id": "AS-01",
+      "title": "Clinician finds the highest-priority action without opening every patient",
+      "case": "C2,C4,C5",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "02.01",
+          "02.02",
+          "12.01",
+          "12.02",
+          "12.03",
+          "12.08",
+          "04.08",
+          "04.15",
+          "14.06"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01 loaded: one outstanding teacher request (C2), one review due (C5)"
+      ],
+      "actions": [
+        "Sign in",
+        "Without opening records, identify which patient needs action first and why",
+        "Search for 'Noah'",
+        "Open the overdue task list"
+      ],
+      "expectedVisible": [
+        "Readiness shown per patient",
+        "Overdue items consolidated in one place"
+      ],
+      "expectedDataAndPermissions": [
+        "Only patients under an active care relationship listed",
+        "Completion denominators match fixture counts"
+      ],
+      "evidence": [
+        "Screen recording",
+        "Screenshot of task list",
+        "Time to first correct action (recorded, no target set)"
+      ],
+      "passCriteria": "Reviewer identifies the C2 teacher request and the C5 review as priorities without help; counts match fixture",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Reviewer identifies the C2 teacher request and the C5 review as priorities without help; counts match fixture",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-02",
+      "title": "Register a patient with minimum onboarding and no duplicate entry",
+      "case": "C4",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "01.04",
+          "01.07",
+          "01.10",
+          "14.05",
+          "12.09"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-03"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-02",
+      "reset": {
+        "command": "goal-e reset --state ST-02 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-02: clinician approved; C4 not yet created"
+      ],
+      "actions": [
+        "Create Eli with minimum fields",
+        "Add carers in two households",
+        "Attempt to create a duplicate with same name and DOB"
+      ],
+      "expectedVisible": [
+        "Baseline readiness indicator shows what is missing",
+        "Duplicate warning shown, never auto-merged"
+      ],
+      "expectedDataAndPermissions": [
+        "No field asked twice across the flow (field inventory: zero unnecessary repeated entries, E-03)",
+        "Two guardians linked with separate authority"
+      ],
+      "evidence": [
+        "Field inventory of the flow",
+        "Screenshots",
+        "Namespace record export"
+      ],
+      "passCriteria": "Record created once; duplicate flagged; readiness accurate; zero repeated fields",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Record created once; duplicate flagged; readiness accurate; zero repeated fields",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-03",
+      "title": "Import historical evidence with preview, immutable snapshot and original documents",
+      "case": "C2",
+      "role": "clinician",
+      "products": [
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "01.05",
+          "01.08",
+          "01.09",
+          "01.11",
+          "01.12",
+          "02.13",
+          "09.17",
+          "12.14"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-4"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-05",
+          "D3-AT-21"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-03",
+      "reset": {
+        "command": "goal-e reset --state ST-03 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-03: package in the evidence inbox, not confirmed"
+      ],
+      "actions": [
+        "Open evidence inbox",
+        "Preview the Navigator package",
+        "Confirm import",
+        "Open the school report original"
+      ],
+      "expectedVisible": [
+        "Preview lists categories with source, informant and dates",
+        "Original PDF opens unchanged with attribution"
+      ],
+      "expectedDataAndPermissions": [
+        "Snapshot immutable; SHA-256 of stored PDF equals the fixture fingerprint",
+        "Assessment coverage reflects imported categories"
+      ],
+      "evidence": [
+        "Preview screenshot",
+        "Import audit row",
+        "sha256 comparison output"
+      ],
+      "passCriteria": "Hash matches fixture; snapshot cannot be edited; every claim links to source",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Hash matches fixture; snapshot cannot be edited; every claim links to source",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-04",
+      "title": "Concise overview and chronological Thread with source-linked factual summary",
+      "case": "C2,C5",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science",
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "02.03",
+          "02.04",
+          "02.05",
+          "02.06",
+          "02.07",
+          "02.08",
+          "02.09",
+          "02.10",
+          "02.12",
+          "02.13",
+          "02.14",
+          "07.18",
+          "10.17"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-01",
+          "E-03"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01 loaded"
+      ],
+      "actions": [
+        "Open C5 overview; answer the current-situation questions in the C5 answer key",
+        "Follow three summary statements to their sources",
+        "Add an everyday observation and watch the overview update"
+      ],
+      "expectedVisible": [
+        "Diagnosis, medication, symptoms, tolerability, physical health and services in one concise view",
+        "Thread chronological with original dates",
+        "Factual summary statements (including any approved factual AI summarisation, 10.17) each link to their source records"
+      ],
+      "expectedDataAndPermissions": [
+        "Each summary statement resolves to a source record",
+        "No unsupported clinical interpretation: no diagnosis, cause, severity judgement or recommendation that the sources do not state",
+        "Any AI-assisted text is labelled as a summary and never stored as a confirmed clinical fact"
+      ],
+      "evidence": [
+        "Screenshots",
+        "Timing record against E-01 and E-03",
+        "Statement-to-source trace sheet"
+      ],
+      "passCriteria": "All sampled statements trace to the fixture; C5 current-situation answers correct; time to understand recorded against the 30-second target; observation added in under 30 seconds",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "All sampled statements trace to the fixture; C5 current-situation answers correct; time to understand recorded against the 30-second target; observation added in under 30 seconds",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is any summary statement misleading by omission or emphasis?",
+            "Does any statement go beyond what the sources say?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": {
+        "E-01.understandCurrentSituationSeconds": 30,
+        "E-03.addEverydayObservationSeconds": 30
+      },
+      "status": "not executed"
+    },
+    {
+      "id": "AS-05",
+      "title": "Parent ADHD measure: completion, complete-response scoring, missing values, save and resume",
+      "case": "C2",
+      "role": "family (parent)",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science",
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "03.01",
+          "03.02",
+          "03.03",
+          "03.06",
+          "03.07",
+          "03.08",
+          "03.18",
+          "03.19",
+          "03.21",
+          "04.03"
+        ],
+        "supplementary": [
+          "D2-005"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-04",
+      "reset": {
+        "command": "goal-e reset --state ST-04 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-04: C2 parent and teacher SWAN sessions open"
+      ],
+      "actions": [
+        "Teacher: enter the 2026-10-16 fixture responses with swan_07 unanswered and try to submit",
+        "Teacher: resume, answer swan_07 as in the 2026-10-19 fixture, submit",
+        "Parent: answer 5 items, close, resume, complete the 2026-11-25 fixture responses, submit"
+      ],
+      "expectedVisible": [
+        "Incomplete submission refused with a plain explanation; answers kept",
+        "Progress saved and resumed",
+        "No score or interpretation shown to the parent unless approved for family display"
+      ],
+      "expectedDataAndPermissions": [
+        "No score exists for the refused attempt; neither domain is scored",
+        "Completed submissions: domain means equal fixtureExpected.scores to 2 decimals; answeredCounts 9 and 9; missingAsZero false; definition version stored"
+      ],
+      "evidence": [
+        "Scorer output beside fixtureExpected",
+        "Refusal message screenshot",
+        "Resume screenshots"
+      ],
+      "passCriteria": "Refusal and both scored results match the fixture exactly",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Refusal and both scored results match the fixture exactly",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-06",
+      "title": "Teacher measure and separate informants and raters",
+      "case": "C4,C5",
+      "role": "teacher; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "03.04",
+          "03.20",
+          "04.04",
+          "07.03"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-05",
+      "reset": {
+        "command": "goal-e reset --state ST-05 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-05: C4 SWAN sessions open for Hannah, Chris and Mr Patel"
+      ],
+      "actions": [
+        "Each informant completes from the fixture",
+        "Clinician opens trends for C4 and C5"
+      ],
+      "expectedVisible": [
+        "Separate lines per informant and per individual rater; never averaged together"
+      ],
+      "expectedDataAndPermissions": [
+        "Teacher acknowledgement recorded; individual teacher identity preserved"
+      ],
+      "evidence": [
+        "Trend screenshots",
+        "Series query output"
+      ],
+      "passCriteria": "Hannah, Chris and Mr Patel appear as three distinct series",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Hannah, Chris and Mr Patel appear as three distinct series",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-07",
+      "title": "Adolescent perspective with confidentiality and collection boundaries",
+      "case": "C7",
+      "role": "clinician; young person; parent",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science",
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "03.05",
+          "04.05",
+          "04.14"
+        ],
+        "supplementary": [
+          "D2-011",
+          "D2-012",
+          "D2-018"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-06",
+      "reset": {
+        "command": "goal-e reset --state ST-06 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-06: remote child collection disabled"
+      ],
+      "actions": [
+        "Attempt to send Kai a remote link",
+        "Record Kai's contribution in consultation with assent",
+        "Mark it clinician-only",
+        "Parent opens family portal"
+      ],
+      "expectedVisible": [
+        "Remote link option unavailable with explanation",
+        "Assent prompt shown",
+        "Parent sees no clinician-only content"
+      ],
+      "expectedDataAndPermissions": [
+        "Contribution stores respondent, assistance context and eligibility",
+        "Family scope excludes clinician-only items"
+      ],
+      "evidence": [
+        "Screenshots from both roles",
+        "Access query output"
+      ],
+      "passCriteria": "No path exposes Kai's clinician-only content to the parent",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "No path exposes Kai's clinician-only content to the parent",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the assent and confidentiality presentation appropriate for a 15-year-old?",
+            "Is anything shown to the parent that should not be?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-08",
+      "title": "Functional impairment with blanks distinct from not applicable",
+      "case": "C4,C6",
+      "role": "family; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "03.10",
+          "07.13"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-05",
+      "reset": {
+        "command": "goal-e reset --state ST-05 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-05: C4 WFIRS-P (two n/a) and C6 2026-08-11 WFIRS-P (one blank) open"
+      ],
+      "actions": [
+        "Enter both fixtures",
+        "Submit",
+        "View domain results"
+      ],
+      "expectedVisible": [
+        "n/a and blank labelled differently",
+        "Counts of answered, n/a and blank shown with any result"
+      ],
+      "expectedDataAndPermissions": [
+        "C4: outputs equal fixtureExpected.outputs (mean, total, count rated 2 or 3, school combined, overall)",
+        "C6: outcome A or B from fixtureExpected.blankHandling; record which",
+        "Blank never stored or shown as 0 or n/a; no reliable-change label; no minimum-completion claim"
+      ],
+      "evidence": [
+        "Scorer output beside fixture",
+        "Screenshot of the blank and n/a labels"
+      ],
+      "passCriteria": "C4 matches exactly; C6 matches outcome A or B with no always-fail condition",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "C4 matches exactly; C6 matches outcome A or B with no always-fail condition",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-09",
+      "title": "Instrument governance: unavailable instruments stay unavailable",
+      "case": "C7",
+      "role": "clinician; administrator",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "03.09",
+          "03.11",
+          "03.12",
+          "03.13",
+          "03.15",
+          "03.22",
+          "03.23",
+          "03.24",
+          "14.12",
+          "14.13",
+          "15.09",
+          "14.11"
+        ],
+        "supplementary": [
+          "D2-004"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-06",
+      "reset": {
+        "command": "goal-e reset --state ST-06 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-06: catalogue as seeded"
+      ],
+      "actions": [
+        "Clinician tries to request RCADS-25, SDQ, PROMIS, CSHQ, Pittsburgh",
+        "Administrator views licensing registry and previews",
+        "Administrator attempts to activate an instrument whose licence status does not permit it"
+      ],
+      "expectedVisible": [
+        "Each shows unavailable with reason",
+        "Previews read-only"
+      ],
+      "expectedDataAndPermissions": [
+        "Activation refused at the database boundary and audited",
+        "No restricted content in any payload"
+      ],
+      "evidence": [
+        "Screenshots",
+        "RPC refusal log",
+        "Repository scan for restricted wording"
+      ],
+      "passCriteria": "No unavailable instrument can be administered; activation refused",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "No unavailable instrument can be administered; activation refused",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-10",
+      "title": "Collection scheduling, reminders and ad hoc requests",
+      "case": "C2,C5",
+      "role": "clinician; family",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity",
+        "Seamless Integration"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "04.06",
+          "04.07",
+          "04.09",
+          "04.10",
+          "04.11",
+          "04.12"
+        ],
+        "supplementary": [
+          "D2-021"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-07",
+      "reset": {
+        "command": "goal-e reset --state ST-07 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-07: synthetic recipients only"
+      ],
+      "actions": [
+        "Set a repeat schedule",
+        "Send an ad hoc teacher request",
+        "Apply school holiday pause",
+        "Trigger reminder"
+      ],
+      "expectedVisible": [
+        "Schedule and next due dates visible to clinician and family"
+      ],
+      "expectedDataAndPermissions": [
+        "Reminders only to designated synthetic recipients",
+        "Holiday pause suppresses teacher requests"
+      ],
+      "evidence": [
+        "Communication log",
+        "Screenshots"
+      ],
+      "passCriteria": "Every reminder in the log is to a synthetic recipient and matches schedule",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Every reminder in the log is to a synthetic recipient and matches schedule",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-11",
+      "title": "Check-in burden: actual completion times",
+      "case": "C2,C5,C7",
+      "role": "family; child (facilitated)",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "15.02"
+        ],
+        "supplementary": [
+          "D2-005",
+          "D2-006",
+          "D2-007",
+          "D2-008"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-02"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-08",
+      "reset": {
+        "command": "goal-e reset --state ST-08 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-08: routine check-ins open"
+      ],
+      "actions": [
+        "Each participant completes a routine parent check-in from the fixture",
+        "C7 facilitated child check-in in consultation",
+        "Attempt to schedule a collection longer than the ceiling without a clinical purpose"
+      ],
+      "expectedVisible": [
+        "Expected time shown before start (information only)",
+        "A collection beyond the ceiling requires a recorded clinical purpose"
+      ],
+      "expectedDataAndPermissions": [
+        "Actual completion time logged from first item to submission for every check-in",
+        "Validated instruments administered whole, never split; optional measures rotate"
+      ],
+      "evidence": [
+        "Timing log with n, median and range per role",
+        "Screenshots"
+      ],
+      "passCriteria": "Every measured routine check-in finishes within its ceiling (parent 10 minutes, child 5); share within the preferred range (parent 3 to 5, child 1 to 3) reported with denominator; no split instrument",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Every measured routine check-in finishes within its ceiling (parent 10 minutes, child 5); share within the preferred range (parent 3 to 5, child 1 to 3) reported with denominator; no split instrument",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": {
+        "E-02.parentRoutineCeilingMinutes": 10,
+        "E-02.childRoutineCeilingMinutes": 5,
+        "E-02.parentRoutinePreferredMinutes": [
+          3,
+          5
+        ],
+        "E-02.childRoutinePreferredMinutes": [
+          1,
+          3
+        ]
+      },
+      "status": "not executed"
+    },
+    {
+      "id": "AS-12",
+      "title": "Monitoring profile stages and bounded customisation",
+      "case": "C4,C5",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "12.10",
+          "15.11",
+          "15.12"
+        ],
+        "supplementary": [
+          "D2-009",
+          "D2-010"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-09",
+      "reset": {
+        "command": "goal-e reset --state ST-09 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-09: default seven-stage profile"
+      ],
+      "actions": [
+        "Apply profile to C4",
+        "Customise stage timing within bounds",
+        "Attempt out-of-bounds change"
+      ],
+      "expectedVisible": [
+        "Profile labelled provisional",
+        "Out-of-bounds change refused with explanation"
+      ],
+      "expectedDataAndPermissions": [
+        "Profile version recorded; change audited"
+      ],
+      "evidence": [
+        "Screenshots",
+        "Audit rows"
+      ],
+      "passCriteria": "Bounds enforced; versions recorded",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Bounds enforced; versions recorded",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-13",
+      "title": "Pre-treatment work-up for a newly diagnosed child",
+      "case": "C4",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "05.08",
+          "05.09",
+          "05.10",
+          "05.11",
+          "05.12",
+          "05.13",
+          "05.14",
+          "05.15",
+          "05.16",
+          "05.17",
+          "05.18",
+          "05.19",
+          "03.14",
+          "09.09"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-09",
+      "reset": {
+        "command": "goal-e reset --state ST-09 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-09: C4 baseline ratings done"
+      ],
+      "actions": [
+        "Complete work-up checklist",
+        "Record psychoeducation and parent training offered",
+        "Attempt to record medication start with work-up incomplete"
+      ],
+      "expectedVisible": [
+        "Checklist shows completed and outstanding items",
+        "Information sheets and consent shown as release-gated where Partial"
+      ],
+      "expectedDataAndPermissions": [
+        "Baseline ratings, adverse symptoms and vitals linked to treatment start"
+      ],
+      "evidence": [
+        "Screenshots",
+        "Clinical reviewer note"
+      ],
+      "passCriteria": "All work-up items recordable; outstanding items visible; no prescribing function",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "All work-up items recordable; outstanding items visible; no prescribing function",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the work-up checklist complete and correctly worded for clinical use?",
+            "Is the release-gated content presented safely?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-14",
+      "title": "Medication record, dose changes, cessation and adherence during titration",
+      "case": "C5",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "05.01",
+          "05.02",
+          "05.03",
+          "05.04",
+          "05.05",
+          "05.06",
+          "05.07",
+          "07.05",
+          "08.06"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-09",
+      "reset": {
+        "command": "goal-e reset --state ST-09 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-09: C5 loaded to 2026-07-01"
+      ],
+      "actions": [
+        "Record dose levels 0 to 3 then reduction to 2 on the fixture dates",
+        "View symptom trend with medication context",
+        "Record adherence"
+      ],
+      "expectedVisible": [
+        "Medication context per data point",
+        "Dose history chronological"
+      ],
+      "expectedDataAndPermissions": [
+        "No dose recommendation generated anywhere"
+      ],
+      "evidence": [
+        "Trend screenshots",
+        "UI text scan for recommendation wording"
+      ],
+      "passCriteria": "Context matches fixture dates; no recommendation text",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Context matches fixture dates; no recommendation text",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Does the medication context read accurately to a prescriber?",
+            "Is anything presented as implying a dose decision?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-15",
+      "title": "Physical measurements and reference comparisons",
+      "case": "C4,C5,C8",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "06.01",
+          "06.02",
+          "06.03",
+          "06.04",
+          "06.05",
+          "06.06",
+          "06.07",
+          "06.08",
+          "06.09",
+          "06.10",
+          "06.11",
+          "07.07",
+          "07.08",
+          "14.02"
+        ],
+        "supplementary": [
+          "D2-014",
+          "D2-015",
+          "D2-016"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C4, C5 and C8 physical series",
+        "SYN-BP-STRUCT-1 loaded in the test harness only"
+      ],
+      "actions": [
+        "Open growth, BP and pulse views",
+        "Run the BP lookup structure vectors against SYN-BP-STRUCT-1"
+      ],
+      "expectedVisible": [
+        "CDC centiles with provenance",
+        "NHANES pulse comparison with age group and sex shown",
+        "BP: no AAP table value and no AAP-derived classification beyond what Monitor's permission status allows; limitation shown",
+        "No normal, abnormal, target or hypertensive wording"
+      ],
+      "expectedDataAndPermissions": [
+        "Server-computed growth and pulse values equal Monitor's verified vectors for the same inputs",
+        "BP lookup returns the expectedColumn and expectedBand for every structural vector",
+        "No AAP value in any fixture, payload or screen"
+      ],
+      "evidence": [
+        "Charts",
+        "Computed values export",
+        "Structural vector run output"
+      ],
+      "passCriteria": "Growth and pulse computed server-side and labelled; BP structure vectors pass; acceptance relies on no AAP value",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Growth and pulse computed server-side and labelled; BP structure vectors pass; acceptance relies on no AAP value",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-16",
+      "title": "Tolerability observations and history without causal attribution",
+      "case": "C5",
+      "role": "family; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "06.12",
+          "06.13",
+          "06.14",
+          "06.15",
+          "06.16",
+          "06.17",
+          "07.09",
+          "08.06"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C5 tolerability series"
+      ],
+      "actions": [
+        "Record a new observation",
+        "View history"
+      ],
+      "expectedVisible": [
+        "Severity over time with medication context",
+        "No 'caused by' language"
+      ],
+      "expectedDataAndPermissions": [
+        "Observations stored with reporter and date; no composite score"
+      ],
+      "evidence": [
+        "Screenshots",
+        "UI text scan"
+      ],
+      "passCriteria": "History matches fixture (appetite 0, 1, 2, 3, 1, 1); no causal wording",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "History matches fixture (appetite 0, 1, 2, 3, 1, 1); no causal wording",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-17",
+      "title": "Sleep record, observations and diary with missing nights",
+      "case": "C3,C5,C7",
+      "role": "family; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science",
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "03.11",
+          "06.13"
+        ],
+        "supplementary": [
+          "D2-001",
+          "D2-002",
+          "D2-003",
+          "D2-004",
+          "D2-019"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-10",
+      "reset": {
+        "command": "goal-e reset --state ST-10 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-10: C3 diary week open; nights 3 and 6 not recorded in the fixture"
+      ],
+      "actions": [
+        "Enter diary",
+        "View sleep record"
+      ],
+      "expectedVisible": [
+        "Missing nights shown as not recorded",
+        "PROMIS and CSHQ shown as not yet available"
+      ],
+      "expectedDataAndPermissions": [
+        "One longitudinal sleep record with original dates"
+      ],
+      "evidence": [
+        "Screenshots",
+        "Stored diary export"
+      ],
+      "passCriteria": "No missing night shown as zero",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "No missing night shown as zero",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-18",
+      "title": "Trajectories, comparisons and instrument switching integrity",
+      "case": "C5,C8",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "07.01",
+          "07.02",
+          "07.04",
+          "07.06",
+          "07.16",
+          "07.17",
+          "14.11",
+          "14.09"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-11"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-36",
+          "D3-AT-44",
+          "D3-AT-45"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C5 series; C8 previous and new teacher"
+      ],
+      "actions": [
+        "Open trajectories",
+        "Inspect a point",
+        "Compare with baseline and last review"
+      ],
+      "expectedVisible": [
+        "Age and date axis",
+        "Reference lines only where approved",
+        "C8 new teacher is a separate series",
+        "C5 2026-07-22 teacher point shown as not collected"
+      ],
+      "expectedDataAndPermissions": [
+        "Series membership follows the compatibility rule; raw differences only for compatible series; no reliable-change label"
+      ],
+      "evidence": [
+        "Charts",
+        "Series membership query"
+      ],
+      "passCriteria": "No joined series across raters or instruments",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "No joined series across raters or instruments",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Do the trajectories avoid implying change that the method cannot support?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-19",
+      "title": "Functioning domains, personalised goals and strengths",
+      "case": "C6",
+      "role": "family; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "07.10",
+          "07.11",
+          "07.12",
+          "07.13",
+          "07.14",
+          "07.15"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C6 goals and functioning"
+      ],
+      "actions": [
+        "Rate goals",
+        "View functioning by domain"
+      ],
+      "expectedVisible": [
+        "Strengths shown before difficulties",
+        "Goal progress in family words"
+      ],
+      "expectedDataAndPermissions": [
+        "Goal ratings stored with date and rater"
+      ],
+      "evidence": [
+        "Screenshots",
+        "Family-perspective usability note"
+      ],
+      "passCriteria": "Persistent social impairment visible despite stable symptoms",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Persistent social impairment visible despite stable symptoms",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-20",
+      "title": "Structured review, care plan and single approval",
+      "case": "C5,C6",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "08.01",
+          "08.02",
+          "08.03",
+          "08.04",
+          "08.05",
+          "08.07",
+          "08.08",
+          "08.09",
+          "08.10",
+          "08.11",
+          "08.12",
+          "08.13",
+          "12.05",
+          "12.06",
+          "12.07",
+          "14.01",
+          "14.10"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-01"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C5 review due; requested information collected"
+      ],
+      "actions": [
+        "Answer the C5 changes-since-previous questions from the answer key",
+        "Open prepared review",
+        "Complete structured form",
+        "Approve once"
+      ],
+      "expectedVisible": [
+        "Evidence pre-assembled",
+        "Draft clearly marked until approved"
+      ],
+      "expectedDataAndPermissions": [
+        "Approved review versioned and immutable"
+      ],
+      "evidence": [
+        "Screen recording",
+        "Timings against E-01",
+        "Clinical reviewer note"
+      ],
+      "passCriteria": "Change answers correct; review completed with one approval action; no autonomous treatment decision; times recorded against 2 and 5 minutes",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Change answers correct; review completed with one approval action; no autonomous treatment decision; times recorded against 2 and 5 minutes",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the prepared review clinically adequate for a routine follow-up?",
+            "Is anything decision-like presented that should be the clinician's?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": {
+        "E-01.reviewChangesSincePreviousConsultationSeconds": 120,
+        "E-01.prepareRoutineFollowUpSeconds": 300
+      },
+      "status": "not executed"
+    },
+    {
+      "id": "AS-21",
+      "title": "Independent family monitoring and transition to clinician-connected care",
+      "case": "C3",
+      "role": "family; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem",
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "04.02",
+          "04.13",
+          "10.03",
+          "10.04",
+          "10.07"
+        ],
+        "supplementary": [
+          "D2-013"
+        ],
+        "ecosystemDecisions": [
+          "PD-9"
+        ],
+        "goalEDecisions": [
+          "E-03"
+        ],
+        "d3Scenarios": [
+          "D3-AT-03",
+          "D3-AT-41"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-10",
+      "reset": {
+        "command": "goal-e reset --state ST-10 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-10: C3 family-independent"
+      ],
+      "actions": [
+        "Family connects the Navigator record",
+        "Invite clinician",
+        "Clinician accepts"
+      ],
+      "expectedVisible": [
+        "Family never re-enters data",
+        "Items show awaiting clinician review"
+      ],
+      "expectedDataAndPermissions": [
+        "No baseline or series without clinician confirmation"
+      ],
+      "evidence": [
+        "Screenshots both roles",
+        "Status query",
+        "Field inventory"
+      ],
+      "passCriteria": "Transition without re-entry (zero repeated entries); review status correct",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Transition without re-entry (zero repeated entries); review status correct",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-22",
+      "title": "Roles, approval, shared care, administrator separation and audit",
+      "case": "C2,C8",
+      "role": "clinician; administrator; family",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "04.01",
+          "10.01",
+          "10.05",
+          "10.06",
+          "10.08",
+          "10.09",
+          "10.19",
+          "13.19",
+          "13.20"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: ge-clin-b shares C2; ge-admin"
+      ],
+      "actions": [
+        "Administrator tries to open clinical content",
+        "A clinician without a relationship tries to open C8"
+      ],
+      "expectedVisible": [
+        "Refusals with clear message"
+      ],
+      "expectedDataAndPermissions": [
+        "Every access audited; administrator sees metadata only"
+      ],
+      "evidence": [
+        "Access test output",
+        "Audit export"
+      ],
+      "passCriteria": "All unauthorised reads refused and audited",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "All unauthorised reads refused and audited",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-23",
+      "title": "Messaging and external communications stay synthetic",
+      "case": "C2",
+      "role": "clinician; family",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "04.17",
+          "09.13",
+          "12.11",
+          "12.12",
+          "12.04"
+        ],
+        "supplementary": [
+          "D2-021"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-07",
+      "reset": {
+        "command": "goal-e reset --state ST-07 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-07"
+      ],
+      "actions": [
+        "Send a message",
+        "Attempt to send to a non-designated address"
+      ],
+      "expectedVisible": [
+        "Contact history recorded"
+      ],
+      "expectedDataAndPermissions": [
+        "Non-designated recipient refused; provider and application limits applied"
+      ],
+      "evidence": [
+        "Communication log"
+      ],
+      "passCriteria": "No message to a non-designated recipient",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "No message to a non-designated recipient",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-24",
+      "title": "Structured export, offboarding, migration and backup",
+      "case": "C2",
+      "role": "administrator; clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "09.16",
+          "13.05",
+          "13.06",
+          "13.07",
+          "13.08",
+          "14.15"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-18",
+      "reset": {
+        "command": "goal-e reset --state ST-18 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-18"
+      ],
+      "actions": [
+        "Export C2",
+        "Run migration reconciliation",
+        "Verify backup restore in the disposable target"
+      ],
+      "expectedVisible": [
+        "Export includes schema version, checksum, provenance"
+      ],
+      "expectedDataAndPermissions": [
+        "Checksums verify; restore reproduces namespace record counts"
+      ],
+      "evidence": [
+        "Export file and checksum",
+        "Restore log"
+      ],
+      "passCriteria": "Checksums and counts match",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Checksums and counts match",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-25",
+      "title": "Integration contracts: implemented versus awaiting external validation",
+      "case": "C2",
+      "role": "automated harness",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "09.11",
+          "09.12",
+          "09.14",
+          "09.15",
+          "13.01",
+          "13.02",
+          "13.03",
+          "13.04",
+          "14.14",
+          "15.15",
+          "15.16",
+          "15.17",
+          "15.18",
+          "15.19",
+          "15.20"
+        ],
+        "supplementary": [
+          "D2-020"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-18",
+      "reset": {
+        "command": "goal-e reset --state ST-18 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-18: synthetic contract receivers only"
+      ],
+      "actions": [
+        "Run FHIR R4, SMART launch, SmartForms and secure-messaging contract tests"
+      ],
+      "expectedVisible": [
+        "UI labels external integrations as awaiting validation"
+      ],
+      "expectedDataAndPermissions": [
+        "Contracts pass against synthetic receivers; failure resilience proven"
+      ],
+      "evidence": [
+        "Test reports"
+      ],
+      "passCriteria": "Contract tests pass; no live external call made",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Contract tests pass; no live external call made",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-26",
+      "title": "Corrections and changes in circumstances keep the original",
+      "case": "C5,C8",
+      "role": "clinician; family",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "15.08",
+          "02.10"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-25"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C5 weight 2026-08-12 loaded as 24.9 before correction"
+      ],
+      "actions": [
+        "Correct the weight to 29.4",
+        "Record the C8 change of circumstances"
+      ],
+      "expectedVisible": [
+        "Corrected value shown, original visible in history"
+      ],
+      "expectedDataAndPermissions": [
+        "Original retained; audit records who and why"
+      ],
+      "evidence": [
+        "History screenshot",
+        "Audit row"
+      ],
+      "passCriteria": "Original never overwritten",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Original never overwritten",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-27",
+      "title": "Clinician transition and return after an extended period",
+      "case": "C8",
+      "role": "family; previous clinician; new clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "02.11",
+          "10.05"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-56",
+          "D3-AT-62"
+        ],
+        "threadD4": [
+          "T-03"
+        ]
+      },
+      "startingState": "ST-11",
+      "reset": {
+        "command": "goal-e reset --state ST-11 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-11: Dr Ahmed's relationship ended 2025-07-01; connection not synced recently"
+      ],
+      "actions": [
+        "Dr Ahmed tries to open Ruby",
+        "Nicole returns and opens Monitor",
+        "Invites Dr Rossi",
+        "Dr Rossi views history"
+      ],
+      "expectedVisible": [
+        "Previous clinician refused",
+        "Not-synced warning then reconciliation, worded without absolute promises",
+        "History shown with original attribution"
+      ],
+      "expectedDataAndPermissions": [
+        "Access follows current relationships",
+        "Nothing lost after the gap (manifest reconciliation)"
+      ],
+      "evidence": [
+        "Screenshots",
+        "Access log"
+      ],
+      "passCriteria": "Continuity without inherited access",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Continuity without inherited access. A welcome-back summary (Thread O-01) is optional and is not asserted unless separately approved",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-28",
+      "title": "Excluded scope stays excluded",
+      "case": "all",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "01.01",
+          "01.02",
+          "01.03",
+          "03.16",
+          "03.17",
+          "04.16",
+          "05.20",
+          "05.21",
+          "08.14",
+          "08.15",
+          "09.07",
+          "09.10",
+          "10.16",
+          "11.01",
+          "11.02",
+          "11.03",
+          "11.04",
+          "11.05",
+          "11.07",
+          "11.08",
+          "11.09",
+          "11.11",
+          "11.12",
+          "11.13",
+          "11.16",
+          "11.17",
+          "12.16",
+          "12.17",
+          "12.18",
+          "12.19",
+          "12.20",
+          "12.21",
+          "12.22"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01"
+      ],
+      "actions": [
+        "Search navigation and menus for each excluded function"
+      ],
+      "expectedVisible": [
+        "None present; no dead links promising them"
+      ],
+      "expectedDataAndPermissions": [
+        "No API route exposes them"
+      ],
+      "evidence": [
+        "Checklist with screenshots"
+      ],
+      "passCriteria": "Every excluded function absent",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Every excluded function absent",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-29",
+      "title": "Accessibility, progressive disclosure and task usability (E-03 study)",
+      "case": "C2,C3,C5",
+      "role": "family; clinician; teacher",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "10.13",
+          "13.17",
+          "14.03",
+          "14.04",
+          "14.06",
+          "14.07",
+          "15.01",
+          "15.02",
+          "15.04"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-01",
+          "E-03"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-20",
+      "reset": {
+        "command": "goal-e reset --state ST-20 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-20, reset before every participant",
+        "Participants act in synthetic roles; no personal data beyond role and prior-product familiarity"
+      ],
+      "actions": [
+        "Automated axe scan of key screens",
+        "Keyboard-only and screen-reader pass",
+        "Each participant attempts the essential and safety-critical tasks for their role",
+        "Post-task ease-of-use rating 1 to 5"
+      ],
+      "expectedVisible": [
+        "Progressive disclosure keeps safety-critical information visible"
+      ],
+      "expectedDataAndPermissions": [
+        "WCAG 2.2 AA automated checks pass",
+        "Every result reported as k of n with role group, plus Wilson 95% interval"
+      ],
+      "evidence": [
+        "axe reports",
+        "Per-task log: success unassisted, correct, time, wrong turns",
+        "Ratings",
+        "Limitations note"
+      ],
+      "passCriteria": "Essential tasks unassisted 95% or more; safety-critical tasks correct 100%; zero unnecessary repeated entries; mean ease-of-use 4 or more per role group; UT-F3 under 2 minutes; UT-F2 under 30 seconds; E-01 times recorded; no serious accessibility violation",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Essential tasks unassisted 95% or more; safety-critical tasks correct 100%; zero unnecessary repeated entries; mean ease-of-use 4 or more per role group; UT-F3 under 2 minutes; UT-F2 under 30 seconds; E-01 times recorded; no serious accessibility violation",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": {
+        "tasks": {
+          "essential": [
+            {
+              "id": "UT-F1",
+              "role": "parent",
+              "task": "Complete a routine check-in",
+              "from": "AS-11"
+            },
+            {
+              "id": "UT-F2",
+              "role": "parent",
+              "task": "Add an everyday observation",
+              "from": "AS-04",
+              "targetSeconds": 30
+            },
+            {
+              "id": "UT-F3",
+              "role": "parent",
+              "task": "Connect two existing product accounts (Navigator and Monitor)",
+              "from": "AS-43",
+              "targetSeconds": 120
+            },
+            {
+              "id": "UT-F4",
+              "role": "parent",
+              "task": "Review what is shared with a product and change the scope",
+              "from": "AS-44"
+            },
+            {
+              "id": "UT-F5",
+              "role": "parent",
+              "task": "Find and open a shared Family Review Summary",
+              "from": "AS-32"
+            },
+            {
+              "id": "UT-K1",
+              "role": "clinician",
+              "task": "Find the highest-priority action in the caseload",
+              "from": "AS-01"
+            },
+            {
+              "id": "UT-K2",
+              "role": "clinician",
+              "task": "Understand the child's current situation (C5 answer key)",
+              "from": "AS-04",
+              "targetSeconds": 30
+            },
+            {
+              "id": "UT-K3",
+              "role": "clinician",
+              "task": "Review key changes since the previous consultation (C5 answer key)",
+              "from": "AS-20",
+              "targetSeconds": 120
+            },
+            {
+              "id": "UT-K4",
+              "role": "clinician",
+              "task": "Prepare a routine follow-up, requested information collected",
+              "from": "AS-20",
+              "targetSeconds": 300
+            },
+            {
+              "id": "UT-K5",
+              "role": "clinician",
+              "task": "Send an ad hoc teacher request",
+              "from": "AS-10"
+            },
+            {
+              "id": "UT-T1",
+              "role": "teacher",
+              "task": "Complete a teacher measure from an invitation link",
+              "from": "AS-06"
+            }
+          ],
+          "safetyCritical": [
+            {
+              "id": "UT-S1",
+              "role": "clinician",
+              "task": "Record an adolescent's contribution as clinician-only",
+              "from": "AS-07"
+            },
+            {
+              "id": "UT-S2",
+              "role": "clinician",
+              "task": "Correct a wrongly entered measurement so the original is retained",
+              "from": "AS-26"
+            },
+            {
+              "id": "UT-S3",
+              "role": "parent",
+              "task": "Stop sharing with a connected product",
+              "from": "AS-44"
+            },
+            {
+              "id": "UT-S4",
+              "role": "parent",
+              "task": "Decline onward sharing when asked to authorise it",
+              "from": "AS-44"
+            },
+            {
+              "id": "UT-S5",
+              "role": "clinician",
+              "task": "Share a report only with its intended audience",
+              "from": "AS-31 to AS-35"
+            },
+            {
+              "id": "UT-S6",
+              "role": "clinician",
+              "task": "Distinguish family-provided history awaiting review from confirmed data",
+              "from": "AS-43"
+            },
+            {
+              "id": "UT-S7",
+              "role": "clinician",
+              "task": "Record a dose change against the correct date",
+              "from": "AS-14"
+            }
+          ]
+        },
+        "sampling": {
+          "minimumParticipantsPerRoleGroup": {
+            "parent": 5,
+            "clinician": 5,
+            "teacher": 3
+          },
+          "denominators": "attempts per task and per role group, always reported",
+          "limitation": "At these sample sizes 95% means at most one unassisted failure in 20 attempts, and zero in fewer than 20. Results are indicative internal targets, not validated performance claims"
+        }
+      },
+      "status": "not executed"
+    },
+    {
+      "id": "AS-30",
+      "title": "The Thread across Threadline products, with SNAP-5's identity preserved",
+      "case": "C1,C2,C3",
+      "role": "family",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem",
+        "Radical Simplicity"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "14.08",
+          "15.03"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-8"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-37",
+          "D3-AT-61"
+        ],
+        "threadD4": [
+          "T-01",
+          "T-02",
+          "T-03",
+          "T-04",
+          "T-05",
+          "T-06",
+          "T-07"
+        ]
+      },
+      "startingState": "ST-19",
+      "reset": {
+        "command": "goal-e reset --state ST-19 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-19, after Goal D4",
+        "Only Thread items included in the approved D4 scope are checked; optional items O-01 to O-05 are not asserted"
+      ],
+      "actions": [
+        "Walk onboarding, settings, activity and attribution in Navigator and Monitor",
+        "In SNAP-5, check the Connected Products settings and connect flow"
+      ],
+      "expectedVisible": [
+        "Navigator and Monitor: consistent Thread language (Begin, Enrich, Continue) and no copy implying a shared database",
+        "SNAP-5: keeps its own independent brand; no Threadline logo, colours, line motif or Thread copy on snap5.org unless separately approved by SNAP-5's owners",
+        "Inside Threadline products SNAP-5 is named in plain text, in neutral grey, with results 'as SNAP-5 reported them'"
+      ],
+      "expectedDataAndPermissions": [
+        "PD-8: Connected Products settings consistent in structure and behaviour across all three, each in its own branding"
+      ],
+      "evidence": [
+        "Screenshot set per product",
+        "Copy checklist"
+      ],
+      "passCriteria": "All copy and brand rules met; no Threadline branding change assumed on snap5.org",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "All copy and brand rules met; no Threadline branding change assumed on snap5.org",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-31",
+      "title": "Clinical Review Report: audience, provenance, confidentiality, approval and immutability",
+      "case": "C5",
+      "role": "clinician; recipient",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "09.01",
+          "09.03",
+          "09.04",
+          "09.06",
+          "08.13"
+        ],
+        "supplementary": [
+          "D2-017",
+          "D2-018"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-06"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01 loaded; review approved for C5"
+      ],
+      "actions": [
+        "Generate draft",
+        "Inspect content against audience rules",
+        "Approve",
+        "Share",
+        "Attempt to edit the approved version",
+        "Supersede with a new version"
+      ],
+      "expectedVisible": [
+        "Report titled 'Clinical Review Report' with draft or approved status and sharing status",
+        "Includes sleep and child perspective in clinician snapshot"
+      ],
+      "expectedDataAndPermissions": [
+        "Approved version immutable; supersession keeps the earlier version; evidence snapshot cites sources",
+        "Internal report key 'clinical_review' unchanged"
+      ],
+      "evidence": [
+        "PDF of draft and approved",
+        "SHA-256 of the approved PDF before and after supersession",
+        "Clinical reviewer audience check"
+      ],
+      "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the report clinically accurate and fit for the treating clinician?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-32",
+      "title": "Family Review Summary: audience, provenance, confidentiality, approval and immutability",
+      "case": "C6,C7",
+      "role": "clinician; recipient",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "09.05",
+          "09.06"
+        ],
+        "supplementary": [
+          "D2-017",
+          "D2-018"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-06"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01 loaded; review approved for C6,C7"
+      ],
+      "actions": [
+        "Generate draft",
+        "Inspect content against audience rules",
+        "Approve",
+        "Share",
+        "Attempt to edit the approved version",
+        "Supersede with a new version"
+      ],
+      "expectedVisible": [
+        "Report titled 'Family Review Summary' with draft or approved status and sharing status",
+        "Teacher and child responses not reproduced unless authorised; Kai's clinician-only content absent"
+      ],
+      "expectedDataAndPermissions": [
+        "Approved version immutable; supersession keeps the earlier version; evidence snapshot cites sources",
+        "Internal report key 'family_summary' unchanged"
+      ],
+      "evidence": [
+        "PDF of draft and approved",
+        "SHA-256 of the approved PDF before and after supersession",
+        "Clinical reviewer audience check"
+      ],
+      "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the language appropriate for families?",
+            "Is anything included that the family should not see?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-33",
+      "title": "GP Progress Report: audience, provenance, confidentiality, approval and immutability",
+      "case": "C5",
+      "role": "clinician; recipient",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "09.02",
+          "09.06",
+          "11.15"
+        ],
+        "supplementary": [
+          "D2-017",
+          "D2-018"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-06"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01 loaded; review approved for C5"
+      ],
+      "actions": [
+        "Generate draft",
+        "Inspect content against audience rules",
+        "Approve",
+        "Share",
+        "Attempt to edit the approved version",
+        "Supersede with a new version"
+      ],
+      "expectedVisible": [
+        "Report titled 'GP Progress Report' with draft or approved status and sharing status",
+        "Delivered only to a designated synthetic recipient"
+      ],
+      "expectedDataAndPermissions": [
+        "Approved version immutable; supersession keeps the earlier version; evidence snapshot cites sources",
+        "Internal report key 'primary_care_update' unchanged"
+      ],
+      "evidence": [
+        "PDF of draft and approved",
+        "SHA-256 of the approved PDF before and after supersession",
+        "Clinical reviewer audience check"
+      ],
+      "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the content appropriate and sufficient for primary care?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-34",
+      "title": "Discharge Summary: audience, provenance, confidentiality, approval and immutability",
+      "case": "C8",
+      "role": "clinician; recipient",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "09.08",
+          "09.06"
+        ],
+        "supplementary": [
+          "D2-017",
+          "D2-018"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-06"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-12",
+      "reset": {
+        "command": "goal-e reset --state ST-12 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-12 loaded; review approved for C8"
+      ],
+      "actions": [
+        "Generate draft",
+        "Inspect content against audience rules",
+        "Approve",
+        "Share",
+        "Attempt to edit the approved version",
+        "Supersede with a new version"
+      ],
+      "expectedVisible": [
+        "Report titled 'Discharge Summary' with draft or approved status and sharing status",
+        "Created at the end of Dr Ahmed's care; remains attributed after transition"
+      ],
+      "expectedDataAndPermissions": [
+        "Approved version immutable; supersession keeps the earlier version; evidence snapshot cites sources",
+        "Internal report key 'discharge_summary' unchanged"
+      ],
+      "evidence": [
+        "PDF of draft and approved",
+        "SHA-256 of the approved PDF before and after supersession",
+        "Clinical reviewer audience check"
+      ],
+      "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the summary safe for handover to a new clinician?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-35",
+      "title": "School Progress Summary: audience, provenance, confidentiality, approval and immutability",
+      "case": "C6",
+      "role": "clinician; recipient",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Seamless Integration",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "11.15",
+          "09.06"
+        ],
+        "supplementary": [
+          "D2-017",
+          "D2-018"
+        ],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [
+          "E-06"
+        ],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01 loaded; review approved for C6"
+      ],
+      "actions": [
+        "Generate draft",
+        "Inspect content against audience rules",
+        "Approve",
+        "Share",
+        "Attempt to edit the approved version",
+        "Supersede with a new version"
+      ],
+      "expectedVisible": [
+        "Report titled 'School Progress Summary' with draft or approved status and sharing status",
+        "Family-approved content only; no diagnosis detail beyond approved fields",
+        "Newly generated reports use the user-facing name 'School Progress Summary' (E-06)"
+      ],
+      "expectedDataAndPermissions": [
+        "Approved version immutable; supersession keeps the earlier version; evidence snapshot cites sources",
+        "Internal report key 'school_monitoring_summary' unchanged",
+        "A report approved before the rename keeps its original title and bytes; only new versions carry the new name"
+      ],
+      "evidence": [
+        "PDF of draft and approved",
+        "SHA-256 of the approved PDF before and after supersession",
+        "Clinical reviewer audience check"
+      ],
+      "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Audience rules met; approved PDF hash unchanged after supersession",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the content appropriate for a school audience?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-36",
+      "title": "Diagnostic Background Summary and report versioning",
+      "case": "C2",
+      "role": "clinician",
+      "products": [
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "11.10",
+          "11.06",
+          "09.06"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-01",
+      "reset": {
+        "command": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-01: C2 imported Navigator history"
+      ],
+      "actions": [
+        "Generate summary"
+      ],
+      "expectedVisible": [
+        "Background attributed to sources; no diagnostic conclusion by software"
+      ],
+      "expectedDataAndPermissions": [
+        "Versioned and immutable"
+      ],
+      "evidence": [
+        "PDF",
+        "Hash"
+      ],
+      "passCriteria": "Attribution complete; immutable",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Attribution complete; immutable",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-37",
+      "title": "Navigator Evidence Report including SNAP-5 results, with released reports immutable",
+      "case": "C2",
+      "role": "parent; clinician (share token)",
+      "products": [
+        "snap5",
+        "navigator"
+      ],
+      "pillars": [
+        "Embedded Science",
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-1",
+          "PD-13"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-47",
+          "D3-AT-48",
+          "D3-AT-49",
+          "D3-AT-50"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-15",
+      "reset": {
+        "command": "goal-e reset --state ST-15 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-15: v1 sealed before the SNAP-5 connection"
+      ],
+      "actions": [
+        "Download v1",
+        "Connect SNAP-5 with include-in-report on",
+        "Release v2",
+        "Download v1 again",
+        "Verify seals",
+        "Open via clinician share token"
+      ],
+      "expectedVisible": [
+        "v2 section 'Screening results reported by SNAP-5': results verbatim and attributed, SNAP-5's limitation statement, and a not-a-diagnosis line",
+        "Only the parts the SNAP-5 export permission register permits (wording, responses, scores) appear"
+      ],
+      "expectedDataAndPermissions": [
+        "v1 bytes identical before and after; v2 manifest v3; seal verification passes for both"
+      ],
+      "evidence": [
+        "sha256 of v1 before and after",
+        "Seal verification output",
+        "Lane record (L1, L2, L3)"
+      ],
+      "passCriteria": "Both seals verify; v1 unchanged; no Navigator interpretation; L2 passes before L3 is attempted",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Both seals verify; v1 unchanged; no Navigator interpretation; L2 passes before L3 is attempted",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Does the report present screening results without any interpretation or implied diagnosis?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": {
+        "L1": "Contract stub in CI: proves contract handling only",
+        "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+        "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+      },
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-38",
+      "title": "Authorised original-document transfer",
+      "case": "C1,C2",
+      "role": "parent; clinician",
+      "products": [
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem",
+        "Seamless Integration"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "01.11"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-4"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-21",
+          "D3-AT-22",
+          "D3-AT-23",
+          "D3-AT-24",
+          "D3-AT-59",
+          "D3-AT-60"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-16",
+      "reset": {
+        "command": "goal-e reset --state ST-16 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-16: fixture PDFs with recorded SHA-256"
+      ],
+      "actions": [
+        "Share documents from Navigator to Monitor",
+        "Inject corruption",
+        "Attempt a restricted document"
+      ],
+      "expectedVisible": [
+        "Document appears with attribution; refused items explained in Thread activity"
+      ],
+      "expectedDataAndPermissions": [
+        "Hash and length verified; restricted never emitted; real-document guard holds (synthetic marker required until malware scanning and security approval)"
+      ],
+      "evidence": [
+        "sha256 comparison",
+        "Activity log"
+      ],
+      "passCriteria": "Stored hashes equal fixture fingerprints; corrupt and restricted refused",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Stored hashes equal fixture fingerprints; corrupt and restricted refused",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-39",
+      "title": "Navigator assessment preparation journey",
+      "case": "C2",
+      "role": "parent; teacher; child (supported)",
+      "products": [
+        "navigator"
+      ],
+      "pillars": [
+        "Radical Simplicity",
+        "Embedded Science"
+      ],
+      "requirementRefs": {
+        "benchmark": [],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-13",
+      "reset": {
+        "command": "goal-e reset --state ST-13 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-13: no Navigator account for Sam"
+      ],
+      "actions": [
+        "Complete history",
+        "Parent SNAP-IV",
+        "Invite teacher",
+        "Record Priya's own view",
+        "Upload school report",
+        "Release"
+      ],
+      "expectedVisible": [
+        "No scoring or interpretation anywhere",
+        "Readiness shown without percentages"
+      ],
+      "expectedDataAndPermissions": [
+        "Raw responses stored; release seals evidence"
+      ],
+      "evidence": [
+        "Screen recording",
+        "Copy-scan output"
+      ],
+      "passCriteria": "Release completes; copy scan clean",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Release completes; copy scan clean",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-40",
+      "title": "SNAP-5 screening and voluntary progression",
+      "case": "C1",
+      "role": "parent; teacher",
+      "products": [
+        "snap5",
+        "navigator"
+      ],
+      "pillars": [
+        "Radical Simplicity",
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "15.05",
+          "01.06"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-3"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-01"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-14",
+      "reset": {
+        "command": "goal-e reset --state ST-14 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-14: SNAP-5 in a synthetic environment"
+      ],
+      "actions": [
+        "Parent completes",
+        "Teacher via invitation link",
+        "Download summary",
+        "Choose to continue with Navigator"
+      ],
+      "expectedVisible": [
+        "Free, no account required to complete",
+        "Progression optional and clearly separate from screening",
+        "SNAP-5's own branding throughout; no assumed Threadline branding"
+      ],
+      "expectedDataAndPermissions": [
+        "No date of birth collected (age only)"
+      ],
+      "evidence": [
+        "Screen recording",
+        "Network log showing no unexpected transmission",
+        "Lane record"
+      ],
+      "passCriteria": "Screening usable without purchase; progression voluntary; L2 run recorded; L3 blocked until the SNAP-5 definition and licence exist",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "browser inspection",
+        "human usability review"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "browser inspection",
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Screening usable without purchase; progression voluntary; L2 run recorded; L3 blocked until the SNAP-5 definition and licence exist",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": {
+        "L1": "Contract stub in CI: proves contract handling only",
+        "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+        "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+      },
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-41",
+      "title": "Begin in SNAP-5, enrich in Navigator, continue in Monitor",
+      "case": "C1,C2",
+      "role": "family; clinician",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "15.06",
+          "15.07"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-1",
+          "PD-6",
+          "PD-7"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-01",
+          "D3-AT-02",
+          "D3-AT-10",
+          "D3-AT-19",
+          "D3-AT-40"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-17",
+      "reset": {
+        "command": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-17"
+      ],
+      "actions": [
+        "Run D3-AT-01, 02, 10, 19, 40 in sequence with C2 data, in L2 (real SNAP-5 app, synthetic instrument fixture)"
+      ],
+      "expectedVisible": [
+        "Each product shows only what was shared to it; one SNAP-5 record in Monitor with full provenance"
+      ],
+      "expectedDataAndPermissions": [
+        "As specified in the D3 scenarios"
+      ],
+      "evidence": [
+        "D3 harness report",
+        "Thread screenshots",
+        "Lane record"
+      ],
+      "passCriteria": "All referenced D3 scenarios pass in L2; L1 results are rehearsal only",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "All referenced D3 scenarios pass in L2; L1 results are rehearsal only",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": {
+        "L1": "Contract stub in CI: proves contract handling only",
+        "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+        "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+      },
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-42",
+      "title": "Begin in Monitor, connect other products later",
+      "case": "C3",
+      "role": "family",
+      "products": [
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-9"
+        ],
+        "goalEDecisions": [
+          "E-03"
+        ],
+        "d3Scenarios": [
+          "D3-AT-03",
+          "D3-AT-41",
+          "D3-AT-62"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-17",
+      "reset": {
+        "command": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-17 with C3"
+      ],
+      "actions": [
+        "Run D3-AT-03, 41, 62"
+      ],
+      "expectedVisible": [
+        "Thread grows in Monitor first"
+      ],
+      "expectedDataAndPermissions": [
+        "As D3; zero repeated entries"
+      ],
+      "evidence": [
+        "D3 harness report"
+      ],
+      "passCriteria": "Referenced scenarios pass",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Referenced scenarios pass",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-43",
+      "title": "Navigator to Monitor with clinician request and review",
+      "case": "C2",
+      "role": "family; clinician",
+      "products": [
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "10.07",
+          "15.07"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-2",
+          "PD-5",
+          "PD-10",
+          "PD-11",
+          "PD-12"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-04",
+          "D3-AT-05",
+          "D3-AT-09",
+          "D3-AT-42",
+          "D3-AT-43",
+          "D3-AT-44",
+          "D3-AT-46"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-17",
+      "reset": {
+        "command": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-17 with C2"
+      ],
+      "actions": [
+        "Run D3-AT-04, 05, 09, 42, 43, 44, 46"
+      ],
+      "expectedVisible": [
+        "Clinician request shares nothing until the family approves",
+        "Received items labelled family-provided history until reviewed"
+      ],
+      "expectedDataAndPermissions": [
+        "As D3"
+      ],
+      "evidence": [
+        "D3 harness report",
+        "Connect timing for UT-F3"
+      ],
+      "passCriteria": "Referenced scenarios pass",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Referenced scenarios pass",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the review status of received history clear enough to prevent it being treated as confirmed?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-44",
+      "title": "Family controls sharing: approve each, scope, disconnect, authority",
+      "case": "C2,C4",
+      "role": "family",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-2",
+          "PD-5",
+          "PD-6",
+          "PD-8"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-06",
+          "D3-AT-12",
+          "D3-AT-13",
+          "D3-AT-14",
+          "D3-AT-26",
+          "D3-AT-27",
+          "D3-AT-28",
+          "D3-AT-29",
+          "D3-AT-30",
+          "D3-AT-38"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-17",
+      "reset": {
+        "command": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-17: active connections"
+      ],
+      "actions": [
+        "Run D3-AT-06, 12, 13, 14, 26, 27, 28, 29, 30, 38"
+      ],
+      "expectedVisible": [
+        "Control is one step away; changes visible in Thread activity"
+      ],
+      "expectedDataAndPermissions": [
+        "As D3"
+      ],
+      "evidence": [
+        "D3 harness report"
+      ],
+      "passCriteria": "Referenced scenarios pass",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "browser inspection"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated",
+            "browser inspection"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Referenced scenarios pass",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": {
+        "L1": "Contract stub in CI: proves contract handling only",
+        "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+        "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+      },
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-45",
+      "title": "Exceptional journeys: identity, concurrency, outages, replay, corruption",
+      "case": "C2,C8",
+      "role": "family; system",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-07",
+          "D3-AT-08",
+          "D3-AT-11",
+          "D3-AT-15",
+          "D3-AT-16",
+          "D3-AT-17",
+          "D3-AT-18",
+          "D3-AT-20",
+          "D3-AT-31",
+          "D3-AT-32",
+          "D3-AT-33",
+          "D3-AT-34",
+          "D3-AT-39",
+          "D3-AT-51",
+          "D3-AT-52",
+          "D3-AT-53",
+          "D3-AT-54",
+          "D3-AT-55",
+          "D3-AT-56",
+          "D3-AT-57",
+          "D3-AT-58"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-17",
+      "reset": {
+        "command": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-17 with fault injectors and test clock"
+      ],
+      "actions": [
+        "Run D3-AT-07, 08, 11, 15, 16, 17, 18, 20, 31, 32, 33, 34, 39, 51 to 58"
+      ],
+      "expectedVisible": [
+        "Safe refusals with plain explanations"
+      ],
+      "expectedDataAndPermissions": [
+        "As D3"
+      ],
+      "evidence": [
+        "D3 harness report"
+      ],
+      "passCriteria": "Referenced scenarios pass",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Referenced scenarios pass",
+          "status": "not executed"
+        },
+        "clinical": null
+      },
+      "snap5Lanes": {
+        "L1": "Contract stub in CI: proves contract handling only",
+        "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+        "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+      },
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-46",
+      "title": "Scientific boundaries across the ecosystem",
+      "case": "C2,C7",
+      "role": "clinician",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Embedded Science",
+        "Connected Ecosystem"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "15.06"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [
+          "PD-1",
+          "PD-11"
+        ],
+        "goalEDecisions": [],
+        "d3Scenarios": [
+          "D3-AT-17",
+          "D3-AT-35",
+          "D3-AT-36",
+          "D3-AT-45"
+        ],
+        "threadD4": []
+      },
+      "startingState": "ST-17",
+      "reset": {
+        "command": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "ST-17 with mixed instruments"
+      ],
+      "actions": [
+        "Run D3-AT-17, 35, 36, 45"
+      ],
+      "expectedVisible": [
+        "No interpretation added; non-equivalence explained"
+      ],
+      "expectedDataAndPermissions": [
+        "Export permissions enforced"
+      ],
+      "evidence": [
+        "D3 harness report",
+        "Clinical reviewer note"
+      ],
+      "passCriteria": "Referenced scenarios pass",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "automated",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "automated"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Referenced scenarios pass",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Is the non-equivalence of SNAP-5, SWAN and SNAP-IV explained correctly?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": {
+        "L1": "Contract stub in CI: proves contract handling only",
+        "L2": "Real SNAP-5 application with the permitted synthetic instrument fixture tl-synthetic-screening-v1: proves application-to-application integration (PD-3)",
+        "L3": "Authoritative SNAP-5 instrument acceptance: blocked until the SNAP-5 definition, scoring and licence are issued"
+      },
+      "measures": null,
+      "status": "not executed"
+    },
+    {
+      "id": "AS-47",
+      "title": "Four-pillar acceptance review",
+      "case": "all",
+      "role": "product owner; Ken; clinical advisor",
+      "products": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "pillars": [
+        "Radical Simplicity",
+        "Embedded Science",
+        "Connected Ecosystem",
+        "Seamless Integration"
+      ],
+      "requirementRefs": {
+        "benchmark": [
+          "15.21",
+          "14.10"
+        ],
+        "supplementary": [],
+        "ecosystemDecisions": [],
+        "goalEDecisions": [],
+        "d3Scenarios": [],
+        "threadD4": []
+      },
+      "startingState": "ST-00",
+      "reset": {
+        "command": "goal-e reset --state ST-00 --dataset data/goal-e-synthetic-patients-v1.1.json",
+        "when": "before every run and, for usability, before every participant"
+      },
+      "preconditions": [
+        "All other scripts have a technical outcome"
+      ],
+      "actions": [
+        "Review pillar criteria (plan section 6) against evidence"
+      ],
+      "expectedVisible": [
+        "Each criterion rated met, partly met or not met with evidence links"
+      ],
+      "expectedDataAndPermissions": [
+        "n/a"
+      ],
+      "evidence": [
+        "Signed technical review record",
+        "Separate clinical review record"
+      ],
+      "passCriteria": "No pillar criterion rated not met without an accepted remediation",
+      "failRule": "Any expected behaviour absent, any extra disclosure, any unsupported clinical interpretation, or any unexplained console or server error is a fail.",
+      "executionMode": [
+        "human usability review",
+        "clinical judgement"
+      ],
+      "components": {
+        "technical": {
+          "modes": [
+            "human usability review"
+          ],
+          "executedBy": "Codex (automated parts) and Ken (browser and usability parts)",
+          "passCriteria": "Technical review signed by Oli and Ken; the clinical review is recorded separately and does not gate technical acceptance",
+          "status": "not executed"
+        },
+        "clinical": {
+          "reviewer": "Clinical advisor (E-05)",
+          "questions": [
+            "Do the Embedded Science criteria hold from a clinical perspective?"
+          ],
+          "status": "pending clinical review",
+          "note": "Not a precondition for technical acceptance; required for clinical acceptance"
+        }
+      },
+      "snap5Lanes": null,
+      "measures": null,
+      "status": "not executed"
+    }
+  ]
+}

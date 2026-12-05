@@ -1,0 +1,43 @@
+.family-measurements-picture { margin-bottom: var(--family-space-64px); }
+.family-measurements-results > [data-ui="section"] { border-top: 0; }
+.family-measurements-results > [data-ui="section"] > [data-ui="section-header"] { padding-top: 0; }
+@media (max-width: 767px) {
+  .family-measurements-picture { margin-bottom: var(--family-space-40px); }
+}
+
+/* A shared reading order keeps each latest score attached to its reporter and date. */
+.family-score-summary { padding-bottom: var(--family-space-4px); }
+[data-ui="disclosure"] > summary.family-score-summary::after,
+[data-ui="disclosure"][open] > summary.family-score-summary::after { top: var(--family-space-12px); }
+.family-score-summary h3 { line-height: 1.4; text-wrap: balance; }
+.family-score-caption { display: block; margin-top: var(--family-space-8px); font-size: var(--family-text-12px); line-height: 1.5; font-weight: 400; color: var(--color-text-secondary); }
+.family-score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: var(--family-space-16px); margin-top: var(--family-space-12px); padding: var(--family-space-16px); border: 1px solid var(--family-border); border-radius: var(--family-radius-12px); background: var(--family-surface-default); }
+.family-score-person { display: grid; min-width: 0; align-content: start; gap: var(--family-space-4px); text-align: start; }
+.family-score-person-label { font-size: var(--family-text-13px); line-height: 1.5; font-weight: 500; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.family-score-value { font-size: var(--family-text-24px); line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-heading); }
+.family-score-date { font-size: var(--family-text-12px); line-height: 1.5; font-weight: 400; color: var(--color-text-secondary); }
+@media (max-width: 479px) {
+  .family-score-summary { padding-right: var(--family-space-24px); }
+  .family-score-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); gap: var(--family-space-8px); padding: var(--family-space-12px); }
+  .family-score-value { font-size: var(--family-text-22px); }
+}
+
+.family-chart-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--family-space-8px) var(--family-space-16px); margin-top: var(--family-space-24px); }
+.family-chart-toolbar-title { font-size: var(--family-text-14px); line-height: 1.5; font-weight: 500; color: var(--color-heading); }
+.family-chart-toolbar-hint { font-size: var(--family-text-12px); line-height: 1.5; font-weight: 400; color: var(--color-text-secondary); }
+.family-chart-people { display: flex; flex-wrap: wrap; gap: var(--family-space-8px); margin-top: var(--family-space-12px); }
+.family-chart-person { justify-content: flex-start; min-height: var(--family-control-height); padding-inline: var(--family-space-16px); gap: var(--family-space-8px); border: 1px solid var(--family-border); border-radius: var(--family-radius-12px); font-size: var(--family-text-13px); line-height: 1.5; font-weight: 500; background: var(--family-surface-default); }
+.family-chart-person[aria-pressed="true"] { background: var(--family-surface-accent); color: var(--color-heading); }
+.family-chart-person[aria-pressed="false"] { color: var(--color-text-secondary); }
+.family-chart-plot { margin-top: var(--family-space-16px); padding-block: var(--family-space-16px) var(--family-space-8px); border-radius: var(--family-radius-12px); background: var(--family-surface-default); box-shadow: inset 0 0 0 1px var(--family-border); }
+.family-chart-plot svg { font-family: inherit; }
+.family-chart-plot svg text { font-size: var(--family-text-13px); }
+[data-ui="disclosure"].family-chart-source > summary { font-size: var(--family-text-13px); line-height: 1.5; font-weight: 500; color: var(--color-text-secondary); }
+.family-chart-source table { font-variant-numeric: tabular-nums; }
+
+.family-measurement-group > summary.family-score-summary { padding-right: 0; }
+.family-measurement-group > summary.family-score-summary h3 { padding-right: var(--family-space-32px); }
+
+.treatment-dot-trigger { position: absolute; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; transform: translate(-50%, -50%); background: transparent; }
+.treatment-dot-trigger:hover { background: color-mix(in srgb, var(--color-primary) 10%, transparent); }
+.treatment-dot-tooltip { z-index: 70; padding: var(--family-space-16px, 1rem); border: 1px solid var(--family-border, var(--color-divider)); border-radius: var(--family-radius-12px, .75rem); background: var(--color-surface); box-shadow: 0 4px 16px color-mix(in srgb, var(--color-heading) 12%, transparent); line-height: 1.5; }

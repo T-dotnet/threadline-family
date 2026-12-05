@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "./ui/theme.css";
+@import "./ui/tokens.css";
+@import "./family.css";
+@import "./family-questionnaires.css";
+@import "./family-components.css";
+@import "./ui/family/masters.css";
+@import "./family-doclocker.css";
+
+:root {
+  --page-max-width: 80rem;
+  --page-gutter: 1rem;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-workspace-bg);
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; min-height: 100vh; }
+main, fieldset { min-width: 0; }
+legend { max-width: 100%; }
+.rounded-feature { border-radius: var(--radius-feature); }
+.threadline-feature-corner { border-radius: 0 24px 0 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Brand display type leads the page; section titles keep the work surface quiet. */
+:where(h1, h2, h3).font-serif {
+  font-weight: 300;
+  letter-spacing: var(--tracking-heading);
+}
+main h2.font-serif {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+:where(button, input, select, textarea).rounded-xl,
+.app-topbar-navigation a,
+.app-account-trigger {
+  border-radius: var(--radius-control);
+}
+:where(input, select, textarea) {
+  accent-color: var(--color-primary);
+}
+:where(time, table) { font-variant-numeric: tabular-nums; }
+:where(a) { text-underline-offset: 0.2em; }
+html { scrollbar-color: var(--color-field) var(--color-workspace-bg); }
+
+/* Shared content rhythm. Control, dialog and menu surfaces are defined in src/ui. */
+.divider-row { min-width: 0; border-top: 1px solid var(--color-divider); padding-block: 1rem; }
+/* Accordion labels share Story's record-title role; metadata keeps its own role. */
+[data-ui="disclosure"] > summary,
+[data-ui="disclosure-row"] [data-ui="disclosure-label"] {
+  font-family: var(--font-sans);
+  font-size: var(--text-record-title);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+[data-ui="disclosure"] > summary { position: relative; min-height: 2.75rem; padding-right: 1.75rem; align-content: center; cursor: pointer; list-style: none; }
+[data-ui="disclosure"] > summary:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-control); }
+[data-ui="disclosure"] > summary::-webkit-details-marker { display: none; }
+[data-ui="disclosure"] > summary::after { content: ""; position: absolute; right: 0.375rem; top: calc(50% - 0.375rem); width: 0.5rem; height: 0.5rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+[data-ui="disclosure"][open] > summary::after { top: calc(50% - 0.125rem); transform: rotate(225deg); }
+.modal-footer { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.modal-footer .form-actions { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-action); margin: 0; padding: 0; }
+.modal-footer .form-actions > fieldset { display: contents; }
+.modal-footer .form-actions :where(button) { flex-shrink: 0; }
+::selection { background: var(--color-primary-light); color: var(--color-heading); }
+:where(input, textarea) { caret-color: var(--color-heading); }
+
+.thread-line { display: block; width: 100%; overflow: visible; }
+.thread-line-strip { height: 3.375rem; }
+.thread-line-hero { height: 6rem; }
+.thread-line-mark { width: 3.5rem; height: 1.75rem; flex: none; }
+.thread-knot-new { animation: thread-knot-draw 420ms ease-out both; transform-box: fill-box; transform-origin: center; }
+
+@keyframes thread-knot-draw {
+  from { opacity: 0; transform: scale(0.25); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread-knot-new { animation: none; }
+}
+
+.page-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.app-topbar-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  min-height: 5rem;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-block: 0.75rem;
+  padding-inline: var(--page-gutter);
+}
+
+.app-topbar-brand { width: 9rem; }
+.app-topbar-navigation { min-width: 0; }
+.app-account-name { max-width: 10rem; }
+.app-account-trigger::-webkit-details-marker { display: none; }
+.app-account-trigger:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.side-menu-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+}
+.side-menu-sidebar, .side-menu-content { min-width: 0; }
+.side-menu-content > [data-ui="page-header"],
+.side-menu-content > [data-ui="section"] > [data-ui="page-header"] { padding-bottom: 2rem; }
+.side-menu-content > [data-ui="feedback"] { margin-bottom: 1.5rem; }
+.side-menu-content :is(h1, h2):focus { outline: none; }
+main .side-menu-content [data-ui="page-header"] h2.font-serif { font-family: var(--font-serif); font-weight: 300; }
+.side-menu-navigation nav { gap: 0.25rem; border: 0; }
+.side-menu-navigation nav a { border: 0; border-left: 2px solid transparent; border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+.side-menu-navigation nav a[aria-current="page"] { border-left-color: var(--color-primary); background: var(--color-primary-light); color: var(--color-heading); }
+
+@media (min-width: 768px) {
+  :root { --page-gutter: 2rem; }
+  .side-menu-layout { grid-template-columns: 13.5rem minmax(0, 1fr); gap: 3rem; }
+  .side-menu-sidebar { position: sticky; top: 8.5rem; }
+  .side-menu-content { max-width: 56rem; }
+}
+
+@media (max-width: 960px) {
+  .app-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    padding-block: 0.75rem 0.5rem;
+  }
+  .app-topbar-brand { width: 8rem; }
+  .app-topbar-account { grid-column: 2; grid-row: 1; }
+  .app-topbar-navigation { grid-column: 1 / -1; grid-row: 2; }
+  .app-account-name, .app-account-chevron { display: none; }
+  .app-account-trigger { width: 2.75rem; justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  .app-topbar-inner { column-gap: 0.5rem; }
+  .app-topbar-brand { width: 6.5rem; }
+  .app-topbar-account { gap: 0.5rem; }
+  .app-topbar-navigation a { flex: 1; gap: 0.375rem; padding-inline: 0.5rem; }
+}
+
+/* Family work and care context flow independently on wide screens. */
+.family-overview-layout {
+  display: grid;
+  grid-template-areas: "tasks" "support";
+  gap: 2.5rem;
+  align-items: start;
+}
+.family-overview-tasks { grid-area: tasks; }
+.family-overview-support { grid-area: support; }
+.family-story-layout { display: grid; align-items: start; gap: 2.5rem; }
+.family-home #family-content :is(h2, h3):focus { outline: none; }
+.family-home [data-ui="side-menu-layout"] .side-menu-content { max-width: none; }
+
+/* The same section tabs become bottom navigation on a small screen. */
+.family-home { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+.family-bottom-navigation {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+.family-bottom-navigation :is([role="tablist"], [data-ui="section-navigation"] > nav) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.65fr) minmax(0, 1.6fr) minmax(0, 1.3fr);
+  gap: 0.25rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  border-bottom: 0;
+}
+.family-bottom-navigation :is([role="tab"], a) { min-height: 3rem; justify-content: center; padding-inline: 0.25rem; font-size: 0.75rem; gap: 0.375rem; }
+.family-bottom-navigation :is([role="tab"], a) > span:first-child { white-space: nowrap; }
+.family-bottom-navigation a[aria-current="page"] { background: var(--color-primary-light); }
+@media (min-width: 768px) {
+  .family-home { padding-bottom: 2rem; }
+  .family-bottom-navigation { position: static; border-top: 0; background: transparent; padding: 0; }
+  .family-bottom-navigation :is([role="tablist"], [data-ui="section-navigation"] > nav) { display: flex; max-width: none; margin-inline: 0; gap: 0.5rem; border-bottom: 1px solid var(--color-divider); }
+  .family-bottom-navigation :is([role="tab"], a) { min-height: 2.75rem; padding-inline: 1rem; font-size: 0.875rem; }
+  .family-bottom-navigation a[aria-current="page"] { background: transparent; }
+}
+@media (min-width: 1024px) {
+  .family-overview-layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+    grid-template-areas: "tasks support";
+    column-gap: 2.5rem;
+  }
+  .family-overview-support { border-left: 1px solid var(--color-divider); padding-left: 2rem; }
+  .family-story-layout { grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr); column-gap: 2.5rem; }
+  .family-story-support { border-left: 1px solid var(--color-divider); padding-left: 2rem; }
+  .family-story-support > section { border-top: 0; padding-top: 0; }
+}
+
+@media (max-height: 600px) {
+  .threadline-modal > header { padding-block: 0.75rem; }
+}

@@ -1,0 +1,524 @@
+{
+  "schema": "threadline.goal-e.starting-states.v1.1",
+  "version": "1.1",
+  "namespace": "goal-e-v1.1",
+  "commonResetProcedure": [
+    "Refuse to run unless every target is a synthetic, non-production environment (never a hosted demonstrator, never Navigator's prod-linked project)",
+    "Fingerprint Monitor's historically frozen demonstrator records read-only (canonical export, SHA-256)",
+    "Delete only records whose external ID starts with 'goal-e-v1.1:' in each app in scope",
+    "Verify the dataset file SHA-256 against MANIFEST.json, then load each case's timeline up to its cut-off through the products' own APIs or RPCs so server-side scoring and audit run",
+    "Open the listed sessions without responses",
+    "Set the test clock",
+    "Run the loader self-check (E-F02) and attach its report",
+    "Compute the state fingerprint (canonical namespace export without generated IDs or timestamps); the first reset records the baseline, every later reset must match it",
+    "Re-fingerprint the frozen records; any difference from step 2 is a severity 1 defect and stops the run"
+  ],
+  "states": {
+    "ST-00": {
+      "title": "Clean synthetic environment",
+      "clock": "2026-11-28",
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "cases": {},
+      "accounts": [
+        "ge-admin"
+      ],
+      "openSessions": [],
+      "resetCommand": "goal-e reset --state ST-00 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-01": {
+      "title": "Monitor caseload",
+      "clock": "2026-11-26",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-11-25",
+        "C4": "2026-09-29",
+        "C5": "2026-10-21",
+        "C6": "2026-11-10",
+        "C7": "2026-08-04",
+        "C8": "2026-09-02"
+      },
+      "notes": "C5 weight for 2026-08-12 is loaded as originally entered (24.9) with the correction left unapplied, so AS-26 can apply it",
+      "accounts": [
+        "ge-clin-lin (C2, C4, C5, C6)",
+        "ge-clin-rossi (C8)",
+        "ge-clin-b (shares C2)",
+        "ge-clin-ahmed (relationship to C8 ended 2025-07-01)",
+        "ge-admin",
+        "family accounts per case"
+      ],
+      "openSessions": [
+        "C2 teacher request 2026-11-25 (outstanding)",
+        "C5 review due 2026-10-21"
+      ],
+      "resetCommand": "goal-e reset --state ST-01 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-02": {
+      "title": "C4 before registration",
+      "clock": "2026-09-15",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {},
+      "accounts": [
+        "ge-clin-lin"
+      ],
+      "openSessions": [],
+      "resetCommand": "goal-e reset --state ST-02 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-03": {
+      "title": "C2 released in Navigator, connected, not yet imported",
+      "clock": "2026-08-27",
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-08-27"
+      },
+      "accounts": [
+        "ge-parent-sam",
+        "ge-clin-lin (approved, request accepted)"
+      ],
+      "openSessions": [
+        "Monitor evidence inbox holds the Navigator package, not confirmed"
+      ],
+      "resetCommand": "goal-e reset --state ST-03 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-04": {
+      "title": "C2 follow-up collection open",
+      "clock": "2026-10-16",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-10-14"
+      },
+      "accounts": [
+        "ge-parent-sam",
+        "ge-teacher-okafor",
+        "ge-clin-lin"
+      ],
+      "openSessions": [
+        "C2 teacher SWAN (fixture 2026-10-16 then 2026-10-19)",
+        "C2 parent SWAN (fixture 2026-11-25; advance clock to 2026-11-25)"
+      ],
+      "resetCommand": "goal-e reset --state ST-04 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-05": {
+      "title": "Multi-rater and functioning collection open",
+      "clock": "2026-09-16",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C4": "2026-09-15",
+        "C6": "2026-05-12"
+      },
+      "accounts": [
+        "ge-parent-hannah",
+        "ge-parent-chris",
+        "ge-teacher-patel",
+        "ge-parent-ben",
+        "ge-clin-lin"
+      ],
+      "openSessions": [
+        "C4 SWAN x3 (2026-09-16 to 18)",
+        "C4 WFIRS-P 2026-09-16",
+        "C6 WFIRS-P 2026-08-11 (blank item)"
+      ],
+      "resetCommand": "goal-e reset --state ST-05 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-06": {
+      "title": "Adolescent and instrument catalogue",
+      "clock": "2026-08-04",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C7": "2026-08-03"
+      },
+      "accounts": [
+        "ge-clin-lin",
+        "ge-parent-jo",
+        "ge-admin"
+      ],
+      "openSessions": [
+        "C7 consultation 2026-08-04"
+      ],
+      "resetCommand": "goal-e reset --state ST-06 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-07": {
+      "title": "Scheduling and communications",
+      "clock": "2026-11-26",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-11-25",
+        "C5": "2026-10-21"
+      },
+      "accounts": [
+        "ge-clin-lin",
+        "families",
+        "designated synthetic recipients only"
+      ],
+      "openSessions": [],
+      "notes": "No schedules set; communications provider restricted to designated synthetic recipients",
+      "resetCommand": "goal-e reset --state ST-07 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-08": {
+      "title": "Routine check-ins open",
+      "clock": "2026-11-26",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-11-25",
+        "C5": "2026-10-21",
+        "C7": "2026-08-04"
+      },
+      "accounts": [
+        "family and facilitated child accounts"
+      ],
+      "openSessions": [
+        "One routine parent check-in per case",
+        "One facilitated child check-in for C7 (in consultation)"
+      ],
+      "resetCommand": "goal-e reset --state ST-08 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-09": {
+      "title": "C4 baseline done, work-up not started",
+      "clock": "2026-09-22",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C4": "2026-09-18",
+        "C5": "2026-07-01"
+      },
+      "accounts": [
+        "ge-clin-lin"
+      ],
+      "openSessions": [],
+      "resetCommand": "goal-e reset --state ST-09 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-10": {
+      "title": "C3 independent family record",
+      "clock": "2026-09-07",
+      "apps": [
+        "monitor",
+        "navigator"
+      ],
+      "cases": {
+        "C3": "2026-09-07"
+      },
+      "accounts": [
+        "ge-parent-meera",
+        "ge-clin-c3 (not yet invited)"
+      ],
+      "openSessions": [
+        "C3 sleep diary week of 2026-07-06 (for AS-17 entry)"
+      ],
+      "resetCommand": "goal-e reset --state ST-10 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-11": {
+      "title": "C8 before return",
+      "clock": "2026-08-20",
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "cases": {
+        "C8": "2026-03-01"
+      },
+      "accounts": [
+        "ge-parent-nicole",
+        "ge-clin-ahmed (ended)",
+        "ge-clin-rossi (not yet invited)"
+      ],
+      "openSessions": [],
+      "notes": "Navigator to Monitor connection last synced before 2026-08-20 so the not-synced warning appears",
+      "resetCommand": "goal-e reset --state ST-11 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-12": {
+      "title": "C8 end of previous care",
+      "clock": "2025-07-01",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C8": "2025-06-12"
+      },
+      "accounts": [
+        "ge-clin-ahmed (active)",
+        "ge-parent-nicole"
+      ],
+      "openSessions": [
+        "Discharge Summary not yet drafted"
+      ],
+      "resetCommand": "goal-e reset --state ST-12 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-13": {
+      "title": "Navigator new family",
+      "clock": "2026-05-04",
+      "apps": [
+        "navigator"
+      ],
+      "cases": {},
+      "accounts": [
+        "ge-parent-sam (not yet registered)",
+        "ge-teacher-okafor"
+      ],
+      "openSessions": [],
+      "resetCommand": "goal-e reset --state ST-13 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-14": {
+      "title": "SNAP-5 new screening",
+      "clock": "2026-03-02",
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "cases": {},
+      "accounts": [
+        "no SNAP-5 account needed to complete"
+      ],
+      "openSessions": [],
+      "resetCommand": "goal-e reset --state ST-14 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-15": {
+      "title": "C2 Evidence Report v1 sealed, SNAP-5 not yet connected",
+      "clock": "2026-06-03",
+      "apps": [
+        "snap5",
+        "navigator"
+      ],
+      "cases": {
+        "C2": "2026-06-01"
+      },
+      "accounts": [
+        "ge-parent-sam",
+        "ge-clin-lin (share token)"
+      ],
+      "openSessions": [
+        "C2 SNAP-5 screening completed 2026-03-04, not connected"
+      ],
+      "resetCommand": "goal-e reset --state ST-15 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-16": {
+      "title": "Documents ready to share",
+      "clock": "2026-08-20",
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "cases": {
+        "C1": "2026-03-20",
+        "C2": "2026-08-20"
+      },
+      "accounts": [
+        "ge-parent-lucia",
+        "ge-parent-sam",
+        "ge-clin-lin"
+      ],
+      "openSessions": [
+        "Navigator to Monitor connection active; documents not yet shared"
+      ],
+      "resetCommand": "goal-e reset --state ST-16 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-17": {
+      "title": "D3 harness scenario setup",
+      "clock": "per scenario",
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "cases": {
+        "per D3 scenario": "Goal E namespace"
+      },
+      "accounts": [
+        "per D3 scenario"
+      ],
+      "openSessions": [],
+      "notes": "Each D3 scenario's own setup is canonical. The harness resets to ST-00 and applies that setup before every scenario",
+      "resetCommand": "goal-e reset --state ST-17 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-18": {
+      "title": "Export, backup and contract receivers",
+      "clock": "2026-11-26",
+      "apps": [
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-11-25"
+      },
+      "accounts": [
+        "ge-admin",
+        "ge-clin-lin"
+      ],
+      "openSessions": [],
+      "notes": "Disposable restore target and synthetic FHIR, SMART, SmartForms and secure-messaging receivers running; no live external endpoint",
+      "resetCommand": "goal-e reset --state ST-18 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-19": {
+      "title": "Thread across products (after D4)",
+      "clock": "2026-09-08",
+      "apps": [
+        "snap5",
+        "navigator",
+        "monitor"
+      ],
+      "cases": {
+        "C1": "2026-03-10",
+        "C2": "2026-08-27",
+        "C3": "2026-09-08"
+      },
+      "accounts": [
+        "family accounts"
+      ],
+      "openSessions": [],
+      "resetCommand": "goal-e reset --state ST-19 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    },
+    "ST-20": {
+      "title": "Usability session",
+      "clock": "2026-11-26",
+      "apps": [
+        "navigator",
+        "monitor"
+      ],
+      "cases": {
+        "C2": "2026-11-25",
+        "C3": "2026-09-07",
+        "C5": "2026-10-21"
+      },
+      "accounts": [
+        "one fresh synthetic account per participant per role"
+      ],
+      "openSessions": [
+        "Per task precondition, listed in AS-29"
+      ],
+      "notes": "Reset before every participant, so each participant meets the same state",
+      "resetCommand": "goal-e reset --state ST-20 --dataset data/goal-e-synthetic-patients-v1.1.json",
+      "resetProcedure": "common"
+    }
+  },
+  "coverage": {
+    "ST-00": [
+      "AS-47"
+    ],
+    "ST-01": [
+      "AS-01",
+      "AS-04",
+      "AS-15",
+      "AS-16",
+      "AS-18",
+      "AS-19",
+      "AS-20",
+      "AS-22",
+      "AS-26",
+      "AS-28",
+      "AS-31",
+      "AS-32",
+      "AS-33",
+      "AS-35",
+      "AS-36"
+    ],
+    "ST-02": [
+      "AS-02"
+    ],
+    "ST-03": [
+      "AS-03"
+    ],
+    "ST-04": [
+      "AS-05"
+    ],
+    "ST-05": [
+      "AS-06",
+      "AS-08"
+    ],
+    "ST-06": [
+      "AS-07",
+      "AS-09"
+    ],
+    "ST-07": [
+      "AS-10",
+      "AS-23"
+    ],
+    "ST-08": [
+      "AS-11"
+    ],
+    "ST-09": [
+      "AS-12",
+      "AS-13",
+      "AS-14"
+    ],
+    "ST-10": [
+      "AS-17",
+      "AS-21"
+    ],
+    "ST-11": [
+      "AS-27"
+    ],
+    "ST-12": [
+      "AS-34"
+    ],
+    "ST-13": [
+      "AS-39"
+    ],
+    "ST-14": [
+      "AS-40"
+    ],
+    "ST-15": [
+      "AS-37"
+    ],
+    "ST-16": [
+      "AS-38"
+    ],
+    "ST-17": [
+      "AS-41",
+      "AS-42",
+      "AS-43",
+      "AS-44",
+      "AS-45",
+      "AS-46"
+    ],
+    "ST-18": [
+      "AS-24",
+      "AS-25"
+    ],
+    "ST-19": [
+      "AS-30"
+    ],
+    "ST-20": [
+      "AS-29"
+    ]
+  }
+}

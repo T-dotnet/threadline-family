@@ -1,0 +1,47 @@
+/* Named family master variants. Page CSS owns placement, not these recipes. */
+:is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone'] { width: 100%; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--family-space-12px); padding: var(--family-space-24px); border: 1px dashed var(--color-divider); border-radius: var(--family-radius-16px); color: var(--color-heading); background: var(--family-surface-muted); text-align: center; }
+:is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone'] > svg { width: 26px; height: 26px; color: var(--color-primary); stroke-width: 1.5; }
+:is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone'] > span { font-size: var(--family-text-15px); font-weight: var(--family-weight-medium); }
+:is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone'] > small { color: var(--color-text-secondary); font-size: var(--family-text-12px); line-height: var(--family-leading-1-7); }
+:is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone']:not(:disabled):hover, :is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone'][data-dragging='true'] { background: var(--family-surface-accent); border-color: var(--color-primary); }
+:is(.family-workspace, .family-ui-scope) button[data-ui='family-dropzone']:disabled { opacity: 0.5; cursor: not-allowed; }
+
+:is(.family-workspace, .family-ui-scope) [data-ui='family-choice-button'][data-variant='connection'] { display: flex; align-items: center; justify-content: space-between; gap: var(--family-space-12px); min-height: 48px; padding: var(--family-space-12px) var(--family-space-20px); border: 0; border-radius: var(--family-radius-pill); background: var(--family-surface-default); color: var(--color-text-primary); font-size: var(--family-text-13px); font-weight: var(--family-weight-regular); text-align: left; }
+:is(.family-workspace, .family-ui-scope) [data-ui='family-choice-button'][data-variant='connection'][aria-pressed='true'] { background: var(--family-surface-accent); color: var(--color-heading); }
+:is(.family-workspace, .family-ui-scope) [data-ui='family-choice-button'][data-variant='connection']:hover { background: var(--family-surface-accent); }
+:is(.family-workspace, .family-ui-scope) [data-ui='family-choice-button'][data-variant='connection'] > svg { width: 14px; height: 14px; flex-shrink: 0; stroke-width: 1.5; color: var(--color-muted-green); }
+
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='questionnaire-start'] { font-size: var(--family-control-font-questionnaire); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='questionnaire'] { min-width: 106px; padding: var(--family-space-10px) var(--family-space-18px); font-size: var(--family-control-font-questionnaire); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='questionnaire']:not(:disabled):hover { background: color-mix(in srgb, var(--color-primary-light) 85%, var(--color-primary)); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button']:is([data-presentation='caption'], [data-presentation='insight-link']) { font-size: var(--family-control-font-caption); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='compact'] { font-size: var(--family-control-font-compact); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='strength-link'] { padding: var(--family-space-16px) var(--family-space-12px) var(--family-space-8px); font-size: var(--family-control-font-strength); color: var(--color-link); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='insight-link'] { color: var(--color-link); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='strength-add'] { width: 100%; height: 100%; min-height: 280px; margin: 0; padding: var(--family-space-32px) var(--family-space-24px); flex-direction: column; gap: var(--family-space-12px); border-radius: inherit; text-align: center; }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='strength-add']:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -4px; }
+[data-presentation='strength-add'] .family-strength-add-title { font-size: var(--family-text-1-12rem); font-weight: var(--family-weight-medium); line-height: var(--family-leading-1-4); }
+:is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='strength-add'] small { max-width: 22ch; font-size: var(--family-text-0-875rem); font-weight: var(--family-weight-regular); line-height: var(--family-leading-1-6); color: var(--color-text-secondary); }
+@media (max-width: 767px) { :is(.family-workspace, .family-ui-scope) [data-ui='button'][data-presentation='strength-add'] { min-height: 220px; } }
+
+:is(.family-workspace, .family-ui-scope) [data-ui='section-heading']:is([data-presentation='ready'], [data-presentation='tasks'], [data-presentation='overview']) { margin: 0; font-family: var(--font-sans); font-size: var(--family-text-section-title); font-weight: var(--family-weight-light); line-height: var(--family-leading-1-25); letter-spacing: var(--family-tracking-negative-0-025em); color: var(--color-heading); }
+:is(.family-workspace, .family-ui-scope) [data-ui='section-heading'][data-presentation='ready'] { line-height: var(--family-leading-1-3); letter-spacing: var(--family-tracking-negative-0-8px); }
+:is(.family-workspace, .family-ui-scope) [data-ui='section-heading'][data-presentation='overview'] { font-size: var(--family-text-overview-title); }
+:is(.family-workspace, .family-ui-scope) [data-ui='family-surface']:is([data-padding='upload-frame'], [data-padding='upload-content']) { padding: var(--family-space-32px); }
+.family-progress-bar { height: var(--family-progress-height); }
+.family-progress-bar[data-presentation='preparation'] { background: var(--color-surface-muted); }
+.family-progress-bar[data-presentation='overview'] { height: var(--family-progress-height-overview); background: color-mix(in srgb, var(--color-heading) 12%, transparent); }
+.family-progress-bar[data-presentation='overview'] > span { background: var(--color-heading); }
+.family-progress-ring[data-presentation='questionnaire'] { display: grid; }
+.family-progress-ring[data-presentation='questionnaire'] > svg:not(:first-child) { stroke-width: 1.7; }
+.family-progress-ring[data-presentation='questionnaire'] > span { font-size: var(--family-text-12px); }
+@media (max-width: 767px) {
+  :is(.family-workspace, .family-ui-scope) [data-ui='section-heading'][data-presentation='ready'] { font-size: var(--family-text-section-title-mobile); }
+  :is(.family-workspace, .family-ui-scope) [data-ui='section-heading'][data-presentation='tasks'] { font-size: var(--family-text-task-title-mobile); }
+  :is(.family-workspace, .family-ui-scope) [data-ui='section-heading'][data-presentation='overview'] { font-size: var(--family-text-overview-title-mobile); }
+  :is(.family-workspace, .family-ui-scope) [data-ui='family-surface'][data-padding='upload-frame'] { padding: var(--family-space-12px); }
+  :is(.family-workspace, .family-ui-scope) [data-ui='family-surface'][data-padding='upload-content'] { padding: var(--family-space-20px); }
+}
+@media (max-width: 390px) {
+  :is(.family-workspace, .family-ui-scope) [data-ui='family-surface'][data-padding='upload-content'] { padding: var(--family-space-16px); }
+}

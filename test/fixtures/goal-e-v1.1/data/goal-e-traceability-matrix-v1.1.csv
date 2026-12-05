@@ -1,0 +1,385 @@
+set,id,requirement,canonicalStatus,tests,coverage,engineeringRemaining,externalDependency,clinicalReview,note
+Monitor benchmark,01.01,Referral intake,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,01.02,Referral screening,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,01.03,Waitlist management,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,01.04,Patient registration,Verified,AS-02,acceptance,,,,
+Monitor benchmark,01.05,Pre-existing evidence,Verified,AS-03,acceptance,,,,
+Monitor benchmark,01.06,Direct SNAP-5 entry pathway,Partial,AS-40,engineering_pending,D3 live SNAP-5 exchange,SNAP-5 definition and licence,,
+Monitor benchmark,01.07,Minimum direct onboarding,Verified,AS-02,acceptance,,,,
+Monitor benchmark,01.08,Import preview and confirmation,Verified,AS-03,acceptance,,,,
+Monitor benchmark,01.09,Immutable source snapshots,Verified,AS-03,acceptance,,,,
+Monitor benchmark,01.10,Baseline readiness,Verified,AS-02,acceptance,,,,
+Monitor benchmark,01.11,Document originals,Verified,AS-03;AS-38,acceptance,,,,
+Monitor benchmark,01.12,Assessment coverage,Verified,AS-03,acceptance,,,,
+Monitor benchmark,02.01,Clinician workspace,Verified,AS-01,acceptance,,,,
+Monitor benchmark,02.02,Patient list and search,Verified,AS-01,acceptance,,,,
+Monitor benchmark,02.03,Concise patient overview,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.04,Diagnosis history,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.05,Medication history in summary,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.06,Symptom summary,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.07,Tolerability summary,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.08,Physical health summary,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.09,Other services involved,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.10,Dynamic update,Verified,AS-04;AS-26,acceptance,,,,
+Monitor benchmark,02.11,Continuity across clinicians,Verified,AS-27,acceptance,,,,
+Monitor benchmark,02.12,Chronological Thread,Verified,AS-04,acceptance,,,,
+Monitor benchmark,02.13,Source-linked claims,Verified,AS-03;AS-04,acceptance,,,,
+Monitor benchmark,02.14,Everyday observations,Verified,AS-04,acceptance,,,,
+Monitor benchmark,03.01,Standardised electronic measures,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.02,Automated scoring,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.03,Parent ADHD measure,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.04,Teacher ADHD measure,Verified,AS-06,acceptance,,,,
+Monitor benchmark,03.05,Youth ADHD measure,Partial,AS-07,external_dependency,,Youth instrument definition and permission,Assent and safeguarding policy,
+Monitor benchmark,03.06,ADHD total score,Partial,AS-05,external_dependency,,Authorised instrument and total-score method,,
+Monitor benchmark,03.07,Inattention subscale,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.08,Hyperactivity/impulsivity subscale,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.09,Oppositional symptoms,Partial,AS-09,external_dependency,,Rights and approved scoring method,,
+Monitor benchmark,03.10,Functional impairment,Verified,AS-08,acceptance,,,,
+Monitor benchmark,03.11,Sleep questionnaire,Partial,AS-09;AS-17,external_dependency,,"PROMIS form content, tables and licence",Clinical approval,
+Monitor benchmark,03.12,RCADS-25,Partial,AS-09,external_dependency,,UCLA RCADS-25 permission scope,Clinical review,
+Monitor benchmark,03.13,SDQ,Partial,AS-09,external_dependency,,Youthinmind SDQ electronic authorisation,Clinical review,
+Monitor benchmark,03.14,CGI-S and CGI-I,Verified,AS-13,acceptance,,,,
+Monitor benchmark,03.15,Side-effect instrument,Partial,AS-09,external_dependency,,Side-effect instrument rights,Clinical approval,
+Monitor benchmark,03.16,Conners initial questionnaire,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,03.17,Vanderbilt,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,03.18,Measurement definition versions,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.19,Missing values,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.20,Separate informants,Verified,AS-06,acceptance,,,,
+Monitor benchmark,03.21,Draft save and resume,Verified,AS-05,acceptance,,,,
+Monitor benchmark,03.22,Instrument catalogue governance,Verified,AS-09,acceptance,,,,
+Monitor benchmark,03.23,Licensing/clinical approval registry,Verified,AS-09,acceptance,,,,
+Monitor benchmark,03.24,Read-only previews and activation,Verified,AS-09,acceptance,,,,
+Monitor benchmark,04.01,Secure clinician interface,Verified,AS-22,acceptance,,,,
+Monitor benchmark,04.02,Secure family portal,Verified,AS-21,acceptance,,,,
+Monitor benchmark,04.03,Remote parent questionnaires,Verified,AS-05,acceptance,,,,
+Monitor benchmark,04.04,Remote teacher questionnaires,Verified,AS-06,acceptance,,,,
+Monitor benchmark,04.05,Remote youth contribution,Partial,AS-07,external_dependency,,Age-appropriate instrument definition,Safeguarding pathway approval,
+Monitor benchmark,04.06,Pre-review measure collection,Verified,AS-10,acceptance,,,,
+Monitor benchmark,04.07,Clinician-selectable measures,Verified,AS-10,acceptance,,,,
+Monitor benchmark,04.08,Task status and completion,Verified,AS-01,acceptance,,,,
+Monitor benchmark,04.09,Automated reminders,Verified,AS-10,acceptance,,,,
+Monitor benchmark,04.10,Configurable repeat schedule,Verified,AS-10,acceptance,,,,
+Monitor benchmark,04.11,Ad hoc requests,Verified,AS-10,acceptance,,,,
+Monitor benchmark,04.12,School holidays and literacy support,Verified,AS-10,acceptance,,,,
+Monitor benchmark,04.13,Independent family monitoring,Verified,AS-21,acceptance,,,,
+Monitor benchmark,04.14,In-consultation measurement,Verified,AS-07,acceptance,,,,
+Monitor benchmark,04.15,Review date visibility,Verified,AS-01,acceptance,,,,
+Monitor benchmark,04.16,Appointment booking,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,04.17,Two-way messaging,Verified,AS-23,acceptance,,,,
+Monitor benchmark,05.01,Medication initiation workflow,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.02,Medication identity and formulation,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.03,Dosage and schedule,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.04,Dose change history,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.05,Treatment cessation,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.06,Adherence monitoring,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.07,Medication response review,Verified,AS-14,acceptance,,,,
+Monitor benchmark,05.08,Confirmed diagnosis check,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.09,Impairment across settings,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.10,Psychoeducation completion,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.11,Parent training offered,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.12,Misuse/diversion risk review,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.13,Cardiac history review,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.14,Cardiovascular exam,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.15,Baseline ADHD ratings,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.16,Baseline adverse symptoms,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.17,Baseline vital signs,Verified,AS-13,acceptance,,,,
+Monitor benchmark,05.18,Medication information sheets,Partial,AS-13,clinical_review,,,Clinical content review,
+Monitor benchmark,05.19,Medication consent record,Partial,AS-13,clinical_review,,,Clinical and legal governance of consent workflow,
+Monitor benchmark,05.20,Prescribing / prescription document,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,05.21,Dose titration recommendations,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,06.01,Height,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.02,Weight,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.03,Systolic BP,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.04,Diastolic BP,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.05,Heart rate,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.06,BMI,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.07,Height centiles,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.08,Weight centiles,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.09,BP centiles,Partial,AS-15,external_dependency,,AAP table permission,Height-pairing policy and clinical approval,
+Monitor benchmark,06.10,Heart-rate reference values,Verified,AS-15,acceptance,,,,
+Monitor benchmark,06.11,Abnormal physical parameter flags,Decision required,AS-15,clinical_review,,,Clinical safety decision on thresholds (not reopened),
+Monitor benchmark,06.12,Side-effect assessment,Verified,AS-16,acceptance,,,,
+Monitor benchmark,06.13,Sleep/tolerability,Verified,AS-16;AS-17,acceptance,,,,
+Monitor benchmark,06.14,Appetite and gastrointestinal effects,Verified,AS-16,acceptance,,,,
+Monitor benchmark,06.15,Headache and chest symptoms,Verified,AS-16,acceptance,,,,
+Monitor benchmark,06.16,Adverse symptom trend display,Verified,AS-16,acceptance,,,,
+Monitor benchmark,06.17,Adverse symptom impact,Verified,AS-16,acceptance,,,,
+Monitor benchmark,07.01,Symptom trajectories,Verified,AS-18,acceptance,,,,
+Monitor benchmark,07.02,Age/date axis,Verified,AS-18,acceptance,,,,
+Monitor benchmark,07.03,Informant-separated trends,Verified,AS-06,acceptance,,,,
+Monitor benchmark,07.04,Clinical reference lines,Partial,AS-18,external_dependency,,AAP reference values,Instrument-specific line approval,
+Monitor benchmark,07.05,Medication context per point,Verified,AS-14,acceptance,,,,
+Monitor benchmark,07.06,Interactive point detail,Verified,AS-18,acceptance,,,,
+Monitor benchmark,07.07,Physical growth charts,Verified,AS-15,acceptance,,,,
+Monitor benchmark,07.08,BP trend charts,Verified,AS-15,acceptance,,,,
+Monitor benchmark,07.09,Side-effect visual history,Verified,AS-16,acceptance,,,,
+Monitor benchmark,07.10,School performance,Verified,AS-19,acceptance,,,,
+Monitor benchmark,07.11,Peer relationships,Verified,AS-19,acceptance,,,,
+Monitor benchmark,07.12,Mood and anxiety,Partial,AS-19,external_dependency,,Authorised instrument content,Safeguarding policy,
+Monitor benchmark,07.13,Daily functioning,Verified,AS-08;AS-19,acceptance,,,,
+Monitor benchmark,07.14,Personalised goals,Verified,AS-19,acceptance,,,,
+Monitor benchmark,07.15,Strengths-based reflection,Verified,AS-19,acceptance,,,,
+Monitor benchmark,07.16,Baseline comparison,Verified,AS-18,acceptance,,,,
+Monitor benchmark,07.17,Changes since last review,Verified,AS-18,acceptance,,,,
+Monitor benchmark,07.18,Progressive disclosure,Verified,AS-04,acceptance,,,,
+Monitor benchmark,08.01,Pre-review evidence preparation,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.02,Structured follow-up form,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.03,Clinical checklist prompts,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.04,Review symptoms and functioning,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.05,Review physical health,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.06,Review tolerability and adherence,Verified,AS-14;AS-16,acceptance,,,,
+Monitor benchmark,08.07,Poor-response considerations,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.08,Care plan documentation,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.09,Non-drug intervention history,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.10,Co-occurring condition management,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.11,Next review and measures,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.12,Clinical decision and sign-off,Verified,AS-20,acceptance,,,,
+Monitor benchmark,08.13,Review report draft synthesis,Verified,AS-20;AS-31,acceptance,,,,
+Monitor benchmark,08.14,Diagnostic feedback workflow,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,08.15,Treatment decision support,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,09.01,Clinical report generation,Verified,AS-31,acceptance,,,,
+Monitor benchmark,09.02,GP correspondence,Verified,AS-33,acceptance,,,,
+Monitor benchmark,09.03,Customisable document templates,Verified,AS-31,acceptance,,,,
+Monitor benchmark,09.04,Reuse structured data,Verified,AS-31,acceptance,,,,
+Monitor benchmark,09.05,Family-friendly report,Verified,AS-32,acceptance,,,,
+Monitor benchmark,09.06,Versioned approved report,Verified,AS-31;AS-32;AS-33;AS-34;AS-35;AS-36,acceptance,,,,
+Monitor benchmark,09.07,Referral letters,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,09.08,Discharge summaries,Verified,AS-34,acceptance,,,,
+Monitor benchmark,09.09,Psychoeducation resources,Verified,AS-13,acceptance,,,,Psychoeducation resources: content review
+Monitor benchmark,09.10,Parenting / youth programmes,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,09.11,Standalone operation,Verified,AS-25,acceptance,,,,
+Monitor benchmark,09.12,API-first architecture,Verified,AS-25,acceptance,,,,
+Monitor benchmark,09.13,Secure messaging,Partial,AS-23,external_dependency,,HealthLink interface and agreement,,
+Monitor benchmark,09.14,SmartForms,Partial,AS-25,external_dependency,,Partner interface and agreement,,
+Monitor benchmark,09.15,SMART on FHIR,Partial,AS-25,external_dependency,,Partner interface and agreement,,
+Monitor benchmark,09.16,Structured exports,Verified,AS-24,acceptance,,,,
+Monitor benchmark,09.17,Patient identity matching,Verified,AS-03,acceptance,,,,
+Monitor benchmark,10.01,Role-based authentication,Verified,AS-22,acceptance,,,,
+Monitor benchmark,10.02,Encrypted storage,Partial,,organisational_evidence,,,,Encrypted storage: infrastructure evidence
+Monitor benchmark,10.03,Family-child access scopes,Verified,AS-21,acceptance,,,,
+Monitor benchmark,10.04,Clinician approval,Verified,AS-21,acceptance,,,,
+Monitor benchmark,10.05,Shared clinical care,Verified,AS-22;AS-27,acceptance,,,,
+Monitor benchmark,10.06,Optional practice membership,Verified,AS-22,acceptance,,,,
+Monitor benchmark,10.07,Consent for information exchange,Verified,AS-21;AS-43,acceptance,,,,
+Monitor benchmark,10.08,Administrator separation,Verified,AS-22,acceptance,,,,
+Monitor benchmark,10.09,Audit records,Verified,AS-22,acceptance,,,,
+Monitor benchmark,10.10,Service analytics,Verified,,organisational_evidence,,,,Service analytics: operational
+Monitor benchmark,10.11,Privacy impact assessment,Partial,,organisational_evidence,,,,Privacy impact assessment: document
+Monitor benchmark,10.12,Australian data residency,Partial,,organisational_evidence,,,,Data residency: deployment evidence
+Monitor benchmark,10.13,Accessibility and digital exclusion,Partial,AS-29,human_usability_testing,Whole-product digital-exclusion validation,,,
+Monitor benchmark,10.14,Clinical training and rollout,Partial,,organisational_evidence,,,,Clinical training and rollout: organisational
+Monitor benchmark,10.15,Evaluation and outcome claims,Decision required,,clinical_review,,,E-04 clinical evaluation with Prof Coghill and UoM; does not block technical acceptance,
+Monitor benchmark,10.16,Research and AI secondary use,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,10.17,Factual AI summary,Partial,AS-04,engineering_pending,Factual summary completion; any model use needs its own owner approval,,,
+Monitor benchmark,10.18,Custom domain,Blocked,,external_dependency,,Cloudflare zone access for monitor.threadline.com.au,,
+Monitor benchmark,10.19,Private demo and synthetic data,Verified,AS-22,acceptance,,,,
+Monitor benchmark,11.01,Full diagnostic assessment form,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.02,Diagnostic criteria prompts,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.03,ASD screening instruments,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.04,Speech/language screening,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.05,Occupational therapy screening,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.06,Full school assessment report,Partial,AS-36,clinical_review,,,Clinical or licensing review,
+Monitor benchmark,11.07,QbTest,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.08,MDT diagnostic case conference,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.09,Classroom observation assessment,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.10,Diagnostic background summary,Verified,AS-36,acceptance,,,,
+Monitor benchmark,11.11,Diagnostic decision and onward referral,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.12,Specialist therapy delivery,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.13,Prescribing system integration,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.14,Adult ADHD service,Deferred,,deferred,,,,
+Monitor benchmark,11.15,Expanded school/primary care communication,Verified,AS-33;AS-35,acceptance,,,,
+Monitor benchmark,11.16,"Billing, Medicare, practice management",Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,11.17,Autonomous questionnaire builder,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.01,Readiness at a glance,Verified,AS-01,acceptance,,,,
+Monitor benchmark,12.02,Monitoring completion denominator,Verified,AS-01,acceptance,,,,
+Monitor benchmark,12.03,Missed review tracking,Verified,AS-01,acceptance,,,,
+Monitor benchmark,12.04,Contact history,Verified,AS-23,acceptance,,,,
+Monitor benchmark,12.05,Auto-populated review draft,Verified,AS-20,acceptance,,,,
+Monitor benchmark,12.06,One approval action,Verified,AS-20,acceptance,,,,
+Monitor benchmark,12.07,Reusable follow-up templates,Verified,AS-20,acceptance,,,,
+Monitor benchmark,12.08,Overdue task consolidation,Verified,AS-01,acceptance,,,,
+Monitor benchmark,12.09,Independent clinician onboarding,Verified,AS-02,acceptance,,,,
+Monitor benchmark,12.10,Clinical programme defaults,Verified,AS-12,acceptance,,,,
+Monitor benchmark,12.11,SMS reminders,Partial,AS-23,external_dependency,,SMS sender approval,,
+Monitor benchmark,12.12,Email delivery evidence,Partial,AS-23,external_dependency,,Monitor-specific email credentials,,
+Monitor benchmark,12.13,Curated resource governance,Verified,,organisational_evidence,,,,Curated resource governance: content review
+Monitor benchmark,12.14,Document classification,Verified,AS-03,acceptance,,,,
+Monitor benchmark,12.15,Ambient clinical transcription,Deferred,,deferred,,,,
+Monitor benchmark,12.16,Automated medication interaction analysis,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.17,Clinical threshold-driven referral triage,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.18,No-show charging,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.19,Card-on-file and session payments,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.20,Accounting integration,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.21,Shared appointment calendar,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,12.22,Live form orchestration,Excluded,AS-28,excluded_boundary,,,,
+Monitor benchmark,13.01,Single sign-on,Partial,AS-25,owner_decision,,Owner approval and validated need,,
+Monitor benchmark,13.02,Terminology mapping,Partial,AS-25,owner_decision,,Owner approval and validated need,,
+Monitor benchmark,13.03,FHIR R4 resource mapping,Partial,AS-25,external_dependency,,Partner interface and agreement,,
+Monitor benchmark,13.04,Partner API authentication,Verified,AS-25,acceptance,,,,
+Monitor benchmark,13.05,Customer data export,Verified,AS-24,acceptance,,,,
+Monitor benchmark,13.06,Migration reconciliation,Verified,AS-24,acceptance,,,,
+Monitor benchmark,13.07,Offboarding workflow,Verified,AS-24,acceptance,,,,
+Monitor benchmark,13.08,Backup restore verification,Verified,AS-24,acceptance,,,,
+Monitor benchmark,13.09,Continuity and incident plan,Partial,,organisational_evidence,,,,Continuity and incident plan: document
+Monitor benchmark,13.10,Service monitoring and uptime,Partial,,organisational_evidence,,,,Service monitoring: operational
+Monitor benchmark,13.11,Security and supplier assurance,Partial,,organisational_evidence,,,,Security and supplier assurance: document
+Monitor benchmark,13.12,Australian regulatory gate,Partial,,organisational_evidence,,,,Regulatory gate: document
+Monitor benchmark,13.13,Clinical safety owner,Not started,,clinical_review,,,"E-05 clinical safety owner appointment, required before real-patient use; does not block synthetic technical acceptance",
+Monitor benchmark,13.14,Deployment residency review,Verified,,organisational_evidence,,,,Residency review: document
+Monitor benchmark,13.15,Onboarding documentation,Verified,,organisational_evidence,,,,Onboarding documentation: document review
+Monitor benchmark,13.16,Support and escalation,Partial,,organisational_evidence,,,,Support and escalation: operational
+Monitor benchmark,13.17,Accessibility validation,Partial,AS-29,human_usability_testing,PDF/UA and whole-product validation,,,
+Monitor benchmark,13.18,Service analytics,Verified,,organisational_evidence,,,,Service analytics: operational
+Monitor benchmark,13.19,Organisation configuration,Verified,AS-22,acceptance,,,,
+Monitor benchmark,13.20,Trial and onboarding model,Verified,AS-22,acceptance,,,,
+Monitor benchmark,14.01,Time to prepare review,Partial,AS-20,human_usability_testing,Measure against E-01 targets,,,
+Monitor benchmark,14.02,Physical health completion,Verified,AS-15,acceptance,,,,
+Monitor benchmark,14.03,Measurement response rate,Verified,AS-29,acceptance,,,,
+Monitor benchmark,14.04,Task usability benchmark,Partial,AS-29,human_usability_testing,Measure against E-03 targets,,,
+Monitor benchmark,14.05,No duplicate entry test,Verified,AS-02,acceptance,,,,
+Monitor benchmark,14.06,Default screen restraint,Verified,AS-01;AS-29,acceptance,,,,
+Monitor benchmark,14.07,Family completion without account friction,Verified,AS-29,acceptance,,,,
+Monitor benchmark,14.08,One consistent brand,Verified,AS-30,acceptance,,,,
+Monitor benchmark,14.09,Clinical evidence fidelity,Verified,AS-18,acceptance,,,,
+Monitor benchmark,14.10,Full synthetic care cycle,Verified,AS-20;AS-47,acceptance,,,,
+Monitor benchmark,14.11,Instrument switching integrity,Verified,AS-09;AS-18,acceptance,,,,
+Monitor benchmark,14.12,Approval and activation separation,Verified,AS-09,acceptance,,,,
+Monitor benchmark,14.13,RCADS permission scope,Partial,AS-09,external_dependency,,UCLA RCADS-25 permission scope,Clinical review,
+Monitor benchmark,14.14,External integration boundary,Verified,AS-25,acceptance,,,,
+Monitor benchmark,14.15,Family record portability,Verified,AS-24,acceptance,,,,
+Monitor benchmark,15.01,Simplicity change review,Verified,AS-29,acceptance,,,,
+Monitor benchmark,15.02,Task efficiency and burden baseline,Partial,AS-11;AS-29,human_usability_testing,Measure against E-02 and E-03 targets,,,
+Monitor benchmark,15.03,Unified branding regression,Verified,AS-30,acceptance,,,,
+Monitor benchmark,15.04,Safety and clarity under progressive disclosure,Verified,AS-29,acceptance,,,,
+Monitor benchmark,15.05,Voluntary SNAP-5 progression,Partial,AS-40,engineering_pending,D3 and D4 progression flow,SNAP-5 content rights and product agreement,,
+Monitor benchmark,15.06,Cross-product instrument contract,Verified,AS-41;AS-46,acceptance,,,,
+Monitor benchmark,15.07,Transfer authorisation and identity,Verified,AS-41;AS-43,acceptance,,,,
+Monitor benchmark,15.08,Retry and correction integrity,Verified,AS-26,acceptance,,,,
+Monitor benchmark,15.09,Consortium independence and rights gate,Partial,AS-09,external_dependency,,SNAP-5 rights and consortium or product agreement,,
+Monitor benchmark,15.10,Research translation register,Verified,,organisational_evidence,,,,Research translation register: document
+Monitor benchmark,15.11,Versioned programme configurations,Verified,AS-12,acceptance,,,,
+Monitor benchmark,15.12,Clinical protocol change control,Verified,AS-12,acceptance,,,,
+Monitor benchmark,15.13,Evaluation metric definitions,Partial,,clinical_review,,,E-04 clinical evaluation metrics; reproducible vectors already defined,
+Monitor benchmark,15.14,Research and IP boundary,Verified,,organisational_evidence,,,,Research and IP boundary: document
+Monitor benchmark,15.15,Provider-independent integration contracts,Verified,AS-25,acceptance,,,,
+Monitor benchmark,15.16,Inform – secure report delivery lifecycle,Verified,AS-25,acceptance,,,,
+Monitor benchmark,15.17,Contribute – structured review return feasibility,Verified,AS-25,acceptance,,,,
+Monitor benchmark,15.18,Interact – contextual launch feasibility,Verified,AS-25,acceptance,,,,
+Monitor benchmark,15.19,Partner and deployment approval gates,Partial,AS-25,external_dependency,,Partner and deployment approvals,,
+Monitor benchmark,15.20,Integration failure resilience,Verified,AS-25,acceptance,,,,
+Monitor benchmark,15.21,Four-pillar phase acceptance review,Verified,AS-47,acceptance,,,,
+D2 supplementary,D2-001,Maintain one longitudinal sleep record with original dates and provenance,Implemented and verified,AS-17,acceptance,,,,
+D2 supplementary,D2-002,Collect routine factual sleep observations inside the existing care experience,Implemented and verified,AS-17,acceptance,,,,
+D2 supplementary,D2-003,Support a bounded seven or fourteen night sleep diary with explicit missing states,Implemented and verified,AS-17,acceptance,,,,
+D2 supplementary,D2-004,Represent PROMIS sleep and CSHQ readiness without restricted content,Implemented and rights-gated,AS-09;AS-17,acceptance,,,,
+D2 supplementary,D2-005,Show respondent-specific expected completion time before a check-in,Implemented and verified,AS-05;AS-11,acceptance,,,,
+D2 supplementary,D2-006,Apply parent target and ceiling of five and ten minutes,Implemented and verified,AS-11,acceptance,,,,
+D2 supplementary,D2-007,Apply child target and ceiling of three and five minutes,Implemented and verified,AS-11,acceptance,,,,
+D2 supplementary,D2-008,Keep validated instruments atomic and rotate optional measures,Implemented and verified,AS-11,acceptance,,,,
+D2 supplementary,D2-009,Provide a seven-stage provisional paediatric ADHD monitoring profile,Implemented and verified,AS-12,acceptance,,,,
+D2 supplementary,D2-010,Allow bounded clinician customisation of stage timing and items,Implemented through versioned plan controls,AS-12,acceptance,,,,
+D2 supplementary,D2-011,Maintain distinct child identity source attribution age eligibility assent and guardian authority,Implemented and verified,AS-07,acceptance,,,,
+D2 supplementary,D2-012,Keep remote child collection disabled while allowing clinician-facilitated bounded contributions,Implemented and verified,AS-07,acceptance,,,,
+D2 supplementary,D2-013,Support authorised family-independent to clinician-connected transition without re-entry,Implemented and verified,AS-21,acceptance,,,,
+D2 supplementary,D2-014,Provide server-controlled CDC height weight and BMI centiles with provenance,Implemented and verified,AS-15,acceptance,,,,
+D2 supplementary,D2-015,Provide factual AAP blood-pressure screening comparison with non-centile limitation,Implemented and verified,AS-15,acceptance,,,,
+D2 supplementary,D2-016,Provide factual NHANES age-group and sex-specific resting-pulse comparison,Implemented and independently verified,AS-15,acceptance,,,,
+D2 supplementary,D2-017,Complete five controlled professional report families,Implemented and verified,AS-31;AS-32;AS-33;AS-34;AS-35,acceptance,,,,
+D2 supplementary,D2-018,Include sleep and child perspective in clinician report snapshots while keeping family scope conservative,Implemented and verified,AS-07;AS-31;AS-32;AS-33;AS-34;AS-35,acceptance,,,,
+D2 supplementary,D2-019,Provide contextual explanations for sleep child participation informant differences and physical references,Implemented in review,AS-17,acceptance,,,,
+D2 supplementary,D2-020,Preserve executable Monitor-side SNAP-5 Navigator Inform Contribute and Interact contracts,Implemented and verified,AS-25,acceptance,,,,
+D2 supplementary,D2-021,Restrict external communications to designated synthetic recipients with provider and application limits,Implemented with controlled test gate,AS-10;AS-23,acceptance,,,,
+D2 supplementary,D2-022,Serve monitor.threadline.com.au through the existing private demonstration gate,Blocked by external zone authority,,external_dependency,,Cloudflare zone authority for monitor.threadline.com.au,,Verify by read-only inspection when available
+Ecosystem decision,PD-1,"Navigator shows original SNAP-5 results, attributed, without scoring or interpreting them",Approved,AS-37;AS-41;AS-46,engineering_pending,Goal D3,SNAP-5 definition and licence for L3 only,,
+Ecosystem decision,PD-2,"Links single-use, expire after 7 days, revocable and regenerable",Approved,AS-43;AS-44,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-3,Genuine SNAP-5 integration required; stubs for automated testing only,Approved,AS-40,engineering_pending,Goal D3,SNAP-5 definition and licence for L3 only,,
+Ecosystem decision,PD-4,Original documents can be transferred,Approved,AS-03;AS-38,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-5,"All eligible items by default, or selected items",Approved,AS-43;AS-44,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-6,Persistent connections with automatic sync; optional approval per transfer,Approved,AS-41;AS-44,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-7,"Directional sync: SNAP-5 to Navigator, SNAP-5 to Monitor, Navigator to Monitor",Approved,AS-41,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-8,Consistent Connected Products settings,Approved,AS-30;AS-44,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-9,Families can connect to Monitor without a clinician; family-provided history until reviewed,Approved,AS-21;AS-42,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-10,Families and clinicians can initiate; clinician initiation never bypasses family authorisation,Approved,AS-43,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-11,Compatible screening can join monitoring after clinician confirmation; baseline separate,Approved,AS-18;AS-43;AS-46,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-12,Connections sit outside paid-access gates and unlock nothing,Approved,AS-43,engineering_pending,Goal D3,,,
+Ecosystem decision,PD-13,Navigator Evidence Report includes original SNAP-5 results where permitted; released reports immutable,Approved,AS-37,engineering_pending,Goal D3,SNAP-5 definition and licence for L3 only,,
+Goal E decision,E-01,Clinician review preparation,Approved,AS-04;AS-20;AS-29,acceptance,,,,"Internal product usability targets, not validated performance claims"
+Goal E decision,E-02,Questionnaire burden,Approved,AS-11,acceptance,,,,Approved product rule
+Goal E decision,E-03,General usability,Approved (provisional internal acceptance targets),AS-02;AS-04;AS-21;AS-29;AS-42,acceptance,,,,Provisional internal acceptance targets
+Goal E decision,E-04,Clinical evaluation,Approved,,clinical_review,,,Clinical advisors,Methodology and performance targets to be developed with Professor David Coghill and the University of Melbourne. No clinical effectiveness threshold is invented and no clinical performance claim is m
+Goal E decision,E-05,Clinical acceptance,Approved,AS-04;AS-07;AS-13;AS-14;AS-18;AS-20;AS-31;AS-32;AS-33;AS-34;AS-35;AS-37;AS-43;AS-46;AS-47,clinical_review,,,Clinical advisors,"Technical acceptance is separate from clinical acceptance. Codex and Ken run technical and functional verification. Clinical advisors then review scientific methodology, clinical workflows, measuremen"
+Goal E decision,E-06,Report naming,Approved,AS-31;AS-32;AS-33;AS-34;AS-35,acceptance,,,,School Progress Summary replaces School Monitoring Summary in user-facing acceptance requirements. Internal identifiers (for example school_monitoring_summary) and previously approved immutable report
+D3 scenario,D3-AT-01,"Establish SNAP-5 to Navigator, new account, defaults",Canonical (D3 v1.2),AS-40;AS-41,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-02,Original SNAP-5 results shown in Navigator,Canonical (D3 v1.2),AS-41,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-03,"SNAP-5 to Monitor, family-independent",Canonical (D3 v1.2),AS-21;AS-42,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-04,"SNAP-5 to Monitor, clinician-connected",Canonical (D3 v1.2),AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-05,"Navigator to Monitor, selected items",Canonical (D3 v1.2),AS-03;AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-06,"Invitation expiry, revoke, regenerate",Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-07,Concurrent redemption,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-08,Interrupted establishment,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-09,Automatic sync of a newly released version,Canonical (D3 v1.2),AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-10,New SNAP-5 screening to two connections,Canonical (D3 v1.2),AS-41,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-11,Drafts and unreleased never eligible,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-12,Approve-each mode,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-13,Scope expansion and narrowing,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-14,Selected mode does not auto-share new items,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-15,Receiver offline,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-16,Worker crash mid-processing,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-17,Persistent failure and dead letter,Canonical (D3 v1.2),AS-45;AS-46,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-18,Replay and wrong credential,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-19,Direct and indirect duplicate,Canonical (D3 v1.2),AS-41,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-20,Redelivery of the same event,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-21,Original document transfer,Canonical (D3 v1.2),AS-03;AS-38,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-22,Corrupt or tampered document,Canonical (D3 v1.2),AS-38,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-23,Restricted document and content,Canonical (D3 v1.2),AS-38,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-24,Unsupported or oversize document,Canonical (D3 v1.2),AS-38,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-25,Correction at source,Canonical (D3 v1.2),AS-26,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-26,Withdrawal propagated through relay,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-27,Disconnect at source,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-28,Disconnect at receiver,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-29,Authority withdrawn,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-30,Permission change between enqueue and fetch,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-31,Material identity mismatch at establishment,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-32,Clinician resolution of mismatch,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-33,DOB changed at source after connection,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-34,Link conflict and cross-route identity conflict,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-35,Instrument export permissions,Canonical (D3 v1.2),AS-46,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-36,Instrument non-equivalence and unknown versions,Canonical (D3 v1.2),AS-18;AS-46,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-37,Connected Products settings consistency,Canonical (D3 v1.2),AS-30,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-38,Activity history,Canonical (D3 v1.2),AS-44,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-39,Cross-product isolation,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-40,Full chain with existing accounts in all three,Canonical (D3 v1.2),AS-41,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-41,"Family connects to Monitor without a clinician, then a clinician joins",Canonical (D3 v1.2),AS-21;AS-42,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-42,Clinician-initiated request,Canonical (D3 v1.2),AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-43,Clinician initiation cannot bypass authority or confidentiality,Canonical (D3 v1.2),AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-44,Compatible screening joins a series after confirmation,Canonical (D3 v1.2),AS-18;AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-45,Incompatible screening refused,Canonical (D3 v1.2),AS-18;AS-46,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-46,Connections outside paid gates,Canonical (D3 v1.2),AS-43,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-47,Evidence Report includes SNAP-5 results,Canonical (D3 v1.2),AS-37,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-48,Previously released reports unchanged,Canonical (D3 v1.2),AS-37,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-49,Report where results are not permitted,Canonical (D3 v1.2),AS-37,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-50,Correction after release,Canonical (D3 v1.2),AS-37,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-51,Onward sharing not authorised,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-52,Onward sharing withdrawn,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-53,Permission narrowed between fetch and commit,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-54,Source unreachable at commit,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-55,Disconnect racing a commit,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-56,45-day outage without loss,Canonical (D3 v1.2),AS-27;AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-57,Sequence gap detection,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-58,Dead letter never expires silently,Canonical (D3 v1.2),AS-45,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-59,Real-document guard,Canonical (D3 v1.2),AS-38,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-60,Malware scan adapter,Canonical (D3 v1.2),AS-38,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-61,The Thread copy,Canonical (D3 v1.2),AS-30,engineering_pending,Goal D3,,,"Reused, not restated"
+D3 scenario,D3-AT-62,Begin the Thread anywhere,Canonical (D3 v1.2),AS-27;AS-42,engineering_pending,Goal D3,,,"Reused, not restated"
+D4 Thread essential,T-01,ThreadLine component (SNAP-5 only if its owners agree),Essential in Thread brief; mandatory only within approved D4 scope,AS-30,engineering_pending,Goal D4,SNAP-5 owners' agreement for any snap5.org use,,
+D4 Thread essential,T-02,Home strip,Essential in Thread brief; mandatory only within approved D4 scope,AS-30,engineering_pending,Goal D4,,,
+D4 Thread essential,T-03,New in your Thread card and attribution,Essential in Thread brief; mandatory only within approved D4 scope,AS-27;AS-30,engineering_pending,Goal D4,,,
+D4 Thread essential,T-04,Your Thread settings,Essential in Thread brief; mandatory only within approved D4 scope,AS-30,engineering_pending,Goal D4,SNAP-5 owners' agreement for any snap5.org use,,
+D4 Thread essential,T-05,Two-decision invitation and receiving screens,Essential in Thread brief; mandatory only within approved D4 scope,AS-30,engineering_pending,Goal D4,SNAP-5 owners' agreement for any snap5.org use,,
+D4 Thread essential,T-06,Confirm sheet,Essential in Thread brief; mandatory only within approved D4 scope,AS-30,engineering_pending,Goal D4,SNAP-5 owners' agreement for any snap5.org use,,
+D4 Thread essential,T-07,Copy pass,Essential in Thread brief; mandatory only within approved D4 scope,AS-30,engineering_pending,Goal D4,SNAP-5 owners' agreement for any snap5.org use,,
+D4 Thread optional,O-01,Welcome-back summary,Optional; not approved,,not_asserted,,,,No mandatory acceptance criterion unless separately approved
+D4 Thread optional,O-02,Ring navigation icon,Optional; not approved,,not_asserted,,,,No mandatory acceptance criterion unless separately approved
+D4 Thread optional,O-03,'The next chapter' moment,Optional; not approved,,not_asserted,,,,No mandatory acceptance criterion unless separately approved
+D4 Thread optional,O-04,Shared ThreadLine spec,Optional; not approved,,not_asserted,,,,No mandatory acceptance criterion unless separately approved
+D4 Thread optional,O-05,Continue with Threadline panel on snap5.org,Optional; not approved,,not_asserted,,SNAP-5 owners,,No mandatory acceptance criterion unless separately approved

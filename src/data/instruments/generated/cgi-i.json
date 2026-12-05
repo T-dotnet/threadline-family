@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "key": "cgi-i",
+  "version": "guy-1976",
+  "status": "interim",
+  "displayName": "Clinical Global Impressions - Global Improvement",
+  "description": "global improvement rating. Clinician-rated. No pretreatment (baseline) assessment required; may be omitted at the initial assessment by marking \"Not assessed\". Requires a fixed reference point (treatment start). Must never be generated automatically by Monitor.",
+  "sourceCitation": "Guy W. ECDEU Assessment Manual for Psychopharmacology, Revised 1976. DHEW Publication No. (ADM) 76-338",
+  "rightsStatus": "approved",
+  "eligibleInformants": [
+    "clinician"
+  ],
+  "instructions": [
+    "THE NEXT TWO ITEMS MAY BE OMITTED AT THE INITIAL ASSESSMENT BY MARKING \"NOT ASSESSED\" FOR BOTH ITEMS",
+    "GLOBAL IMPROVEMENT — Rate total improvement whether or not, in your judgment, it is due entirely to drug treatment."
+  ],
+  "domains": [
+    {
+      "key": "improvement",
+      "label": "GLOBAL IMPROVEMENT"
+    }
+  ],
+  "items": [
+    {
+      "key": "cgi_i",
+      "domainKey": "improvement",
+      "prompt": "Compared to his condition at admission to the project, how much has he changed?",
+      "responseType": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "key": "0",
+          "label": "Not assessed",
+          "value": "0"
+        },
+        {
+          "key": "1",
+          "label": "Very much improved",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Much improved",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Minimally improved",
+          "value": 3
+        },
+        {
+          "key": "4",
+          "label": "No change",
+          "value": 4
+        },
+        {
+          "key": "5",
+          "label": "Minimally worse",
+          "value": 5
+        },
+        {
+          "key": "6",
+          "label": "Much worse",
+          "value": 6
+        },
+        {
+          "key": "7",
+          "label": "Very much worse",
+          "value": 7
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "key": "cgi-i_direct_value",
+    "version": "Guy 1976",
+    "method": "configured_aggregates",
+    "decimals": 0,
+    "outputs": [
+      {
+        "key": "score",
+        "label": "Clinician rating",
+        "operation": "value",
+        "itemKeys": [
+          "cgi_i"
+        ],
+        "minimumAnswered": 0
+      }
+    ]
+  }
+}

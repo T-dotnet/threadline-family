@@ -1,0 +1,204 @@
+{
+  "schema": "threadline.goal-e.decision-register.v1.1",
+  "version": "1.1",
+  "approvedOn": "2026-11-28",
+  "goalE": {
+    "E-01": {
+      "title": "Clinician review preparation",
+      "status": "Approved",
+      "targets": {
+        "understandCurrentSituationSeconds": 30,
+        "reviewChangesSincePreviousConsultationSeconds": 120,
+        "prepareRoutineFollowUpSeconds": 300
+      },
+      "conditions": [
+        "The 5-minute target assumes requested information has been collected"
+      ],
+      "nature": "Internal product usability targets, not validated performance claims",
+      "scripts": [
+        "AS-04",
+        "AS-20",
+        "AS-29"
+      ],
+      "benchmark": [
+        "14.01"
+      ]
+    },
+    "E-02": {
+      "title": "Questionnaire burden",
+      "status": "Approved",
+      "targets": {
+        "parentRoutinePreferredMinutes": [
+          3,
+          5
+        ],
+        "parentRoutineCeilingMinutes": 10,
+        "childRoutinePreferredMinutes": [
+          1,
+          3
+        ],
+        "childRoutineCeilingMinutes": 5
+      },
+      "conditions": [
+        "Longer collections require an explicit clinical purpose",
+        "Measure actual completion times, not displayed estimates",
+        "Preserve validated instrument integrity"
+      ],
+      "nature": "Approved product rule",
+      "scripts": [
+        "AS-11",
+        "AS-29"
+      ],
+      "benchmark": [
+        "15.02"
+      ],
+      "supplementary": [
+        "D2-005",
+        "D2-006",
+        "D2-007",
+        "D2-008"
+      ]
+    },
+    "E-03": {
+      "title": "General usability",
+      "status": "Approved (provisional internal acceptance targets)",
+      "targets": {
+        "essentialTasksUnassistedPct": 95,
+        "safetyCriticalTasksCorrectPct": 100,
+        "unnecessaryRepeatedEntries": 0,
+        "easeOfUseSatisfactionMin": 4,
+        "satisfactionScale": "1 to 5",
+        "connectTwoExistingAccountsSeconds": 120,
+        "addEverydayObservationSeconds": 30
+      },
+      "conditions": [
+        "Human usability testing is required",
+        "Sample sizes, denominators and limitations are documented with every result"
+      ],
+      "nature": "Provisional internal acceptance targets",
+      "scripts": [
+        "AS-29",
+        "AS-02",
+        "AS-21",
+        "AS-42"
+      ],
+      "benchmark": [
+        "14.04",
+        "14.03",
+        "15.02"
+      ]
+    },
+    "E-04": {
+      "title": "Clinical evaluation",
+      "status": "Approved",
+      "rule": "Methodology and performance targets to be developed with Professor David Coghill and the University of Melbourne. No clinical effectiveness threshold is invented and no clinical performance claim is made. Does not block synthetic technical acceptance.",
+      "scripts": [],
+      "benchmark": [
+        "10.15",
+        "15.13"
+      ]
+    },
+    "E-05": {
+      "title": "Clinical acceptance",
+      "status": "Approved",
+      "rule": "Technical acceptance is separate from clinical acceptance. Codex and Ken run technical and functional verification. Clinical advisors then review scientific methodology, clinical workflows, measurement presentation and safety boundaries. A clinical safety owner is formally appointed before real-patient use. The clinical judgement parts of the 15 relevant scripts stay pending clinical review; their technical parts run separately.",
+      "scripts": "the 15 scripts with a clinical component",
+      "benchmark": [
+        "13.13"
+      ]
+    },
+    "E-06": {
+      "title": "Report naming",
+      "status": "Approved",
+      "names": [
+        "Clinical Review Report",
+        "Family Review Summary",
+        "GP Progress Report",
+        "Discharge Summary",
+        "School Progress Summary"
+      ],
+      "rule": "School Progress Summary replaces School Monitoring Summary in user-facing acceptance requirements. Internal identifiers (for example school_monitoring_summary) and previously approved immutable reports are preserved unchanged.",
+      "scripts": [
+        "AS-31",
+        "AS-32",
+        "AS-33",
+        "AS-34",
+        "AS-35"
+      ]
+    }
+  },
+  "ecosystem": {
+    "PD-1": {
+      "title": "Navigator shows original SNAP-5 results, attributed, without scoring or interpreting them",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-2": {
+      "title": "Links single-use, expire after 7 days, revocable and regenerable",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-3": {
+      "title": "Genuine SNAP-5 integration required; stubs for automated testing only",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-4": {
+      "title": "Original documents can be transferred",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-5": {
+      "title": "All eligible items by default, or selected items",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-6": {
+      "title": "Persistent connections with automatic sync; optional approval per transfer",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-7": {
+      "title": "Directional sync: SNAP-5 to Navigator, SNAP-5 to Monitor, Navigator to Monitor",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-8": {
+      "title": "Consistent Connected Products settings",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-9": {
+      "title": "Families can connect to Monitor without a clinician; family-provided history until reviewed",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-10": {
+      "title": "Families and clinicians can initiate; clinician initiation never bypasses family authorisation",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-11": {
+      "title": "Compatible screening can join monitoring after clinician confirmation; baseline separate",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-12": {
+      "title": "Connections sit outside paid-access gates and unlock nothing",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    },
+    "PD-13": {
+      "title": "Navigator Evidence Report includes original SNAP-5 results where permitted; released reports immutable",
+      "status": "Approved",
+      "source": "D3 v1.2"
+    }
+  },
+  "carriedConstraints": {
+    "instrumentPermissions": "See dataset instrumentPermissions; licensing readiness package governs",
+    "aap": "AAP blood-pressure table values permission-gated",
+    "snap5Brand": "SNAP-5 keeps its independent identity; no Threadline branding change on snap5.org without its owners' approval",
+    "threadOptional": "O-01 to O-05 are optional and carry no mandatory acceptance criterion",
+    "factualSummaries": "Factual summarisation, including approved factual AI summarisation, is permitted; unsupported clinical interpretation is not"
+  }
+}

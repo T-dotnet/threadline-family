@@ -1,0 +1,12 @@
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { createClient } from "@supabase/supabase-js";
+
+const root=process.cwd();const projectUrl=process.env.SUPABASE_URL,anonKey=process.env.SUPABASE_ANON_KEY,credentialPath=process.env.MONITOR_EVALUATION_CREDENTIAL_PATH;
+if(!projectUrl||!anonKey||!credentialPath)throw new Error("SUPABASE_URL, SUPABASE_ANON_KEY and MONITOR_EVALUATION_CREDENTIAL_PATH are required.");
+const credentials=JSON.parse(await readFile(credentialPath,"utf8"));const manifestPath=resolve(root,"docs/reports/artifacts/expert-evaluation-reports/manifest.json");const manifest=JSON.parse(await readFile(manifestPath,"utf8"));
+async function clientFor(email){const account=credentials.accounts.find((item)=>item.email===email);const client=createClient(projectUrl,anonKey,{auth:{persistSession:false,autoRefreshToken:false}});const auth=await client.auth.signInWithPassword({email,password:account.password});if(auth.error)throw auth.error;return client;}
+const lin=await clientFor("dr.lin.review.monitor@threadline.com.au"),rossi=await clientFor("dr.rossi.review.monitor@threadline.com.au");const checks=[];
+for(const report of manifest.reports){const client=report.file.includes("Ruby")?rossi:lin;const result=await client.rpc("get_approved_report_artifact",{p_report_id:report.reportId});if(result.error)throw result.error;if(!result.data?.available||!result.data.pdfBase64)throw new Error(`Approved artifact unavailable for ${report.file}.`);const hosted=Buffer.from(result.data.pdfBase64,"base64"),local=await readFile(resolve(root,"docs/reports/artifacts/expert-evaluation-reports",report.file));const hostedSha=createHash("sha256").update(hosted).digest("hex"),localSha=createHash("sha256").update(local).digest("hex");if(hostedSha!==report.sha256||localSha!==report.sha256||!hosted.equals(local))throw new Error(`Artifact checksum mismatch for ${report.file}.`);checks.push({file:report.file,reportId:report.reportId,sha256:report.sha256,bytes:local.length,hostedBytesMatch:true});}
+const output={schema:"threadline.monitor.approved-report-artifact-verification.v1",generatedAt:new Date().toISOString(),checks,passed:true,syntheticOnly:true};await writeFile(resolve(root,"output/expert-presentation/approved-artifact-verification.json"),`${JSON.stringify(output,null,2)}\n`);console.log(JSON.stringify(output,null,2));

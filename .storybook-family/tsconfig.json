@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["vitest/globals", "node"], "allowImportingTsExtensions": true },
+  "include": [".", "../.storybook/demo.tsx", "../src/stories/family-system", "../src/vite-env.d.ts"]
+}

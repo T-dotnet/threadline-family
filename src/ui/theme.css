@@ -1,0 +1,174 @@
+/*
+ * Adapted from Threadline Navigator packages/ui/src/theme.css at
+ * 692f4468edccf83340d978d9978218a675465763.
+ * Authorised by the Threadline owner on 26 November 2026.
+ * Monitor owns this independent copy. See docs/governance/IP_PROVENANCE.md.
+ */
+/* Existing, licensed brand fonts are shared with the report renderer. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/reports/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/reports/inter-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/reports/fraunces-latin-300-normal.woff2") format("woff2");
+}
+
+@theme {
+  /* Shared presentation roles. Keep density and type decisions in the masters. */
+  --spacing-label-value: 0.25rem;
+  --spacing-field: 0.5rem;
+  --spacing-action: 0.75rem;
+  --spacing-data-row: 1rem;
+  --spacing-data-column: 1.5rem;
+  --spacing-section: 1.5rem;
+  --spacing-section-compact: 1rem;
+  --spacing-form-row: 1.25rem;
+  --spacing-auth: 1.75rem;
+  --spacing-auth-wide: 2.5rem;
+  --text-data-label: 0.75rem;
+  --text-record-body: 0.875rem;
+  --text-record-title: 1rem;
+  --text-record-metric: 1.125rem;
+  --text-section-title: 1.5rem;
+  --tracking-label: 0.14em;
+  --tracking-heading: -0.025em;
+  --color-surface-muted: var(--color-workspace-bg);
+  --color-contributor-parent: var(--color-heading);
+  --color-contributor-child: #24966f;
+  --color-contributor-school: #285d72;
+  --color-contributor-clinician: #8a5b16;
+  --color-series-1: var(--color-primary);
+  --color-series-2: var(--color-info);
+  --color-series-3: var(--color-warning);
+  --color-series-4: var(--color-heading);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Fraunces, Georgia, serif;
+  --color-primary: #108560;
+  --color-link: #0d6e50;
+  --color-field: #7f948c;
+  --color-primary-light: #e6f4ed;
+  --color-surface: #ffffff;
+  --color-workspace-bg: #f5f7f6;
+  --color-heading: #0b4636;
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #52635d;
+  --color-text-disabled: #9ca3af;
+  --color-divider: color-mix(in srgb, var(--color-heading) 14%, transparent);
+  --color-muted-green: #5c8279;
+  --color-darkest: #0a1f1b;
+  --color-focus-ring: #0a1f1b;
+  --color-success: #0b4636;
+  --color-success-light: #e6f4ed;
+  --color-info: #2f4858;
+  --color-info-light: #dce8f0;
+  --color-warning: #8a5a1f;
+  --color-warning-light: #fbefd9;
+  --color-error: #7a3b3b;
+  --color-error-light: #f5e6e6;
+  --shadow-premium: 0 12px 40px -10px #16243c1a;
+  --shadow-premium-hover: 0 22px 44px -28px #16243c40;
+  --shadow-dropdown: 0 12px 24px -10px #16243c26;
+  --shadow-modal: 0 24px 48px -12px #16243c26;
+  --radius-control: 0.625rem;
+  --background-image-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352635d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --radius-feature: 2rem 0.75rem 2rem 0.75rem;
+}
+
+/* Keep native selection and keyboard behavior with one consistently inset icon. */
+.select-dropdown {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: var(--background-image-select-chevron);
+  background-repeat: no-repeat;
+  background-position: var(--select-chevron-position, right 0.75rem center);
+  background-size: 1rem 1rem;
+}
+
+[dir="rtl"] { --select-chevron-position: left 0.75rem center; }
+[dir="ltr"] { --select-chevron-position: right 0.75rem center; }
+
+@media (forced-colors: active) {
+  .select-dropdown {
+    appearance: auto;
+    padding-inline-end: 0.75rem;
+    background-image: none;
+  }
+}
+
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.sidebar-navigation :where(button, a):focus-visible {
+  outline-color: var(--color-primary-light);
+}
+
+.form-field > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  margin-top: var(--spacing-field);
+}
+
+
+
+.form-field :is(input, textarea)::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.form-field :is(input, textarea) { caret-color: var(--color-heading); }
+.form-actions > button { flex-shrink: 0; }
+.modal-content { overflow-wrap: anywhere; }
+.threadline-modal { scrollbar-color: var(--color-field) var(--color-surface); }
+.threadline-modal ::selection { background: var(--color-primary-light); color: var(--color-heading); }
+
+/* A 16px editing size prevents mobile browsers from zooming into form fields. */
+@media (max-width: 767px), (pointer: coarse) {
+  :root :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea),
+  .form-field :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+    font-size: 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .sidebar-navigation :where(button, a):focus-visible { outline-color: Highlight; }
+}
+
+/* Master typography is independent of the caller's label, heading tag and theme context. */
+.ui-data-label { font-family: var(--font-sans); font-size: var(--text-data-label); font-weight: 400; line-height: 1.5; color: var(--color-text-secondary); }
+[data-ui="record-text"] { font-family: var(--font-sans); font-size: var(--text-record-body); font-weight: 400; line-height: 1.5rem; color: var(--color-heading); }
+[data-ui="record-text"][data-variant="metric"] { font-size: var(--text-record-metric); font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-ui="record-heading"] { font-family: var(--font-sans); font-size: var(--text-record-title); font-weight: 600; line-height: 1.5; color: var(--color-heading); }
+[data-ui="record-heading"][data-variant="domain"] { font-family: var(--font-serif); font-size: var(--text-section-title); font-weight: 300; line-height: 1.25; letter-spacing: var(--tracking-heading); }
+[data-ui="section-heading"] { font-family: var(--font-sans); font-size: var(--text-section-title); font-weight: 400; line-height: 1.3; letter-spacing: var(--tracking-heading); color: var(--color-heading); }
+[data-ui="section-heading"][data-variant="subsection"] { font-size: var(--text-record-title); font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+[data-ui="section-header"] { padding-top: var(--spacing-section); }
+[data-ui="section-header"][data-variant="embedded"] { padding-top: 0; padding-bottom: var(--spacing-section-compact); }
+[data-ui="section-header"][data-variant="compact"] { padding-top: var(--spacing-section-compact); }
+[data-ui="section-header"][data-variant="divided"] { padding-top: 0; padding-bottom: var(--spacing-section); border-bottom: 1px solid var(--color-divider); }
+[data-ui="section-content"] { padding-block: var(--spacing-section); }
+[data-ui="section-content"][data-variant="flush"] { padding: 0; }
+[data-ui="section-content"][data-variant="embedded"] { padding-top: var(--spacing-section-compact); padding-bottom: 0; }
+[data-ui="section-content"][data-variant="divided"] { padding-top: var(--spacing-section); padding-bottom: 0; }
+[data-ui="section-content"][data-variant="auth"] { padding: var(--spacing-auth); }
+@media (min-width: 768px) { [data-ui="section-content"][data-variant="auth"] { padding: var(--spacing-auth-wide); } }
+
+/* Composed headers retain the same description gap as the structured slots. */
+[data-ui="section-header"] [data-ui="section-heading"] + p { margin-top: var(--spacing-field); font-family: var(--font-sans); font-size: var(--text-record-body); line-height: 1.5; color: var(--color-text-secondary); }

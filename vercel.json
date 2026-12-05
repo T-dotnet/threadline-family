@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "echo \"Using verified family static export\"",
+  "buildCommand": null,
+  "outputDirectory": "site",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|fonts/|images/|icons/|logo/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

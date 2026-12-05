@@ -1,0 +1,91 @@
+/* Overview follows the reference's synthesis and progress pair, then everyday tasks. */
+.family-workspace .family-home:has(.family-overview) > [data-ui='page-header'] > div > div:last-child:not(:first-child) {
+  align-self: center;
+  margin-top: 0;
+}
+
+.family-overview {
+  container-type: inline-size;
+  container-name: family-overview;
+  display: grid;
+  gap: var(--family-space-2-5rem);
+  min-width: 0;
+  align-items: start;
+}
+
+.family-overview .family-practical-task-list > [role='listitem']:last-child { border-bottom: 0; }
+
+.family-overview-hero { grid-column: 1 / -1; }
+
+.family-overview-main {
+  display: grid;
+  gap: var(--family-space-2rem);
+  min-width: 0;
+}
+
+.family-overview-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--family-space-0-75rem) var(--family-space-1rem);
+  margin-bottom: var(--family-space-1-25rem);
+}
+
+
+.family-overview-section-header p {
+  margin: var(--family-space-0-5rem) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--family-text-0-875rem);
+  line-height: var(--family-leading-1-6);
+}
+
+.family-overview-section-header > button {
+  margin: calc(-1 * var(--family-space-0-25rem)) calc(-1 * var(--family-space-0-75rem)) 0 0;
+}
+
+/* RecordRow owns the task title, metadata, content and actions. */
+.family-overview-task-groups { border-block: 1px solid var(--color-divider); }
+.family-overview-task-group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--family-space-1-5rem); }
+.family-overview-task-group + .family-overview-task-group { border-top: 1px solid var(--color-divider); }
+.family-overview-task-period { margin: 0; padding-block: var(--spacing-data-row); color: var(--color-text-secondary); font-size: var(--family-text-0-75rem); font-weight: var(--family-weight-medium); line-height: var(--family-leading-1-6); letter-spacing: var(--family-tracking-0-08em); text-transform: uppercase; }
+.family-overview-task-group:first-child .family-overview-task-period { color: var(--color-primary); }
+.family-overview-task-list { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.family-overview-task { min-width: 0; }
+
+@media (max-width: 47.999rem) {
+  .family-workspace .family-home:has(.family-overview) > [data-ui='page-header'] > div { flex-direction: column; align-items: stretch; gap: var(--family-space-1rem); }
+  .family-workspace .family-home:has(.family-overview) > [data-ui='page-header'] > div > div:last-child:not(:first-child) { align-self: flex-start; }
+  }
+
+@media (max-width: 39.999rem) {
+  .family-overview-task-group { grid-template-columns: minmax(0, 1fr); gap: var(--family-space-0-75rem); padding-block: var(--family-space-1-5rem); }
+  .family-overview-section-header > button { margin-top: calc(-1 * var(--family-space-0-375rem)); }
+}
+
+/* The selected goals and note surfaces share one responsive Home row. */
+.family-home-ready-heading { margin-bottom: var(--family-space-32px); }
+.family-home-ready-heading .family-section-label { margin-bottom: var(--family-space-12px); }
+.family-home-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--family-space-24px); align-items: stretch; }
+.family-home-card { display: flex; flex-direction: column; align-items: flex-start; padding: var(--family-space-32px); min-width: 0; }
+.family-home-card-icon { width: 22px; height: 22px; margin-bottom: var(--family-space-26px); color: var(--color-muted-green); stroke-width: 1.75; }
+.family-home-card > h3 { margin: 0; color: var(--color-heading); font-family: var(--font-sans); font-size: var(--family-text-19px); font-weight: var(--family-weight-medium); line-height: var(--family-leading-1-4); letter-spacing: var(--family-tracking-negative-0-45px); }
+.family-home-card-description { margin: var(--family-space-16px) 0 var(--family-space-22px); min-height: 3.3em; color: var(--color-text-secondary); font-size: var(--family-text-15px); line-height: var(--family-leading-1-65); }
+.family-home-card-record { width: 100%; padding-top: var(--family-space-18px); margin-bottom: var(--family-space-28px); border-top: 1px solid var(--family-border); }
+.family-workspace .family-home-card > [data-ui='button'] { margin-top: auto; box-shadow: var(--family-shadow-control); }
+.family-home-card > [data-ui='button'] > svg { width: 16px; height: 16px; margin-left: var(--family-space-4px); }
+.family-home-goal-notice { margin-bottom: var(--family-space-24px); color: var(--color-heading); font-size: var(--family-text-0-875rem); line-height: var(--family-leading-1-6); }
+.family-home-goal-picker > [data-ui='record-row'] + [data-ui='record-row'] { border-top: 1px solid var(--color-divider); }
+.family-home-cards > .family-understanding-note-panel { min-width: 0; margin: 0; }
+@container family-overview (min-width: 56rem) {
+  .family-home-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .family-home-cards > .family-understanding-note-panel { display: flex; }
+  .family-home-cards .family-understanding-note-inner { flex: 1; flex-wrap: wrap; min-width: 0; }
+  .family-home-cards .family-understanding-note-copy { flex-basis: 100%; padding-right: 0; }
+}
+.family-priorities > .family-task-section { margin-top: var(--family-space-72px); margin-bottom: var(--family-space-72px); }
+@media (max-width: 767px) {
+    .family-home-card { padding: var(--family-space-28px); }
+  .family-home-card-description { min-height: 0; }
+}
+

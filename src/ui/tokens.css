@@ -1,0 +1,209 @@
+/* Master tokens for the selected 5195 family UI.
+ * Values are extracted from the approved local presentation.
+ * App, modal portals and Storybook all inherit these same definitions.
+ * Media/container breakpoints and illustration geometry remain structural CSS.
+ */
+:where(.family-workspace, .family-ui-scope) {
+
+  /* Family roles */
+  --family-border: color-mix(in srgb, var(--color-heading) 7%, transparent);
+  --family-cream: #eee9d9;
+  --family-scrim: #0a1f1b44;
+  --family-workspace-translucent: #f5f7f680;
+  --family-on-primary: var(--color-surface);
+  --family-control-height: 44px;
+  --family-control-radius: 12px;
+  --family-feature-corner: 32px;
+  --family-feature-corner-compact: 28px;
+  --family-feature-corner-small: 24px;
+  --family-feature-corner-extra-small: 20px;
+  --family-feature-corner-large: 36px;
+  --family-control-font: var(--family-text-action);
+  --family-control-gap: 0.5rem;
+  --family-control-duration: 200ms;
+  --family-sidebar-width-expanded: 240px;
+  --family-sidebar-width-collapsed: 80px;
+  --family-topbar-height: 86px;
+  --family-page-width: 1024px;
+  --family-shadow-icon: 0 1px 3px #0000000d;
+  --family-shadow-profile: 0 1px 2px #0000000a;
+  --family-shadow-control: 0 1px 3px #102f2520;
+  --family-duration-spinner: 800ms;
+  --family-ease-control: ease-out;
+
+  /* Semantic text and surface roles */
+  --family-text-page-title: var(--family-text-64px);
+  --family-text-page-title-mobile: var(--family-text-40px);
+  --family-text-section-title: var(--family-text-32px);
+  --family-text-subsection-title: var(--family-text-22px);
+  --family-text-body: var(--family-text-14px);
+  --family-text-caption: var(--family-text-12px);
+  --family-text-action: 0.82rem;
+  --family-leading-page-title: var(--family-leading-1-13);
+  --family-leading-body: var(--family-leading-1-6);
+  --family-surface-default: var(--color-surface);
+  --family-surface-accent: var(--color-primary-light);
+  --family-surface-muted: var(--color-workspace-bg);
+
+
+  /* Named presentation roles keep accepted variants visible to app and catalogue. */
+  --family-control-font-questionnaire: var(--family-text-14px);
+  --family-control-font-caption: var(--family-text-12px);
+  --family-control-font-compact: var(--family-text-13px);
+  --family-control-font-strength: var(--family-text-0-84rem);
+  --family-text-section-title-mobile: var(--family-text-30px);
+  --family-text-task-title-mobile: var(--family-text-28px);
+  --family-text-overview-title: var(--family-text-28px);
+  --family-text-overview-title-mobile: var(--family-text-24px);
+  --family-progress-height: var(--family-space-6px);
+  --family-progress-height-overview: var(--family-space-12px);
+
+  /* Font weights */
+  --family-weight-light: 300;
+  --family-weight-regular: 400;
+  --family-weight-medium: 500;
+  --family-weight-semibold: 600;
+
+  /* Spacing */
+  --family-space-10px: 10px;
+  --family-space-32px: 32px;
+  --family-space-30px: 30px;
+  --family-space-20px: 20px;
+  --family-space-28px: 28px;
+  --family-space-8px: 8px;
+  --family-space-7px: 7px;
+  --family-space-14px: 14px;
+  --family-space-18px: 18px;
+  --family-space-24px: 24px;
+  --family-space-16px: 16px;
+  --family-space-1rem: 1rem;
+  --family-space-4px: 4px;
+  --family-space-12px: 12px;
+  --family-space-44px: 44px;
+  --family-space-6px: 6px;
+  --family-space-40px: 40px;
+  --family-space-64px: 64px;
+  --family-space-22px: 22px;
+  --family-space-9px: 9px;
+  --family-space-5px: 5px;
+  --family-space-48px: 48px;
+  --family-space-120px: 120px;
+  --family-space-3px: 3px;
+  --family-space-112px: 112px;
+  --family-space-0px: 0px;
+  --family-space-52px: 52px;
+  --family-space-2px: 2px;
+  --family-space-1px: 1px;
+  --family-space-42px: 42px;
+  --family-space-56px: 56px;
+  --family-space-96px: 96px;
+  --family-space-0-75rem: 0.75rem;
+  --family-space-1-25rem: 1.25rem;
+  --family-space-0-5rem: 0.5rem;
+  --family-space-0-125rem: 0.125rem;
+  --family-space-0-375rem: 0.375rem;
+  --family-space-2rem: 2rem;
+  --family-space-1-5rem: 1.5rem;
+  --family-space-2-5rem: 2.5rem;
+  --family-space-0-25rem: 0.25rem;
+  --family-space-1-75rem: 1.75rem;
+  --family-space-0-875rem: 0.875rem;
+  --family-space-26px: 26px;
+  --family-space-72px: 72px;
+
+  /* Type sizes */
+  --family-text-2rem: 2rem;
+  --family-text-0-95rem: 0.95rem;
+  --family-text-0-78rem: 0.78rem;
+  --family-text-1-12rem: 1.12rem;
+  --family-text-0-9rem: 0.9rem;
+  --family-text-0-875rem: 0.875rem;
+  --family-text-1-75rem: 1.75rem;
+  --family-text-14px: 14px;
+  --family-text-12px: 12px;
+  --family-text-15px: 15px;
+  --family-text-64px: 64px;
+  --family-text-13px: 13px;
+  --family-text-32px: 32px;
+  --family-text-22px: 22px;
+  --family-text-16px: 16px;
+  --family-text-18px: 18px;
+  --family-text-26px: 26px;
+  --family-text-30px: 30px;
+  --family-text-24px: 24px;
+  --family-text-28px: 28px;
+  --family-text-40px: 40px;
+  --family-text-36px: 36px;
+  --family-text-23px: 23px;
+  --family-text-21px: 21px;
+  --family-text-17px: 17px;
+  --family-text-11px: 11px;
+  --family-text-1-55rem: 1.55rem;
+  --family-text-1-8rem: 1.8rem;
+  --family-text-10px: 10px;
+  --family-text-0-7rem: 0.7rem;
+  --family-text-0-8125rem: 0.8125rem;
+  --family-text-0-75rem: 0.75rem;
+  --family-text-1-125rem: 1.125rem;
+  --family-text-1-5rem: 1.5rem;
+  --family-text-19px: 19px;
+  --family-text-0-6rem: 0.6rem;
+  --family-text-0-92rem: 0.92rem;
+  --family-text-0-84rem: 0.84rem;
+  --family-text-1-22rem: 1.22rem;
+  --family-text-1-18rem: 1.18rem;
+
+  /* Line heights */
+  --family-leading-1-25: 1.25;
+  --family-leading-1-65: 1.65;
+  --family-leading-1-55: 1.55;
+  --family-leading-1-4: 1.4;
+  --family-leading-1-5: 1.5;
+  --family-leading-18px: 18px;
+  --family-leading-1-13: 1.13;
+  --family-leading-24px: 24px;
+  --family-leading-1-2: 1.2;
+  --family-leading-1-8: 1.8;
+  --family-leading-1-45: 1.45;
+  --family-leading-1-6: 1.6;
+  --family-leading-1-9: 1.9;
+  --family-leading-1-7: 1.7;
+  --family-leading-1-35: 1.35;
+  --family-leading-1-15: 1.15;
+  --family-leading-1-75: 1.75;
+  --family-leading-1-34: 1.34;
+  --family-leading-1-625: 1.625;
+  --family-leading-1-3: 1.3;
+
+  /* Letter spacing */
+  --family-tracking-negative-0-025em: -0.025em;
+  --family-tracking-negative-0-02em: -0.02em;
+  --family-tracking-negative-1-2px: -1.2px;
+  --family-tracking-0-1em: 0.1em;
+  --family-tracking-0-12em: 0.12em;
+  --family-tracking-negative-1px: -1px;
+  --family-tracking-negative-0-5px: -0.5px;
+  --family-tracking-0-08em: 0.08em;
+  --family-tracking-negative-0-4px: -0.4px;
+  --family-tracking-0-15em: 0.15em;
+  --family-tracking-negative-0-8px: -0.8px;
+  --family-tracking-0: 0;
+  --family-tracking-0-03em: 0.03em;
+  --family-tracking-negative-0-45px: -0.45px;
+
+  /* Radii */
+  --family-radius-14px: 14px;
+  --family-radius-12px: 12px;
+  --family-radius-pill: 999px;
+  --family-radius-circle: 50%;
+  --family-radius-16px: 16px;
+  --family-radius-feature-compact: 0 var(--family-feature-corner-compact) 0 0;
+  --family-radius-feature-left: var(--family-feature-corner) 0 0 0;
+  --family-radius-feature: 0 var(--family-feature-corner) 0 0;
+  --family-radius-feature-bottom: 0 0 0 var(--family-feature-corner);
+  --family-radius-feature-small: 0 var(--family-feature-corner-small) 0 0;
+  --family-radius-feature-left-small: var(--family-feature-corner-extra-small) 0 0 0;
+  --family-radius-10px: 10px;
+  --family-radius-feature-large: 0 var(--family-feature-corner-large) 0 0;
+  --family-radius-feature-extra-small: 0 var(--family-feature-corner-extra-small) 0 0;
+}
